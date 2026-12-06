@@ -87,11 +87,11 @@ Na výplach navazuje debridement — tedy odstranění devitalizovaných, zhmož
 ### Co nezapomenout zmínit
 - U každého úrazu na chirurgické ambulanci povinně zjišťujeme stav očkování proti tetanu (§ 13 vyhl. č. 537/2006 Sb.).
 - Rozhodují **2 osy**: charakter rány (čistá vs. tetanogenní/znečištěná/hluboká/devitalizovaná) × doba od poslední dávky (`< 5 let`, `5–10 let`, `> 10 let / neznámé`).
-- **Klíčová kombinace u rizikové rány > 10 let (nebo neznámé anamnézy):** aktivní vakcína + pasivní lidský imunoglobulin **TEGA 250 IU i.m. simultánně do kontralaterálního svalu**!
+- **Klíčová kombinace u rizikové rány > 10 let (nebo neznámé anamnézy):** aktivní vakcína + pasivní lidský antitetanický imunoglobulin **TIG 250 IU i.m.** (v ČR registrovaný např. *Igantet*, dříve označovaný *TEGA*; u ran starších > 24 h či těžce devastovaných **500 IU**) **simultánně do kontralaterálního svalu**!
 - **Perioperační *bundle* prevence SSI (WHO / SF2H / SNS):** neholit žiletkou (pouze *clippers* těsně před výkonem), ATB profylaxe do 60 min před řezem, alkoholová antisepse pole (CHG-alkohol), normotermie ≥ 36 °C, normoglykemie a oxygenace.
 
 ### Poznámky k výkladu
-Žádné ošetření úrazové rány na ambulanci není kompletní bez kontroly tetanu. Zatímco běžné přeočkování dospělých v ČR probíhá po 10 až 15 letech (nad 60 let po 10 letech), při úrazu jsou limity přísnější. Do 5 let od poslední dávky nepodáváme nic. Mezi 5 a 10 lety dáváme u znečištěných, hlubokých či zhmožděných ran jednu posilovací dávku vakcíny. Jakmile ale uplynulo více než 10 let — nebo pacient očkování neví či není očkován — dáváme u čisté rány vakcínu, a u **znečištěné/tetanogenní rány musíme kombinovat aktivní imunizaci vakcínou s pasivní ochranou lidským tetanickým imunoglobulinem TEGA (250 IU)**, a to vždy do opačného svalu jinou stříkačkou, aby se antigen s protilátkou navzájem neneutralizovaly.  
+Žádné ošetření úrazové rány na ambulanci není kompletní bez kontroly tetanu. Zatímco běžné přeočkování dospělých v ČR probíhá po 10 až 15 letech (nad 60 let po 10 letech), při úrazu jsou limity přísnější. Do 5 let od poslední dávky nepodáváme nic. Mezi 5 a 10 lety dáváme u znečištěných, hlubokých či zhmožděných ran jednu posilovací dávku vakcíny. Jakmile ale uplynulo více než 10 let — nebo pacient očkování neví či není očkován — dáváme u čisté rány vakcínu, a u **znečištěné/tetanogenní rány musíme kombinovat aktivní imunizaci vakcínou s pasivní ochranou lidským antitetanickým imunoglobulinem (TIG, 250 IU — u nás dnes např. *Igantet*, dříve známý jako *TEGA*; u těžce znečištěných ran nad 24 h 500 IU)**, a to vždy do opačného svalu jinou stříkačkou, aby se antigen s protilátkou navzájem neneutralizovaly.  
 Vpravo pak vidíme mezinárodní konsenzus prevence perioperačních infekcí (WHO, francouzská SF2H i španělský program *Infección Quirúrgica Zero*): absolutní zákaz holení žiletkou kvůli mikrotraumatům — pokud chloupky překážejí, stříháme elektrickým strojkem těsně před výkonem; antibiotickou profylaxi podáváme do 60 minut před incizí (aby v okamžiku řezu už byla baktericidní hladina ve tkáni) a perioperačně hlídáme normotermii nad 36 °C a glykemii.
 
 ---
@@ -149,7 +149,7 @@ Na devátém slidu zůstává tkáň na místě a přepínáme jen geometrii ste
 ### Co nezapomenout zmínit
 - **A) Jak správně uzavřít břišní stěnu — STITCH trial (*Lancet* 2015) & doporučení EHS:**
   - Technika **small bites**: zabírat jen **aponeurózu** (bez svalu a tuku!), vpichy **5 mm od okraje po 5 mm**, pokračovací pomalu vstřebatelný monofil (PDS 2-0), poměr délky vlákna k délce rány **SL:WL ≥ 4 : 1**.
-  - Výsledek studie: pokles kýl v jizvě po 1 roce z **21 % na 13 %** (`p = 0,013`).
+  - Výsledek studie: pokles kýl v jizvě po 1 roce z **21 % na 13 %** (neupravené `p = 0,022`; po adjustaci `OR 0,52`, `p = 0,013`).
 - **B) Kdy a jak ránu vědomě NEuzavírat (WSES guidelines):**
   - **Open abdomen / dočasný uzávěr břicha (TAC)** — indikace: *damage control surgery*, abdominální kompartment syndrom (ACS), těžká peritonitida s edémem kliček.
   - Zlatý standard TAC: **NPWT s viscerální ochrannou fólií** (revize po 24–48 h, cíl uzavřít fascii do **5–7 dnů**!) + **dynamická fasciální trakce** (*mesh-mediated fascial traction* / VAWCM, **Wittmann patch** na principu suchého zipu), která brání retrakci fascie do stran. **Bogotá bag** je jen nouzové řešení bez podtlaku a bez tahu.
@@ -184,15 +184,16 @@ Nakonec ve fázi **remodelace** *(4)*, která trvá měsíce až přes rok, matr
 **Čas:** `11:00 – 12:00` (~55 s) · **Interakce:** automatické vykreslení křivky pevnosti, model v doku `JIZVA ~80 %`
 
 ### Co nezapomenout zmínit
-- **Praktický význam křivky pevnosti v tahu:**
-  - V době extrakce kožních stehů (**2. týden**) má jizva jen **~15–20 %** původní pevnosti!
+- **Praktický význam křivky pevnosti v tahu (Sabiston / Schwartz / Robbins):**
+  - V **1. týdnu** (a při časné extrakci stehů) má jizva jen **~5–10 %** původní pevnosti — drží prakticky jen stehy!
+  - Ve **3. týdnu** dosahuje **~20 %** pevnosti (vrchol časné syntézy kolagenu a start remodelace).
   - V **6. týdnu** dosahuje **~50–60 %** (proto po laparotomii doporučujeme šetřící režim 6–8 týdnů).
-  - **Pravidlo 80 %:** finální zralá jizva dosáhne maximálně **~80 %** pevnosti neporušené tkáně — **nikdy 100 %**.
+  - **Pravidlo 80 %:** finální zralá jizva dosáhne maximálně **~70–80 %** pevnosti neporušené tkáně — **nikdy 100 %**.
 - **Lokální faktory:** ischemie/hypoxie (nejdůležitější lokální faktor!), infekce (`> 10⁵` bakterií/g tkáně), hematom/serom, cizí těleso, tah, ozáření.
 - **Celkové faktory:** diabetes mellitus, malnutrice (albumin, **vitamin C** pro hydroxylaci prolinu/lysinu, **zinek** jako kofaktor MMP), kouření (nikotin + CO), kortikoidy, uremie, ikterus.
 
 ### Poznámky k výkladu
-Z fyziologie hojení plyne zásadní klinické poučení pro edukaci pacienta: podívejte se na křivku pevnosti v tahu vlevo. Čerstvě sešitá rána drží prakticky jen za vlákna. Ve **2. týdnu**, kdy běžně vytahujeme kožní stehy, má jizva pouhých **15 až 20 %** pevnosti zdravé tkáně — při prudkém tahu se snadno rozestoupí. Kolem **6. týdne** se dostáváme na 50 až 60 %, což je důvod, proč po břišních operacích omezujeme těžkou fyzickou zátěž zhruba na 6 týdnů. A ani po roce remodelace se pevnost nevrátí na 100 %, ale zastaví se na plató kolem **80 %**.  
+Z fyziologie hojení plyne zásadní klinické poučení pro edukaci pacienta: podívejte se na křivku pevnosti v tahu vlevo. V **1. týdnu** má rána jen kolem **5 až 10 %** pevnosti zdravé tkáně a drží v podstatě jen za stehy; na konci **3. týdne** je na zhruba **20 %**. Kolem **6. týdne** se dostáváme na **50 až 60 %**, což je důvod, proč po břišních operacích omezujeme těžkou fyzickou zátěž zhruba na 6 týdnů. A ani po roce remodelace se pevnost nevrátí na 100 %, ale zastaví se na plató kolem **70 až 80 %**.  
 Vpravo vidíme faktory, které tuto křivku zplošťují: lokálně je nepřítelem číslo jedna **tkáňová hypoxie a ischemie** (ať už kvůli tepennému postižení, edému nebo příliš utaženým stehům) a infekce nad $10^5$ mikrobů na gram tkáně. Celkově pak hojení nejvíc podkopává nekompenzovaný diabetes, kouření, kortikoidy a malnutrice — konkrétně deficit bílkovin, **vitaminu C** (nutného pro hydroxylaci kolagenu — připomeňme kurděje, kdy se otevíraly staré jizvy) a **zinku**.
 
 ---
