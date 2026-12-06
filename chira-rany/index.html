@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rány v chirurgii · Viola Kintrová (4. ročník VL)</title>
+  <meta name="description" content="Chirurgické ošetření ran, techniky uzávěru a neuzavření rány, fyziologie hojení a komplikace. Prezentace pro 4. ročník všeobecného lékařství.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+  <div class="progress-bar" id="progressBar" style="width: 6.25%;"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="tissueCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="brand-tag">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Chirurgie · 4. ročník VL · Viola Kintrová</span>
+    </div>
+    <nav class="chapter-pills" id="chapterPills" aria-label="Kapitoly">
+      <button type="button" data-go="0">I. Klasifikace</button>
+      <button type="button" data-go="3">II. Ošetření</button>
+      <button type="button" data-go="6">III. Uzávěr &amp; TAC</button>
+      <button type="button" data-go="10">IV. Hojení</button>
+      <button type="button" data-go="12">V. Komplikace</button>
+      <button type="button" data-go="15">VI. Zdroje</button>
+    </nav>
+    <div class="top-right">
+      <span class="slide-counter" id="slideCounter">01 / 16</span>
+      <button type="button" class="icon-btn" id="notesToggle" title="Poznámky a stopky (N)">Poznámky (N)</button>
+      <button type="button" class="icon-btn" id="overviewToggle" title="Přehled slidů (G)">Přehled (G)</button>
+    </div>
+  </header>
+
+  <aside class="dock-widget" id="dockWidget" aria-hidden="true">
+    <div class="dock-slot" id="dockSlot"></div>
+    <div class="dock-meta">
+      <span>TKÁŇOVÁ KOTVA</span>
+      <strong id="dockSlideNum">06/16</strong>
+    </div>
+  </aside>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide active" data-title="Úvod: Rány v chirurgii" data-chapter="0" data-bg="#fbf7f0" data-theme="light" data-preset="hero" data-time="00:00" data-note="Krátké uvedení tématu a struktury na ~15 minut: od klasifikace a ošetření přes techniky uzávěru i možnosti vědomého neuzavření rány až po biologii hojení a komplikace.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">Chirurgie · 4. ročník všeobecného lékařství</p>
+            <h1>Rány v chirurgické praxi</h1>
+            <p class="lead">Techniky chirurgického ošetření, strategie uzávěru i neuzavření rány, fyziologie hojení a klinicky významné komplikace.</p>
+            <div class="hero-meta">
+              <span class="hero-pill">Viola Kintrová</span>
+              <span class="hero-pill">Stopáž ~15 minut · 16 slidů</span>
+              <span class="hero-pill">Ovládání: ← / → · mezerník</span>
+            </div>
+            <div class="hero-toc">
+              <div><b>01 · 2,5 min</b>Klasifikace &amp; vrstvy</div>
+              <div><b>02 · 3 min</b>Ošetření &amp; tetanus</div>
+              <div><b>03 · 3,5 min</b>Uzávěr, STITCH, TAC</div>
+              <div><b>04 · 2,5 min</b>Fáze hojení &amp; pevnost</div>
+              <div><b>05 · 3,5 min</b>SSI, dehiscence, jizvy</div>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: MECHANISM & EXPLODED LAYERS -->
+    <section class="slide" data-title="Mechanismus vzniku &amp; vrstvy tkáně" data-chapter="0" data-bg="#141e27" data-theme="dark" data-preset="explode" data-time="00:45" data-note="Upozorněte na anatomickou hloubku (vpravo exploze 5 vrstev) a klinické pasti jednotlivých typů ran: bodná rána vypadá nevinně, kousnutí má polymikrobiální flóru, tržně-zhmožděné mají zónu sekundární nekrózy.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">I. Klasifikace ran</p>
+            <h2>Mechanismus vzniku &amp; hloubka postižení</h2>
+            <div class="grid-2" style="margin-top: 10px;">
+              <div class="card">
+                <h3>Hladké okraje</h3>
+                <ul class="bullet-list">
+                  <li><b>Vulnus scissum</b> (řezná) <span class="sub">Hladké dobře prokrvené okraje, primární hojení.</span></li>
+                  <li><b>Vulnus sectum</b> (sečná) <span class="sub">Rovné okraje, ale často hluboké poranění šlach a kostí.</span></li>
+                </ul>
+              </div>
+              <div class="card warn">
+                <h3>Klinicky zrádné rány</h3>
+                <ul class="bullet-list">
+                  <li><b>Vulnus punctum</b> (bodná) <span class="sub">Malý kožní vstup, hluboký kanál → riziko poranění cév, nervů a tělních dutin.</span></li>
+                  <li><b>Vulnus morsum</b> (kousnutím) <span class="sub">Polymikrobiální flóra (<i>Pasteurella</i>, anaeroby) → neuzavírat primárně (výjimka: čerstvé rány obličeje po toaletě + ATB).</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Zhmoždění &amp; avulze</h3>
+                <ul class="bullet-list">
+                  <li><b>V. lacerum, contusum &amp; avulsum</b> <span class="sub">Nepravidelné ischemické okraje, <i>décollement</i> (odtržení podkoží od fascie), riziko nekrózy.</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Vysoká energie</h3>
+                <ul class="bullet-list">
+                  <li><b>Vulnus sclopetarium</b> (střelná) <span class="sub">Dočasná kavitace, rozsáhlé devitalizované zóny mimo viditelný kanál.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CDC CONTAMINATION -->
+    <section class="slide" data-title="CDC klasifikace kontaminace &amp; SSI" data-chapter="0" data-bg="#f1f5f4" data-theme="light" data-preset="cdc" data-time="01:45" data-note="Model vpravo zůstává na místě, mění jen úhel a kontaminaci po kliknutí na třídu I–IV. Zdůrazněte přímý dopad třídy kontaminace na ATB profylaxi vs. terapii a rozhodnutí o primárním uzávěru.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">I. Klasifikace ran · CDC</p>
+            <h2>Klasifikace kontaminace &amp; riziko SSI</h2>
+            <div class="state-tabs" data-state-group="cdc">
+              <button type="button" class="state-tab active" data-state-val="1"><kbd>1</kbd> Čistá</button>
+              <button type="button" class="state-tab" data-state-val="2"><kbd>2</kbd> Čistě kontaminovaná</button>
+              <button type="button" class="state-tab" data-state-val="3"><kbd>3</kbd> Kontaminovaná</button>
+              <button type="button" class="state-tab" data-state-val="4"><kbd>4</kbd> Špinavá / infikovaná</button>
+            </div>
+            <div class="card" style="padding: 8px 12px;">
+              <table class="med-table">
+                <thead>
+                  <tr><th>Třída</th><th>Charakteristika &amp; příklad</th><th>Riziko SSI</th><th>Postup</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge">I. Čistá</span></td>
+                    <td>Atraumatická elektivní incize bez vstupu do dutých orgánů (kýla, TEP)</td>
+                    <td><b>&lt; 2 %</b></td>
+                    <td>Primární uzávěr; ATB u implantátu / rizika</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge">II. Čistě kontam.</span></td>
+                    <td>Kontrolovaný vstup do GIT, žlučových, močových či dýchacích cest</td>
+                    <td><b>3–10 %</b></td>
+                    <td>Primární uzávěr + jednorázová ATB profylaxe</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge amber">III. Kontaminovaná</span></td>
+                    <td>Čerstvá úrazová rána, větší únik obsahu GIT, akutní nehnisavý zánět</td>
+                    <td><b>10–20 %</b></td>
+                    <td>ATB, debridement, zvážit odložený uzávěr</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge warn">IV. Špinavá</span></td>
+                    <td>Starší znečištěná rána, perforace střeva, hnis (absces, peritonitida)</td>
+                    <td><b>&gt; 25–40 %</b></td>
+                    <td><b>Neuzavírat primárně!</b> Terapeutická ATB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PRIMARY SURGICAL TREATMENT -->
+    <section class="slide" data-title="Algoritmus chirurgického ošetření rány" data-chapter="3" data-bg="#fbf7f0" data-theme="light" data-preset="irrigation" data-time="02:45" data-note="Rozdělte prozatímní ošetření (tlak, škrtidlo jen v ohrožení života) a definitivní na sálku. Zmiňte WHO doporučení: fyziologický roztok je základ, antibiotický výplach rány NE.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">II. Techniky chirurgického ošetření</p>
+            <h2>Od první pomoci k definitivnímu ošetření</h2>
+            <div class="grid-2" style="margin-top: 8px;">
+              <div class="card">
+                <h3>1. Akutní zajištění před revizí</h3>
+                <ul class="bullet-list">
+                  <li><b>Hemostáza:</b> komprese / tlakový obvaz; turniket jen u exsangvinujícího končetinového krvácení (čas naložení).</li>
+                  <li><b>Zaklíněná cizí tělesa:</b> ponechat <i>in situ</i> až na sál (riziko ztráty tamponády velké cévy).</li>
+                  <li>Sterilní krytí a imobilizace poraněného segmentu.</li>
+                </ul>
+              </div>
+              <div class="card accent">
+                <h3>2. Definitivní chirurgické</h3>
+                <ul class="bullet-list">
+                  <li><b>Vyšetření periferie:</b> prokrvení, čití a motorika šlach <b>vždy před</b> podáním LA!</li>
+                  <li><b>Anestezie</b> (lokální / svodná / celková) a <b>antisepse okolí</b> (chlorhexidin-alkohol či PVP-I).</li>
+                  <li><b>Revize &amp; hemostáza:</b> spodina, cizí tělesa, bipolární koagulace / opich / ligatura.</li>
+                  <li><b>Výplach:</b> vydatná laváž sterilním fyziologickým roztokem (0,9% NaCl).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card" style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+              <div>
+                <strong>WHO Global Guidelines (2018) k výplachu rány:</strong>
+                <span style="color: var(--muted); font-size: 14px; display: block;">Rutinní výplach rány roztokem <b>antibiotik se nedoporučuje</b> (riziko rezistence bez průkazného benefitu). U čistých/čistě kontaminovaných incizí lze zvážit vodný povidon-jod (PVP-I).</span>
+              </div>
+              <span class="badge warn" style="flex-shrink:0;">NO ATB LAVAGE</span>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SELECTIVE DEBRIDEMENT (BRIEF FRIEDRICH NOTE) -->
+    <section class="slide" data-title="Šetrný selektivní debridement" data-chapter="3" data-bg="#141e27" data-theme="dark" data-preset="debridement" data-time="03:45" data-note="Přepínačem 1/2 ukažte na fixním modelu odstranění devitalizovaných okrajů. Friedrichovu excizi jen krátce zmiňte jako historický milník 1898 — důraz dejte na moderní šetrný selektivní debridement.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">II. Techniky chirurgického ošetření</p>
+            <h2>Šetrný debridement &amp; příprava spodiny</h2>
+            <div class="state-tabs" data-state-group="debride">
+              <button type="button" class="state-tab active" data-state-val="before"><kbd>1</kbd> Nekrotický okraj</button>
+              <button type="button" class="state-tab" data-state-val="after"><kbd>2</kbd> Po debridementu</button>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Selektivní chirurgický debridement</h3>
+                <ul class="bullet-list">
+                  <li>Odstranění <b>pouze</b> devitalizovaných tkání, koagul a cizích těles po hranici kapilárního krvácení.</li>
+                  <li>Maximální šetření vitálních struktur (kůže, šlachy, nervově-cévní svazky).</li>
+                  <li>U komplikovaných a chronických ran koncept <b>TIME / TIMERS</b> (Tkáň, Infekce, Vlhkost, Okraje + Regenerace, Sociální faktory).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Další modality (chronické / kryté rány)</h3>
+                <ul class="bullet-list">
+                  <li><b>Autolytický:</b> hydrogely, hydrokoloidy (vlastní enzymy).</li>
+                  <li><b>Enzymatický:</b> kolagenázy u jemné nekrózy.</li>
+                  <li><b>Mechanický / hydrosurgery</b> a <b>larvální terapie</b> (<i>Lucilia sericata</i>).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="history-note">
+              <b>Historický kontext — Friedrichova excize (1898):</b> Paul Leopold Friedrich definoval „zlaté okno“ <b>6–8 hodin</b> (obličej až 12–24 h) k radikální kompletní excizi okrajů rány. Paušální excize je dnes opuštěna ve prospěch tkáň šetřícího selektivního debridementu; zůstává však princip včasného vyčištění rány.
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TETANUS & PERIOPERATIVE BUNDLE -->
+    <section class="slide" data-title="Profylaxe tetanu &amp; prevence SSI" data-chapter="3" data-bg="#f7f2ec" data-theme="light" data-preset="dock" data-time="04:45" data-note="Vlevo praktická tabulka pro službu na ambulanci dle SZÚ/ČVS (TEGA = pasivní imunizace do jiného svalu). Vpravo mezinárodní shoda WHO, francouzské SF2H a španělského projektu Infección Quirúrgica Zero.">
+      <div class="slide-inner">
+        <p class="kicker">II. Ošetření &amp; prevence infekce</p>
+        <h2>Profylaxe tetanu (ČR) &amp; perioperační <i>bundle</i> SSI</h2>
+        <div class="split-even" style="margin-top: 8px;">
+          <div class="card">
+            <h3>Postexpoziční profylaxe tetanu (SZÚ / ČVS · vyhl. 537/2006 Sb.)</h3>
+            <table class="med-table" style="margin-top: 6px;">
+              <thead>
+                <tr><th>Poslední očkování</th><th>Čistá rána</th><th>Znečištěná / riziková rána</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>&lt; 5 let</b></td>
+                  <td>Nic nepodávat</td>
+                  <td>Nic nepodávat (pouze ošetřit)</td>
+                </tr>
+                <tr>
+                  <td><b>5 – 10 let</b></td>
+                  <td>Zpravidla nic</td>
+                  <td><b>1× vakcína</b> (booster)</td>
+                </tr>
+                <tr>
+                  <td><b>&gt; 10 let / neznámé / neočkovaný</b></td>
+                  <td><b>1× vakcína</b> <span style="font-size:12px;color:var(--muted);display:block;">(u neočkovaných zahájit 3dávkové schéma)</span></td>
+                  <td><span class="badge warn">1× vakcína + TEGA 250 IU</span> <span style="font-size:12px;color:var(--muted);display:block;">simultánně do kontralaterálního svalu!</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p style="font-size: 12.5px; color: var(--muted); margin: 10px 0 0;">Rizikové rány: kontaminace zeminou, cizí tělesa, zhmoždění, hluboké bodné, popáleniny, nekrózy.</p>
+          </div>
+          <div class="card accent">
+            <h3>Perioperační <i>bundle</i> prevence SSI (WHO / SF2H / SNS)</h3>
+            <ul class="bullet-list" style="margin-top: 8px;">
+              <li><b>Příprava pole:</b> depilace jen při nutnosti elektrickým zastřihovačem (<i>clippers</i>), nikoli žiletkou (mikrotraumata → SSI).</li>
+              <li><b>ATB profylaxe:</b> podat do <b>60 min před incizí</b> (vankomycin/fluorochinolony do 120 min), u výkonů &gt; 3–4 h redózovat.</li>
+              <li><b>Antisepse pole:</b> přednostně alkoholové roztoky (chlorhexidin-alkohol).</li>
+              <li><b>Fyziologická optimalizace:</b> normotermie (<b>≥ 36,0 °C</b>), normoglykemie a adekvátní oxygenace.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CLOSURE TIMING -->
+    <section class="slide" data-title="Načasování uzávěru: 3 strategie" data-chapter="6" data-bg="#fbf7f0" data-theme="light" data-preset="closure" data-time="05:45" data-note="Přepínejte 1/2/3 — blok tkáně zůstává fixní, mění se pouze stav okrajů rány. Zdůrazněte rozdíl mezi primárním odloženým uzávěrem (4.–5. den) a sekundárním hojením.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">III. Techniky uzávěru rány</p>
+            <h2>Kdy ránu uzavřít? 3 strategie</h2>
+            <div class="state-tabs" data-state-group="closure">
+              <button type="button" class="state-tab active" data-state-val="primary"><kbd>1</kbd> Primární uzávěr</button>
+              <button type="button" class="state-tab" data-state-val="delayed"><kbd>2</kbd> Primární odložený</button>
+              <button type="button" class="state-tab" data-state-val="secondary"><kbd>3</kbd> Sekundární hojení</button>
+            </div>
+            <div class="state-panels" data-panel-group="closure">
+              <div class="state-panel card accent active" data-panel-val="primary">
+                <h3>1. Primární uzávěr (<i>Sanatio per primam intentionem</i>)</h3>
+                <ul class="bullet-list">
+                  <li><b>Indikace:</b> čisté, dobře prokrvené rány bez mrtvého prostoru a bez infekce.</li>
+                  <li><b>Mechanismus:</b> těsná anatomická aproximace okrajů ihned po ošetření.</li>
+                  <li><b>Výsledek:</b> minimální zánětlivá reakce, rychlá epitelizace (24–48 h), jemná jizva.</li>
+                </ul>
+              </div>
+              <div class="state-panel card amber" data-panel-val="delayed">
+                <h3>2. Primární odložený uzávěr (<i>Delayed primary closure</i>)</h3>
+                <ul class="bullet-list">
+                  <li><b>Indikace:</b> kontaminované rány (např. perforovaná apendicitida, válečná či znečištěná traumata).</li>
+                  <li><b>Postup:</b> podkoží a kůže ponechány otevřené pod vlhkým sterilním krytím; kontrola a definitivní sutura <b>4.–5. den</b>, pokud nevznikne infekce.</li>
+                  <li><b>Benefit:</b> dramatický pokles rizika hluboké ranné infekce při zachování dobré jizvy.</li>
+                </ul>
+              </div>
+              <div class="state-panel card warn" data-panel-val="secondary">
+                <h3>3. Sekundární hojení (<i>Sanatio per secundam intentionem</i>)</h3>
+                <ul class="bullet-list">
+                  <li><b>Indikace:</b> silně infikované rány, abscesy, <i>v. morsum</i>, rozsáhlé ztrátové defekty.</li>
+                  <li><b>Mechanismus:</b> defekt se vyplňuje <b>granulační tkání</b> ode dna, myofibroblasty ránu kontrahují, následná epitelizace z okrajů.</li>
+                  <li><b>Výsledek:</b> delší hojení, širší méně estetická jizva (případně druhotný kožní štěp).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: SUTURE MATERIALS & NEEDLES -->
+    <section class="slide" data-title="Šicí materiály, jehly &amp; extrakce stehů" data-chapter="6" data-bg="#f1f5f4" data-theme="light" data-preset="dock" data-time="06:45" data-note="Reálné foto jehel vpravo. Vysvětlete rozdíl monofil vs. polyfil (kapilarita!) a kdy bereme řeznou jehlu (kůže) vs. oblou (střevo, cévy).">
+      <div class="slide-inner">
+        <p class="kicker">III. Techniky uzávěru rány</p>
+        <h2>Šicí materiály, jehly &amp; doba extrakce stehů</h2>
+        <div class="split-60-40" style="margin-top: 8px;">
+          <div style="display: grid; gap: 10px;">
+            <div class="grid-2">
+              <div class="card">
+                <h3>Vstřebatelnost (podle doby udržení tahu)</h3>
+                <ul class="bullet-list">
+                  <li><b>Vstřebatelná:</b> krátkodobá (<i>Monocryl</i> – podkoží/kůže), střední (<i>Vicryl</i>), dlouhodobá na fascii (<i>PDS II</i> ~6 týdnů tahu).</li>
+                  <li><b>Nevstřebatelná:</b> kůže, cévy, šlachy — <i>Prolene</i>, <i>Ethilon / Dafilon</i>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Struktura vlákna</h3>
+                <ul class="bullet-list">
+                  <li><b>Monofil:</b> hladký průchod, minimální kapilarita a riziko SSI, vyšší paměť (více uzlů).</li>
+                  <li><b>Polyfil (pletené):</b> výborná manipulace a drží uzel, ale „efekt knotu“ pro bakterie.</li>
+                  <li><b>Triclosanová vlákna:</b> doporučena WHO &amp; NICE ke snížení SSI.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 6px;">
+                <h3 style="margin:0;">Jehly &amp; USP kalibrace</h3>
+                <span class="badge">Kůže: reverzně řezná · Orgány/cévy: oblá</span>
+              </div>
+              <table class="med-table">
+                <thead>
+                  <tr><th>Lokalizace</th><th>Doporučený USP</th><th>Extrakce stehů</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Obličej / víčka</td><td>5-0 až 6-0</td><td><b>3–5 dnů</b></td></tr>
+                  <tr><td>Krk / skalp</td><td>4-0 až 5-0</td><td><b>5–7 dnů</b></td></tr>
+                  <tr><td>Trup / horní končetina</td><td>3-0 až 4-0</td><td><b>7–10 dnů</b></td></tr>
+                  <tr><td>Záda / dolní končetina / klouby</td><td>2-0 až 3-0</td><td><b>10–14 dnů</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <figure class="photo-card tall" style="margin:0;">
+            <img src="assets/img/suture-needles.jpg" alt="Zahnutá chirurgická atraumatická jehla s vláknem v rukavici">
+            <figcaption class="photo-cap">
+              <strong>Atraumatická chirurgická jehla</strong>
+              Vlákno plynule navazuje na tělo jehly — minimalizuje traumatizaci kanálu oproti historické jehle s ouškem.
+              <span class="lic">Wikimedia Commons · CC0 · Autor: آرمین</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: SUTURE TECHNIQUES & ALTERNATIVES -->
+    <section class="slide" data-title="Techniky kožního stehu &amp; alternativy" data-chapter="6" data-bg="#fbf7f0" data-theme="light" data-preset="sutures" data-time="07:45" data-note="Tkáň vpravo zůstává úplně fixní — klávesami 1–4 přepínáte vedení stehu. Dole vlevo ukážete reálné fotky svorek a Steri-Strips (včetně upozornění NICE NG125 na vyšší riziko dehiscence u svorek).">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">III. Techniky uzávěru rány</p>
+            <h2>Kožní stehy &amp; bezstehové alternativy</h2>
+            <div class="state-tabs" data-state-group="suture">
+              <button type="button" class="state-tab active" data-state-val="simple"><kbd>1</kbd> Jednotlivý</button>
+              <button type="button" class="state-tab" data-state-val="donati"><kbd>2</kbd> Donati</button>
+              <button type="button" class="state-tab" data-state-val="allgower"><kbd>3</kbd> Allgöwer</button>
+              <button type="button" class="state-tab" data-state-val="intradermal"><kbd>4</kbd> Intradermální</button>
+            </div>
+            <div class="state-panels" data-panel-group="suture">
+              <div class="state-panel card active" data-panel-val="simple">
+                <h3>Jednotlivý uzlový steh</h3>
+                <p style="margin:0;font-size:14px;color:var(--muted);">Zlatý standard akutních ran. Vpich i výpich symetricky, uzel mimo linii rány. Výhoda: při počínající infekci lze uvolnit pouze jeden steh a ránu drénovat.</p>
+              </div>
+              <div class="state-panel card" data-panel-val="donati">
+                <h3>Donatiho steh (vertikální matracový)</h3>
+                <p style="margin:0;font-size:14px;color:var(--muted);">„Daleko–daleko, blízko–blízko“. Pevná aproximace pod tahem, zrušení mrtvého prostoru a přesná <b>everze</b> kožních okrajů.</p>
+              </div>
+              <div class="state-panel card" data-panel-val="allgower">
+                <h3>Allgöwerův steh (modifikovaný Donati)</h3>
+                <p style="margin:0;font-size:14px;color:var(--muted);">Na jedné straně prochází pouze <b>intradermálně</b> (bez povrchového vpichu) — méně ischemizuje citlivý kožní lalok a zanechává menší stopy.</p>
+              </div>
+              <div class="state-panel card" data-panel-val="intradermal">
+                <h3>Intradermální pokračovací steh (Halsted / Chassaignac)</h3>
+                <p style="margin:0;font-size:14px;color:var(--muted);">Vlákno vedeno horizontálně v dermis bez propíchnutí epidermis. Nejlepší kosmetický efekt, vyžaduje čistou ránu bez tahu.</p>
+              </div>
+            </div>
+            <div class="grid-3" style="margin-top: 10px;">
+              <figure class="photo-card" style="margin:0;">
+                <img src="assets/img/surgical-suture.jpg" alt="Jednotlivé uzlové stehy v praxi" style="height: 98px;">
+                <figcaption class="photo-cap">
+                  <strong>Jednotlivé stehy</strong>
+                  Uzly mimo osu incize, čisté hojení <i>p. i.</i>
+                  <span class="lic">CC0 · Wikimedia Commons</span>
+                </figcaption>
+              </figure>
+              <figure class="photo-card" style="margin:0;">
+                <img src="assets/img/surgical-staples.jpg" alt="Kovové chirurgické svorky po operaci kyčle" style="height: 98px;">
+                <figcaption class="photo-cap">
+                  <strong>Svorky (staplery)</strong>
+                  Rychlé (ortopedie, skalp); u SC vyšší dehiscence (<b>NICE NG125</b>).
+                  <span class="lic">CC BY 3.0 · K.-H. Wellmann</span>
+                </figcaption>
+              </figure>
+              <figure class="photo-card" style="margin:0;">
+                <img src="assets/img/steri-strips.jpg" alt="Náplasťové stripy Steri-Strip na ráně" style="height: 98px;">
+                <figcaption class="photo-cap">
+                  <strong>Stripy &amp; lepidla</strong>
+                  Nízkotahové rány; kyanoakrylát odpadá za 7–10 d.
+                  <span class="lic">CC BY 2.0 · rileyroxx</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: STITCH TRIAL & NON-CLOSURE (OPEN ABDOMEN, TRACTION, NPWT) -->
+    <section class="slide" data-title="Uzávěr fascie (STITCH) &amp; neuzavření rány" data-chapter="6" data-bg="#131c24" data-theme="dark" data-preset="dock" data-time="08:45" data-note="Dva zásadní koncepty moderní chirurgie: 1) STITCH trial pro uzávěr laparotomie (small bites + poměr SL:WL ≥ 4:1); 2) Kdy a jak ránu vědomě NEuzavírat: Open abdomen (NPWT + dynamická trakce proti lateralizaci fascie, nouzově Bogotá bag) a končetinové fasciotomie (shoelace dermatrakce).">
+      <div class="slide-inner">
+        <p class="kicker">III. Uzávěr fascie &amp; dočasné neuzavření rány</p>
+        <h2>STITCH trial (EHS) &amp; strategie neuzavření rány</h2>
+        <div class="split-60-40" style="margin-top: 8px; align-items: stretch;">
+          <div style="display: grid; gap: 10px;">
+            <div class="card accent">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="margin:0;">Uzávěr střední laparotomie — STITCH trial (<i>Lancet</i> 2015)</h3>
+                <span class="badge">SL:WL ≥ 4 : 1</span>
+              </div>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><b>Technika <i>small bites</i>:</b> vpichy <b>5 mm</b> od okraje po <b>5 mm</b>, zabírat <b>pouze aponeurózu</b> (ne sval/podkoží), pokračovací pomalu vstřebatelný monofil (např. PDS 2-0).</li>
+                <li><b>Výsledek:</b> pokles incizionálních kýl za 1 rok z <b>21 % na 13 %</b> (<i>p</i> = 0,013).</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Možnosti vědomého NEuzavření rány (WSES guidelines)</h3>
+              <ul class="bullet-list" style="margin-top: 6px;">
+                <li><b>Open abdomen / TAC</b> (<i>damage control</i>, abdominální kompartment syndrom, těžká peritonitida):
+                  <span class="sub">• <b>NPWT s viscerální ochrannou fólií</b> — zlatý standard; odvádí zánětlivý exsudát, snižuje edém střev; revize každých 24–48 h, cíl definitivního uzávěru do 5–7 dnů.</span>
+                  <span class="sub">• <b>Dynamická fasciální trakce</b> (brání lateralizaci fascie): <i>mesh-mediated fascial traction</i> (VAWCM + NPWT), <b>Wittmann patch</b> („suchý zip“ na fascii), elastická trakce.</span>
+                  <span class="sub">• <b>Bogotá bag</b> (sterilní fólie přišitá k okrajům): pouze v omezených podmínkách — bez podtlaku a bez trakce.</span>
+                </li>
+                <li><b>Končetiny &amp; rozsáhlé defekty</b> (např. po fasciotomii): <b>dermatrakce („shoelace“ technika</b> se silikonovými vessel-loopy), NPWT, nebo sekundární hojení → <b>kožní štěp (STSG) / lalok</b>.</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="photo-card tall" style="margin:0;">
+            <img src="assets/img/npwt-wound.jpg" alt="Podtlaková terapie rány (NPWT) na dolní končetině">
+            <figcaption class="photo-cap">
+              <strong>Podtlaková terapie (NPWT / VAC)</strong>
+              Makro- a mikrodeformace stimuluje angiogenezi, odsává exsudát a redukuje edém (otevřené defekty i incizionální ciNPWT).
+              <span class="lic">Wikimedia Commons · CC BY-SA 3.0 · Jmarchn</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: 4 PHASES OF HEALING -->
+    <section class="slide" data-title="Fyziologie hojení: 4 fáze" data-chapter="10" data-bg="#fbf7f0" data-theme="light" data-preset="healing" data-time="10:00" data-note="Tkáň vpravo je fixní; klávesami 1–4 přepínejte čtyři fáze hojení. Vlevo dole je reálná histologie granulační tkáně (kapiláry + zánětlivé buňky + fibroblasty).">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">IV. Fyziologie hojení ran</p>
+            <h2>4 překrývající se fáze hojení</h2>
+            <div class="state-tabs" data-state-group="healing">
+              <button type="button" class="state-tab active" data-state-val="0"><kbd>1</kbd> Hemostáza</button>
+              <button type="button" class="state-tab" data-state-val="1"><kbd>2</kbd> Zánět</button>
+              <button type="button" class="state-tab" data-state-val="2"><kbd>3</kbd> Proliferace</button>
+              <button type="button" class="state-tab" data-state-val="3"><kbd>4</kbd> Remodelace</button>
+            </div>
+            <div class="state-panels" data-panel-group="healing">
+              <div class="state-panel card active" data-panel-val="0">
+                <h3>1. Hemostáza (minuty)</h3>
+                <ul class="bullet-list">
+                  <li>Okamžitá lokální <b>vazokonstrikce</b> a aktivace koagulační kaskády.</li>
+                  <li>Destičková zátka uvolňuje <b>PDGF a TGF-β</b>; fibrinogen → síť <b>fibrinu</b> (provizorní matrix).</li>
+                </ul>
+              </div>
+              <div class="state-panel card" data-panel-val="1">
+                <h3>2. Zánět / exsudativní fáze (dny 1–4)</h3>
+                <ul class="bullet-list">
+                  <li>Vazodilatace a zvýšená permeabilita (histamin, prostaglandiny).</li>
+                  <li><b>Neutrofily (PMN)</b> vrcholí za 24–48 h → <b>Makrofágy (48–72 h)</b> jsou klíčovými orchestrátory hojení (VEGF, FGF, TGF-β).</li>
+                </ul>
+              </div>
+              <div class="state-panel card accent" data-panel-val="2">
+                <h3>3. Proliferace (dny 3–21)</h3>
+                <ul class="bullet-list">
+                  <li><b>Angiogeneze (VEGF):</b> novotvorba kapilár → růžová <b>granulační tkáň</b>.</li>
+                  <li>Fibroblasty tvoří <b>kolagen typu III</b>; <b>myofibroblasty</b> stahují okraje; keratinocyty reepitelizují povrch.</li>
+                </ul>
+              </div>
+              <div class="state-panel card" data-panel-val="3">
+                <h3>4. Remodelace / maturace (týdny až &gt;1 rok)</h3>
+                <ul class="bullet-list">
+                  <li>Matrixové metaloproteinázy (MMP) nahrazují křehký <b>kolagen III → pevný kolagen I</b>.</li>
+                  <li>Kovalentní zesíťování (lysyloxidáza), ústup cév a buněčnosti → blednutí a oploštění jizvy.</li>
+                </ul>
+              </div>
+            </div>
+            <figure class="photo-card" style="margin: 10px 0 0; flex-direction: row; align-items: center;">
+              <img src="assets/img/granulation-histo.jpg" alt="Histopatologie edematózní granulační tkáně, H&amp;E" style="width: 170px; height: 106px; flex-shrink: 0;">
+              <figcaption class="photo-cap">
+                <strong>Granulační tkáň (H&amp;E mikroskopie)</strong>
+                Novotvořené kapiláry obklopené fibroblasty, edematózní matrix a zánětlivým infiltrátem.
+                <span class="lic">Wikimedia Commons · CC0 · Mikael Häggström, M.D.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: TENSILE STRENGTH & RISK FACTORS -->
+    <section class="slide" data-title="Pevnost jizvy (pravidlo 80 %) &amp; faktory hojení" data-chapter="10" data-bg="#f1f5f4" data-theme="light" data-preset="dock" data-time="11:00" data-note="Křivka pevnosti v tahu: zdůrazněte praktický dopad pro pacienta — ve 2. týdnu má jizva jen ~15–20 % pevnosti, v 6. týdnu ~50–60 % a maxima dosahuje kolem 80 %, nikdy 100 %.">
+      <div class="slide-inner">
+        <p class="kicker">IV. Fyziologie hojení ran</p>
+        <h2>Pevnost jizvy v tahu &amp; faktory poruchy hojení</h2>
+        <div class="split-even" style="margin-top: 8px;">
+          <div class="chart-box">
+            <h3 style="margin-bottom: 8px;">Nárůst pevnosti jizvy v tahu („pravidlo 80 %“)</h3>
+            <svg class="chart-svg" viewBox="0 0 480 260" aria-label="Graf pevnosti jizvy v tahu v čase">
+              <!-- Axes & grid -->
+              <line x1="48" y1="20" x2="48" y2="220" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <line x1="48" y1="220" x2="455" y2="220" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+              <line x1="48" y1="60" x2="455" y2="60" stroke="#0f766e" stroke-dasharray="5 5" stroke-opacity="0.55"/>
+              <text x="452" y="54" text-anchor="end" fill="#0f766e" font-size="11" font-family="ui-monospace, monospace" font-weight="700">MAX ~80 % původní pevnosti</text>
+              <line x1="48" y1="20" x2="455" y2="20" stroke="currentColor" stroke-dasharray="2 4" stroke-opacity="0.2"/>
+              <text x="40" y="24" text-anchor="end" fill="currentColor" opacity="0.6" font-size="10">100%</text>
+              <text x="40" y="64" text-anchor="end" fill="currentColor" opacity="0.7" font-size="10">80%</text>
+              <text x="40" y="120" text-anchor="end" fill="currentColor" opacity="0.6" font-size="10">50%</text>
+              <text x="40" y="224" text-anchor="end" fill="currentColor" opacity="0.6" font-size="10">0%</text>
+              <!-- X labels -->
+              <text x="58" y="240" fill="currentColor" opacity="0.7" font-size="11">0</text>
+              <text x="135" y="240" fill="currentColor" opacity="0.7" font-size="11">2 týdny</text>
+              <text x="240" y="240" fill="currentColor" opacity="0.7" font-size="11">6 týdnů</text>
+              <text x="345" y="240" fill="currentColor" opacity="0.7" font-size="11">3 měsíce</text>
+              <text x="425" y="240" fill="currentColor" opacity="0.7" font-size="11">1 rok</text>
+              <!-- Animated curve -->
+              <path class="curve-path" d="M 48 218 C 95 212, 125 190, 152 178 C 190 158, 225 112, 260 98 C 310 78, 360 63, 448 60" fill="none" stroke="#b8323c" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Key markers -->
+              <circle cx="152" cy="178" r="4.5" fill="#b8323c"/>
+              <text x="160" y="192" fill="currentColor" font-size="11" font-weight="700">~15–20 %</text>
+              <circle cx="260" cy="98" r="4.5" fill="#b8323c"/>
+              <text x="268" y="114" fill="currentColor" font-size="11" font-weight="700">~50–60 %</text>
+              <circle cx="445" cy="60" r="4.5" fill="#0f766e"/>
+            </svg>
+          </div>
+          <div style="display: grid; gap: 12px;">
+            <div class="card">
+              <h3>Lokální faktory poruchy hojení</h3>
+              <ul class="bullet-list">
+                <li><b>Ischemie a hypoxie</b> (těsné stehy, edém, PAD, venózní insuficience).</li>
+                <li><b>Infekce</b> (bakteriální zátěž &gt; 10<sup>5</sup>/g tkáně prodlužuje zánětlivou fázi).</li>
+                <li><b>Hematom, serom, cizí těleso</b> (mrtvý prostor a živná půda).</li>
+                <li>Mechanický <b>tah</b> na okraje, předchozí <b>radioterapie</b>.</li>
+              </ul>
+            </div>
+            <div class="card warn">
+              <h3>Celkové faktory pacienta</h3>
+              <ul class="bullet-list">
+                <li><b>Diabetes mellitus:</b> mikroangiopatie + porucha funkce neutrofilů.</li>
+                <li><b>Malnutrice:</b> hypoalbuminemie, deficit <b>vitaminu C</b> (hydroxylace kolagenu) a <b>zinku</b>.</li>
+                <li><b>Kouření:</b> nikotin → vazokonstrikce; CO → tkáňová hypoxie.</li>
+                <li>Kortikoidy a imunosuprese, pokročilý věk, uremie, jaterní selhání.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: EARLY COMPLICATIONS (HEMATOMA, SEROMA, SSI) -->
+    <section class="slide" data-title="Časné komplikace: hematom, serom &amp; SSI" data-chapter="12" data-bg="#f7f2ec" data-theme="light" data-preset="ssi" data-time="12:00" data-note="Přepínejte 1–3 pro anatomické úrovně SSI dle CDC na fixním modelu tkáně. Zdůrazněte zásadu Ubi pus, ibi evacua a kdy stačí drenáž vs. kdy dáváme systémová ATB.">
+      <div class="slide-inner">
+        <div class="split-stage">
+          <div>
+            <p class="kicker">V. Komplikace hojení ran</p>
+            <h2>Časné komplikace: hematom, serom &amp; SSI</h2>
+            <div class="state-tabs" data-state-group="ssi">
+              <button type="button" class="state-tab active" data-state-val="0"><kbd>1</kbd> Superficiální SSI</button>
+              <button type="button" class="state-tab" data-state-val="1"><kbd>2</kbd> Hluboká SSI</button>
+              <button type="button" class="state-tab" data-state-val="2"><kbd>3</kbd> Orgánová / prostorová</button>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Hematom &amp; Serom</h3>
+                <ul class="bullet-list">
+                  <li>Hromadění krve / lymfy v mrtvém prostoru; tlakem ischemizují okraje a živí bakterie.</li>
+                  <li><b>Léčba:</b> malý serom punkce/observace; tenzní hematom → evakuace, revize hemostázy.</li>
+                </ul>
+              </div>
+              <div class="card warn">
+                <h3>CDC/NHSN definice SSI (30 d / 90 d s implantátem)</h3>
+                <ul class="bullet-list">
+                  <li><b>Superficiální:</b> kůže a podkoží (vždy do 30 dnů).</li>
+                  <li><b>Hluboká:</b> fascie a svalové vrstvy (30 / 90 dnů).</li>
+                  <li><b>Orgánová / prostorová:</b> dutina pod fascií — absces, peritonitida (30 / 90 dnů).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="card accent" style="margin-top: 10px;">
+              <h3>Management hnisající rány (<i>Ubi pus, ibi evacua</i>)</h3>
+              <p style="margin:0;font-size:14px;line-height:1.45;">Rozpuštění stehů, evakuace retence a odběr vzorku ze spodiny <b>až po oplachu FR</b> (nikoli stěr z povrchového hnisu) → lokální drenáž / NPWT. Systémová <b>ATB</b> jsou indikována při šířící se flegmóně/celulitině, přítomnosti implantátu nebo systémové odpovědi (sepse). Klidnou primární suturu ponecháváme bez rutinních antiseptik (<b>HAS / WHO</b>).</p>
+            </div>
+          </div>
+          <div class="stage-slot" data-slot></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: DEHISCENCE & EVISCERATION -->
+    <section class="slide" data-title="Dehiscence a eviscerace" data-chapter="12" data-bg="#18232d" data-theme="dark" data-preset="dock" data-time="13:00" data-note="Důraz na varovný příznak lososově růžového sekretu 5.–8. PO den a chirurgickou rozvahu: konzervativní postup u parciální dehiscence vs. urgentní sálová revize (resutura / síťka / TAC) u kompletní dehiscence a eviscerace.">
+      <div class="slide-inner">
+        <p class="kicker">V. Komplikace hojení ran · Urgentní stav</p>
+        <h2>Dehiscence rány &amp; eviscerace</h2>
+        <div class="split-60-40" style="margin-top: 8px; align-items: stretch;">
+          <div style="display: grid; gap: 10px;">
+            <div class="card warn">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <h3 style="margin:0;">Klinický varovný signál (5.–8. PO den)</h3>
+                <span class="badge warn">LOSOSOVÝ SEKRET</span>
+              </div>
+              <p style="margin:6px 0 0;font-size:14.5px;line-height:1.45;">Náhlý <b>lososově růžový serosanguinolentní výtok</b> z laparotomické rány (často po zakašlání nebo pocitu „prasknutí“) signalizuje rozestup hluboké fascie před otevřením kůže.</p>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Rozsah &amp; rizikové faktory</h3>
+                <ul class="bullet-list">
+                  <li><b>Parciální:</b> rozestup kůže/podkoží, fascie drží.</li>
+                  <li><b>Úplná:</b> rozestup všech vrstev včetně fascie; krytá kůží = časná kýla, otevřená = <b>eviscerace</b>.</li>
+                  <li><b>Příčiny:</b> SSI, zvýšený nitrobřišní tlak (kašel, ileus, ascites), technická chyba uzlu, malnutrice, kortikoidy.</li>
+                </ul>
+              </div>
+              <div class="card accent">
+                <h3>Terapeutická rozvaha &amp; řešení</h3>
+                <ul class="bullet-list">
+                  <li><b>Parciální (fascie drží):</b> lokální debridement, NPWT či sekundární sutura.</li>
+                  <li><b>Eviscerace — primárně:</b> sterilní vlhké krytí (teplý FR, nereponovat <i>in situ</i>), i.v. ATB.</li>
+                  <li><b>Urgentní sálová revize:</b> vitalita kliček, laváž, resutura fascie (ev. síťka / <b>TAC – open abdomen</b>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figure class="photo-card tall" style="margin:0;">
+            <img src="assets/img/wound-dehiscence.jpg" alt="Rozestup operační rány (dehiscence) po plastice tříselné kýly">
+            <figcaption class="photo-cap">
+              <strong>Dehiscence operační rány</strong>
+              Rozestup kožních i podkožních okrajů s obnažením spodiny rány po předchozí sutuře.
+              <span class="lic">Wikimedia Commons · CC BY-SA 3.0 · User:Phoenix119</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: LATE COMPLICATIONS -->
+    <section class="slide" data-title="Pozdní komplikace: jizvy, kýla, Marjolinův vřed" data-chapter="12" data-bg="#fbf7f0" data-theme="light" data-preset="dock" data-time="13:50" data-note="Srovnejte obě reálné fotografie vedle sebe: hypertrofická jizva respektuje hranici řezu, keloid ji nádorovitě přerůstá. Stručně připomeňte kýlu v jizvě a Marjolinův vřed.">
+      <div class="slide-inner">
+        <p class="kicker">V. Komplikace hojení ran</p>
+        <h2>Pozdní komplikace: hypertrofická jizva vs. keloid</h2>
+        <div class="split-even" style="margin-top: 8px; align-items: stretch;">
+          <div class="grid-2">
+            <figure class="photo-card medium" style="margin:0;">
+              <img src="assets/img/hypertrophic-scar.jpg" alt="Hypertrofická jizva na předloktí 4 měsíce po poranění">
+              <figcaption class="photo-cap">
+                <strong>Hypertrofická jizva</strong>
+                Respektuje původní linii rány, vzniká brzy, má tendenci k postupné regresi.
+                <span class="lic">CC BY-SA 3.0 · Cgomez447</span>
+              </figcaption>
+            </figure>
+            <figure class="photo-card medium" style="margin:0;">
+              <img src="assets/img/keloid-scar.jpg" alt="Pooperační keloidní jizva přesahující okraje původního řezu">
+              <figcaption class="photo-cap">
+                <strong>Keloid</strong>
+                Nádorovitě <b>přerůstá hranice</b> původního řezu, neregreduje, vysoká recidiva po prosté excizi.
+                <span class="lic">CC BY-SA 3.0 · Htirgan</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div style="display: grid; gap: 10px;">
+            <div class="card" style="padding: 8px 12px;">
+              <table class="med-table">
+                <thead>
+                  <tr><th>Znak</th><th>Hypertrofická jizva</th><th>Keloid</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Hranice rány</td><td><b>Zůstává v hranicích</b></td><td><b>Přerůstá do okolí</b></td></tr>
+                  <tr><td>Průběh</td><td>Často spontánně regreduje</td><td>Perzistuje / progreduje</td></tr>
+                  <tr><td>Predilekce</td><td>Zóny pod tahem, klouby</td><td>Sternum, ramena, ušní lalůčky</td></tr>
+                  <tr><td>Terapie</td><td>Silikon, tlak, i.l. kortikoidy</td><td>I.l. triamcinolon + kryo / RT; samotná excize = recidiva!</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Kýla v jizvě (<i>Hernia in cicatrice</i>)</h3>
+                <p style="margin:0;font-size:13px;color:var(--muted);">Výskyt až 10–20 % po laparotomii; prevence technikou <i>small bites</i> (STITCH) a kontrolou SSI.</p>
+              </div>
+              <div class="card warn">
+                <h3>Marjolinův vřed</h3>
+                <p style="margin:0;font-size:13px;color:var(--muted);">Maligní zvrat chronické nehojící se rány nebo nestabilní jizvy nejčastěji ve <b>spinocelulární karcinom</b> → při změně vzhledu vždy biopsie!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: SOURCES & AI DISCLAIMER -->
+    <section class="slide" data-title="Zdroje, licence &amp; AI disclaimer" data-chapter="15" data-bg="#131c24" data-theme="dark" data-preset="dock" data-time="14:40" data-note="Závěrečný slide s ověřenými českými, anglickými, francouzskými a španělskými zdroji, kompletní atribucí fotografií a transparentním prohlášením o použití AI.">
+      <div class="slide-inner">
+        <p class="kicker">VI. Literatura, obrazové licence &amp; prohlášení</p>
+        <h2>Odborné zdroje &amp; AI disclaimer</h2>
+        <div class="grid-2" style="margin-top: 8px; gap: 12px;">
+          <div class="card">
+            <h3>České a anglické zdroje (CS / EN)</h3>
+            <ul class="bullet-list" style="gap: 6px; font-size: 13px;">
+              <li><b>[CS]</b> Zeman M., Krška Z. a kol. <i>Chirurgická propedeutika</i>. 3. vyd. Praha: Grada, 2011.</li>
+              <li><b>[CS]</b> SZÚ &amp; ČVS: <i>Doporučení pro postexpoziční profylaxi tetanu při poranění</i>; WikiSkripta (1. LF UK).</li>
+              <li><b>[EN]</b> Townsend C. M. et al. <i>Sabiston Textbook of Surgery</i> (21st ed.) / Brunicardi F. C. <i>Schwartz’s Principles of Surgery</i> (11th ed.).</li>
+              <li><b>[EN]</b> WHO: <i>Global Guidelines for the Prevention of Surgical Site Infection</i> (2nd ed., 2018); NICE Guideline <b>NG125</b> (2019/2020).</li>
+              <li><b>[EN]</b> Deerenberg E. B. et al. Small bites versus large bites for closure of abdominal midline incisions (<b>STITCH</b>). <i>The Lancet</i>, 2015;386:1254–60.</li>
+              <li><b>[EN]</b> Coccolini F. et al. <b>WSES</b> guidelines on the open abdomen. <i>World J Emerg Surg</i>, 2018;13:7.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Francouzské a španělské zdroje (FR / ES) &amp; obrazová média</h3>
+            <ul class="bullet-list" style="gap: 6px; font-size: 13px;">
+              <li><b>[FR]</b> Haute Autorité de Santé (<b>HAS</b>): <i>Les pansements : indications et utilisations recommandées</i> (plaies chirurgicales suturées).</li>
+              <li><b>[FR]</b> Société Française d’Hygiène Hospitalière (<b>SF2H</b>): <i>Gestion préopératoire du risque infectieux</i> (prévention des ISO).</li>
+              <li><b>[ES]</b> Ministerio de Sanidad / GuíaSalud &amp; Proyecto <b>Infección Quirúrgica Zero</b>: <i>Guía de Práctica Clínica para la Seguridad del Paciente Quirúrgico</i>.</li>
+              <li><b>[ES]</b> <b>GNEAUPP</b>: <i>Documentos técnicos sobre el manejo de heridas agudas y quirúrgicas</i>.</li>
+              <li><b>Klinické fotografie (Wikimedia Commons):</b> آرمین (CC0), Own work / Surgical_suture (CC0), K.-H. Wellmann (CC BY 3.0), rileyroxx (CC BY 2.0), Jmarchn (CC BY-SA 3.0), M. Häggström (CC0), Phoenix119 (CC BY-SA 3.0), Cgomez447 (CC BY-SA 3.0), Htirgan (CC BY-SA 3.0).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card accent" style="margin-top: 10px; margin-right: 142px;">
+          <h3 style="font-size: 14px; margin-bottom: 4px;">Prohlášení o využití umělé inteligence (AI Disclaimer)</h3>
+          <p style="margin:0; font-size: 13px; line-height: 1.48;">Při návrhu vizuální struktury, jazykové editaci a programovém zpracování této interaktivní prezentace byly jako podpůrný nástroj využity systémy generativní umělé inteligence. Veškerý odborný medicínský obsah, klinická doporučení, číselné údaje a citované literární zdroje byly ověřeny autorkou prezentace vůči standardní chirurgické literatuře a platným doporučeným postupům. Všechny použité klinické a histopatologické snímky jsou autentické fotografie z otevřených licencovaných repozitářů (Wikimedia Commons).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="nav-controls">
+    <button type="button" id="prevBtn" aria-label="Předchozí slide">←</button>
+    <button type="button" id="nextBtn" aria-label="Další slide">→</button>
+    <span class="nav-hint">1–4 podstavy · N poznámky · G přehled · F celá obrazovka</span>
+  </div>
+
+  <aside class="notes-drawer" id="notesDrawer" aria-hidden="true">
+    <div class="notes-head">
+      <span id="notesMeta">Slide 01 / 16 · Cíl 00:00</span>
+      <div class="timer-controls">
+        <span id="stopwatch">00:00 / 15:00</span>
+        <button type="button" id="timerStartBtn">Start</button>
+        <button type="button" id="timerResetBtn">Reset</button>
+        <button type="button" id="notesCloseBtn">✕</button>
+      </div>
+    </div>
+    <p class="notes-body" id="notesBody"></p>
+  </aside>
+
+  <div class="overview-modal" id="overviewModal" aria-hidden="true">
+    <div class="overview-head">
+      <h3 style="margin:0;">Přehled prezentace (16 slidů · ~15 min)</h3>
+      <button type="button" class="icon-btn" id="overviewCloseBtn" style="color:#fff;border-color:rgba(255,255,255,0.25);">Zavřít (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script type="module" src="js/deck.js"></script>
+</body>
+</html>
