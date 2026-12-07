@@ -1,7 +1,7 @@
 # Poznámky přednášejícího — Rány v chirurgické praxi
-**Autorka:** Viola Kintrová · 4. ročník VL  
+**Autorka:** Viola Kintrová · 4. ročník všeobecného lékařství  
 **Celková stopáž:** ~15 minut (16 slidů · průměrně ~50–60 s na slide)  
-**Ovládání prezentace:** `→` / `←` / `Mezerník` posun slidů · `1–4` přepínání podstavů na vybraných slidech · `N` krátká nápověda se stopkami · `G` přehled všech slidů · `F` celá obrazovka
+**Ovládání prezentace (sjednocené!):** Celou prezentaci od začátku do konce odprezentuješ **pouze šipkou `→` (nebo `Mezerníkem` / klikerem)** a zpět `←`. Na slidech **7, 9 a 11**, kde se mění textové panely i 3D demonstrace, šipka `→` automaticky prokrokuje jednotlivé podstavy (`1 → 2 → 3 (→ 4)`) a teprve pak přejde na další slide (vpravo nahoře i nad kartou vždy vidíš např. `Krok 1 ze 4 · šipka →`). Na slidech **3, 5 a 13** běží 3D ukázky **zcela automaticky** — nemusíš vůbec mačkat čísla `1–4`! *(Zkratky pro orientaci: `Shift + →` přeskočí celý slide · `N` stopky a stručná nápověda · `G` přehled slidů · `F` celá obrazovka.)*
 
 > [!TIP]
 > **Jak s dokumentem pracovat při prezentaci:** U každého slidu máš nahoře **heslovitý checklist („Co nezapomenout zmínit“)**, na který stačí mrknout během 2 vteřin a mluvit vlastními slovy. Pod ním jsou pak **rozvedené poznámky** pro přípravu a případné doplňující dotazy vyučujícího.
@@ -37,14 +37,14 @@ Z klinického hlediska jsou nejzrádnější dvě skupiny: zaprvé **bodná rán
 
 ---
 
-## Slide 03 — Klasifikace kontaminace & riziko SSI (CDC)
-**Čas:** `01:45 – 02:45` (~60 s) · **Interakce:** volitelně klávesy `1–4` zvýrazní kontaminaci v ráně
+## Slide 03 — Kontaminace & riziko ranné infekce — SSI (CDC)
+**Čas:** `01:45 – 02:45` (~60 s) · **Interakce:** **žádná** (3D model vpravo automaticky cyklicky ukazuje třídy I–IV; při přejetí myší nad řádek tabulky se zobrazí daná třída)
 
 ### Co nezapomenout zmínit
-- 4 třídy kontaminace dle CDC (I Čistá → IV Špinavá/infikovaná) přímo predikují riziko SSI.
-- **Třída I (< 2 %):** elektivní výkon bez otevření dutých orgánů (tříselná kýla, štítná žláza, TEP) — ATB profylaxe jen u implantátu nebo vysoce rizikových výkonů (kardio/neurochirurgie).
-- **Třída II (3–10 %):** kontrolované otevření GIT, žlučových, močových nebo dýchacích cest (elektivní cholecystektomie, resekce střeva) — jednorázová perioperační ATB profylaxe + primární uzávěr.
-- **Třída III (10–20 %):** čerstvé úrazové rány, hrubší únik obsahu GIT, akutní nehnisavý zánět — ATB, debridement, zvážit odložený uzávěr.
+- 4 třídy kontaminace dle **CDC** (*Centers for Disease Control and Prevention*, I Čistá → IV Špinavá) přímo predikují riziko **SSI** (*Surgical Site Infection* — infekce v místě chirurgického výkonu).
+- **Třída I (< 2 %):** elektivní výkon bez otevření dutých orgánů (tříselná kýla, štítná žláza, kloubní náhrada) — antibiotická (ATB) profylaxe jen u implantátu nebo vysoce rizikových výkonů (kardio/neurochirurgie).
+- **Třída II (3–10 %):** kontrolované otevření trávicího traktu (GIT), žlučových, močových nebo dýchacích cest (elektivní cholecystektomie, resekce střeva) — jednorázová perioperační ATB profylaxe + primární uzávěr.
+- **Třída III (10–20 %):** čerstvé úrazové rány, větší únik obsahu GIT, akutní nehnisavý zánět — ATB, debridement, zvážit odložený uzávěr.
 - **Třída IV (> 25–40 %):** stará traumatická rána s nekrózou, perforace střeva, hnis/absces — **nikdy neuzavírat kůži primárně** + plná terapeutická ATB léčba.
 
 ### Poznámky k výkladu
@@ -68,16 +68,16 @@ Okolí rány dezinfikujeme od okraje směrem ven; samotnou spodinu rány pak vyd
 ---
 
 ## Slide 05 — Šetrný debridement & příprava spodiny
-**Čas:** `03:45 – 04:45` (~60 s) · **Interakce:** klávesy `1` (Nekrotický okraj) a `2` (Po debridementu)
+**Čas:** `03:45 – 04:45` (~60 s) · **Interakce:** **žádná** (3D model vpravo automaticky v plynulé smyčce ukazuje snesení nekrotického okraje skalpelem po zdravou krvácející tkáň)
 
 ### Co nezapomenout zmínit
-- Přepnout `1 → 2` na modelu: cílem debridementu je odstranit devitalizovanou tkáň, biofilmy a cizí tělesa až po zdravou, kapilárně krvácející tkáň.
+- Cílem debridementu je odstranit devitalizovanou tkáň, biofilmy a cizí tělesa až po zdravou, kapilárně krvácející tkáň (jak ukazuje automatická animace skalpelu vpravo).
 - Moderní trend = **selektivní, tkáň šetřící debridement** (chráníme nervy, cévy, šlachy a životaschopnou kůži).
-- U komplikovaných a chronických ran dalších 5 modalit (autolytický, enzymatický, mechanický/hydrosurgery, larvální *Lucilia sericata*) a koncept **TIME / TIMERS**.
-- **Friedrichova excize (1898)** jen jako krátká historická poznámka: paušální vytnutí celé rány v „okně 6–8 h“ je dnes překonané, zůstává z ní jen myšlenka časového faktoru množení bakterií.
+- U komplikovaných a chronických ran nechirurgické modality (autolytický, enzymatický, vodní paprsek – *hydrosurgery*, larvální terapie *Lucilia sericata*) a schéma **TIME / TIMERS** (Tkáň, Infekce, Vlhkost, Okraje + Regenerace a Sociální faktory).
+- **Friedrichova excize (1898)** jen jako krátká historická poznámka: paušální blokové vytnutí celé rány v „okně 6–8 h“ je dnes překonané, zůstává z ní jen myšlenka časového faktoru množení bakterií.
 
 ### Poznámky k výkladu
-Na výplach navazuje debridement — tedy odstranění devitalizovaných, zhmožděných okrajů, které by v ráně sloužily jako živná půda pro bakterie a bránily hojení *(přepnout na `2`)*. Historicky se učila tzv. Friedrichova excize z roku 1898, tedy kompletní vytnutí celé rány v bloku do 6 až 8 hodin (na obličeji díky bohaté vaskularizaci až do 12–24 hodin). Dnes už ale takto radikálně vitální tkáň neobětujeme — provádíme **šetrný selektivní chirurgický debridement**, kdy snášíme pouze skutečně avitální tkáň po hranici drobného kapilárního krvácení a přísně šetříme ušlechtilé struktury. U chronických nebo nehojících se ran pak využíváme i nechirurgické formy — autolytický debridement pomocí hydrogelů, enzymatický kolagenázami či larvální terapii — a řídíme se schématem TIME, respektive rozšířeným TIMERS (Tkáň, Infekce/zánět, Vlhkost, Okraje + Regenerace a Sociální faktory pacienta).
+Na výplach navazuje debridement — tedy odstranění devitalizovaných, zhmožděných okrajů, které by v ráně sloužily jako živná půda pro bakterie a bránily hojení. Historicky se učila tzv. Friedrichova excize z roku 1898, tedy kompletní vytnutí celé rány v bloku do 6 až 8 hodin (na obličeji díky bohaté vaskularizaci až do 12–24 hodin). Dnes už ale takto radikálně vitální tkáň neobětujeme — provádíme **šetrný selektivní chirurgický debridement**, kdy snášíme pouze skutečně avitální tkáň po hranici drobného kapilárního krvácení a přísně šetříme ušlechtilé struktury. U chronických nebo nehojících se ran pak využíváme i nechirurgické formy — autolytický debridement pomocí hydrogelů, enzymatický kolagenázami či larvální terapii — a řídíme se schématem TIME, respektive rozšířeným TIMERS (Tkáň, Infekce/zánět, Vlhkost, Okraje + Regenerace a Sociální faktory pacienta).
 
 ---
 
@@ -97,17 +97,17 @@ Vpravo pak vidíme mezinárodní konsenzus prevence perioperačních infekcí (W
 ---
 
 ## Slide 07 — Kdy ránu uzavřít? 3 strategie
-**Čas:** `05:45 – 06:45` (~55 s) · **Interakce:** klávesy `1`, `2`, `3` přepínají stav okrajů na fixním modelu
+**Čas:** `05:45 – 06:45` (~55 s) · **Interakce:** **3× šipka `→`** (automaticky prokrokuje podstavy `1 → 2 → 3` na kartě i 3D řezu a po 3. kroku přejde na Slide 08)
 
 ### Co nezapomenout zmínit
-- Přepnout `1 → 2 → 3`: volba závisí na kontaminaci, prokrvení a napětí tkání.
-- **1. Primární uzávěr (*per primam*):** čistá rána, přesná adaptace po vrstvách bez tahu a mrtvého prostoru → rychlá epitelizace do 24–48 h, jemná jizva.
-- **2. Primární odložený uzávěr (*delayed primary*, 4.–5. den):** kontaminované rány (gangrenózní/perforovaná apendicitida, znečištěná traumata) — fascie se uzavře, kůže a podkoží zůstanou pod vlhkým krytím otevřené a sešijí se 4.–5. den po odeznění rizika infekce.
-- **3. Sekundární hojení (*per secundam*):** abscesy, *v. morsum*, ztrátové defekty — granulace ode dna + kontrakce myofibroblasty + epitelizace z okrajů.
+- Šipkou `→` postupně projít `1 → 2 → 3`: volba závisí na kontaminaci, prokrvení a napětí tkání.
+- **1. Primární uzávěr (*per primam*):** čistá rána, přesná adaptace po vrstvách bez tahu a mrtvého prostoru (na řezu vpravo hluboký steh fascie i kožní stehy) → rychlá epitelizace do 24–48 h, jemná jizva.
+- **2. Primární odložený uzávěr (*delayed primary*, 4.–5. den):** kontaminované rány (perforovaná apendicitida, znečištěná traumata) — fascie je dole uzavřena, podkoží s kůží zůstanou pod vlhkým krytím otevřené (s připravenými neutaženými stehy) a sešijí se 4.–5. den po odeznění rizika infekce.
+- **3. Sekundární hojení (*per secundam*):** abscesy, *vulnus morsum*, ztrátové defekty — červená granulace ode dna + kontrakce myofibroblasty (šipky k sobě) + epitelizace z okrajů.
 
 ### Poznámky k výkladu
 Když máme ránu vyčištěnou, rozhodujeme o načasování uzávěru. První možností je **primární sutura** (*per primam*) u čistých a dobře prokrvených ran, kde adaptujeme tkáně po anatomických vrstvách bez mrtvého prostoru.  
-Druhou — v břišní i úrazové chirurgii nesmírně užitečnou — strategií je **primární odložený uzávěr** *(přepnout na `2`)*. U kontaminované rány necháme podkoží s kůží otevřené pod sterilním vlhkým krytím; leukocyty mají 4 až 5 dní na zvládnutí kontaminace bez uzavřeného abscesového prostoru, a pokud je spodina čistá, ránu 4. až 5. den bezpečně zašijeme ještě před nástupem tuhé fibrózy. Třetí cestou je **hojení *per secundam*** *(přepnout na `3`)* u již infikovaných ran, abscesů po incizi nebo ztrátových defektů, kdy se rána postupně vyplní granulační tkání, stáhne myofibroblasty a přeepitelizuje — za cenu delšího hojení a širší jizvy.
+Druhou — v břišní i úrazové chirurgii nesmírně užitečnou — strategií je **primární odložený uzávěr** *(stisknout `→` na krok 2)*. U kontaminované rány uzavřeme hlubokou fascii, ale podkoží s kůží necháme otevřené pod sterilním vlhkým krytím; leukocyty mají 4 až 5 dní na zvládnutí kontaminace bez uzavřeného abscesového prostoru, a pokud je spodina čistá, ránu 4. až 5. den bezpečně zašijeme ještě před nástupem tuhé fibrózy. Třetí cestou je **hojení *per secundam*** *(stisknout `→` na krok 3)* u již infikovaných ran, abscesů po incizi nebo ztrátových defektů, kdy se rána postupně vyplní granulační tkání, stáhne myofibroblasty a přeepitelizuje — za cenu delšího hojení a širší jizvy.
 
 ---
 
@@ -127,19 +127,19 @@ Monofilní vlákna kloužou tkání šetrně a nenasávají tekutinu s bakteriem
 ---
 
 ## Slide 09 — Kožní stehy & bezstehové alternativy
-**Čas:** `07:45 – 08:45` (~60 s) · **Interakce:** klávesy `1–4` mění typ stehu přímo na fixním modelu kůže
+**Čas:** `07:45 – 08:45` (~60 s) · **Interakce:** **4× šipka `→`** (automaticky prokrokuje 4 typy stehů na kartě i na 3D řezu dermis vpravo a po 4. kroku přejde na Slide 10)
 
 ### Co nezapomenout zmínit
-- Přepnout postupně `1 → 2 → 3 → 4` (zdůraznit **Halstedovy zásady**: šetrnost, everze okrajů, bez ischemizujícího dotažení, uzel mimo linii rány!):
-  - `1` **Jednotlivý uzlový:** univerzální; při infekci stačí vypustit 1–2 stehy.
-  - `2` **Donati (vertikální matracový):** „daleko–daleko, blízko–blízko“ — výborně snáší tah a zajišťuje **everzi okrajů**.
-  - `3` **Allgöwer:** modifikace Donatiho — na jedné straně jde jen intradermálně → šetří prokrvení citlivého okraje kůže a dělá poloviční stopy.
-  - `4` **Intradermální pokračovací (Halsted / Chassaignac):** běží horizontálně v coriu bez vpichů v epidermis → nejlepší kosmetický efekt u čistých ran bez tahu.
-- **Alternativy:** kovové **svorky** (velmi rychlé v ortopedii/traumatologii; dle NICE NG125 ale např. u císařského řezu nesou vyšší riziko povrchové dehiscence než sutura), **Steri-Strips** a **tkáňová kyanoakrylátová lepidla** (drobné rány bez tahu, děti).
+- Šipkou `→` projít `1 → 2 → 3 → 4` (zdůraznit **Halstedovy zásady**: šetrnost, everze okrajů, bez ischemizujícího dotažení, uzel mimo linii rány — na předním řezu 3D modelu je vidět přesná dráha vlákna v dermis!):
+  - `1` **Jednotlivý uzlový:** symetrický průchod dermis; při infekci stačí vypustit 1–2 stehy.
+  - `2` **Donati (vertikální matracový):** „daleko–daleko, blízko–blízko“ — hluboká klička nese tah, povrchová klička **evertuje okraje**.
+  - `3` **Allgöwer:** modifikace Donatiho — na pravé straně se otáčí čistě intradermálně (`✓ bez vpichu vpravo`) → šetří prokrvení citlivého laloku.
+  - `4` **Intradermální pokračovací (Halsted / Chassaignac):** podélná vlnovka skrytá v dermis bez vpichů v epidermis → nejlepší kosmetický efekt u čistých ran bez tahu.
+- **Alternativy:** kovové **svorky** (velmi rychlé v ortopedii/skalpu; dle **NICE NG125** ale po císařském řezu nesou vyšší riziko povrchové dehiscence než sutura), **stripy** a **kyanoakrylátová lepidla** (drobné rány bez tahu).
 
 ### Poznámky k výkladu
-Na devátém slidu zůstává tkáň na místě a přepínáme jen geometrii stehu. Základem kožní sutury je lehká **everze okrajů** — nikdy nesmí být okraje invertované dovnitř — a přiměřené dotažení: příliš utažený steh po nástupu pooperačního edému tkáň zaškrtí a způsobí nekrózu („přikládat, ne škrtit“).  
-**Jednotlivý steh** *(1)* má obrovskou výhodu na pohotovosti i u potenciálně kontaminovaných ran: když se v jednom místě objeví retence nebo hnis, vypustíme jeden steh a zbytek drží. Pokud je rána pod větším tahem nebo má tendenci k inverzi, volíme **Donatiho vertikální matracový steh** *(2)* v rytmu daleko–daleko do hloubky a blízko–blízko těsně pod epidermis. Jeho elegantní a k prokrvení šetrnější variantou u traumatizovaných kožních laloků je **Allgöwerův steh** *(3)*, který druhou stranu zabírá čistě intradermálně. A u čistých elektivních incizí bez tahu volíme **intradermální pokračovací steh** *(4)*. Z bezstehových metod stojí za zmínku kovové staplery — ušetří spoustu času na dlouhých ortopedických řezech nebo ve vlasaté části hlavy, nicméně NICE NG125 upozorňuje, že například po sectio caesarea mají oproti stehům vyšší riziko povrchové dehiscence.
+Na devátém slidu zůstává tkáň na místě a šipkou `→` přepínáme geometrii stehu, která je teď jasně vykreslená i na předním histologickém řezu dermis. Základem kožní sutury je lehká **everze okrajů** — nikdy nesmí být okraje invertované dovnitř — a přiměřené dotažení: příliš utažený steh po nástupu pooperačního edému tkáň zaškrtí a způsobí nekrózu („přikládat, ne škrtit“).  
+**Jednotlivý steh** *(krok 1)* má obrovskou výhodu na pohotovosti i u potenciálně kontaminovaných ran: když se v jednom místě objeví retence nebo hnis, vypustíme jeden steh a zbytek drží. Pokud je rána pod větším tahem nebo má tendenci k inverzi, volíme **Donatiho vertikální matracový steh** *(šipka `→` na krok 2)* v rytmu daleko–daleko do hloubky a blízko–blízko těsně pod epidermis. Jeho elegantní a k prokrvení šetrnější variantou u traumatizovaných kožních laloků je **Allgöwerův steh** *(šipka `→` na krok 3)*, který druhou stranu zabírá čistě intradermálně bez propíchnutí pokožky. A u čistých elektivních incizí bez tahu volíme **intradermální pokračovací steh** *(šipka `→` na krok 4)*. Z bezstehových metod stojí za zmínku kovové staplery — ušetří čas na dlouhých ortopedických řezech nebo ve skalpu, nicméně NICE NG125 upozorňuje, že po císařském řezu mají oproti stehům vyšší riziko povrchové dehiscence.
 
 ---
 
@@ -163,20 +163,20 @@ Na opačném pólu stojí situace, kdy primární uzávěr pacienta ohrozí — 
 ---
 
 ## Slide 11 — 4 překrývající se fáze hojení
-**Čas:** `10:00 – 11:00` (~60 s) · **Interakce:** klávesy `1–4` mění biologický děj přímo v řezu rány
+**Čas:** `10:00 – 11:00` (~60 s) · **Interakce:** **4× šipka `→`** (automaticky prokrokuje 4 fáze hojení na kartě i v 3D řezu rány a po 4. kroku přejde na Slide 12)
 
 ### Co nezapomenout zmínit
-- Fáze nejsou oddělené škatulky, ale plynule se překrývající kaskáda *(přepínat `1 → 2 → 3 → 4`)*:
-  - `1` **Hemostáza (minuty):** vazokonstrikce, destičková zátka (uvolní **PDGF, TGF-β**) + fibrinová provizorní matrix.
-  - `2` **Zánět (1.–4. den):** vazodilatace; **neutrofily** (maximum 24–48 h, baktericidie) → **makrofágy** (48–72 h, naprosto klíčové buňky — bez nich se hojení zastaví!).
-  - `3` **Proliferace (3.–21. den):** **angiogeneze** (VEGF → růžová granulační tkáň, viz reálná H&E histologie dole), fibroblasty tvoří **kolagen III**, **myofibroblasty** kontrahují ránu, keratinocyty reepitelizují povrch.
-  - `4` **Remodelace (od 3. týdne až > 1 rok):** MMP odbourávají nezralý **kolagen III** a nahrazují ho silnými svazky **kolagenu I**, kovalentní zesíťování lysyloxidázou, ústup kapilár → jizva bledne.
+- Fáze nejsou oddělené škatulky, ale plynule se překrývající kaskáda *(krokovat šipkou `→`: `1 → 2 → 3 → 4`)*:
+  - `1` **Hemostáza (minuty):** vazokonstrikce, destičková zátka (uvolní **PDGF** a **TGF-β**) + zlatavá fibrinová provizorní síť.
+  - `2` **Zánět (1.–4. den):** **neutrofily** (24–48 h, baktericidie) → **makrofágy** (48–72 h, klíčoví dirigenti hojení — sekretují **VEGF, FGF, TGF-β**).
+  - `3` **Proliferace (3.–21. den):** **angiogeneze** (VEGF → pučící kapiláry a růžová granulační tkáň, viz reálná H&E histologie dole), fibroblasty tvoří **kolagen III**, **myofibroblasty** kontrahují ránu, keratinocyty přerůstají z okrajů.
+  - `4` **Remodelace (od 3. týdne až > 1 rok):** matrixové metaloproteinázy (**MMP**) mění nezralý **kolagen III** na pevné příčné svazky **kolagenu I**, zesíťování lysyloxidázou, ústup kapilár → jizva bledne.
 
 ### Poznámky k výkladu
-Podívejme se krátce na to, co se v ráně odehrává biologicky *(1)*. V prvních minutách nastupuje **hemostáza**: vazokonstrikce a tvorba fibrinové zátky, přičemž degranulující trombocyty vyplaví růstové faktory PDGF a TGF-β, které přivolají zánětlivé buňky.  
-V **zánětlivé fázi** *(2)* přicházejí jako první do 24–48 hodin neutrofily, které fagocytují bakterie. Mezi 48. a 72. hodinou je ale střídají **makrofágy**, což jsou hlavní dirigenti celého hojení — přepínají z prozánětlivého fenotypu M1 do reparačního M2 a sekretují VEGF, FGF a TGF-β.  
-Tím startuje **proliferace** *(3)* mezi 3. a 21. dnem: pod vlivem VEGF pučí nové kapiláry, vzniká sytě růžová granulační tkáň (na mikrofotografii vlevo vidíte novotvořené kapiláry v edematózním stromatu), fibroblasty ukládají prozatímní **kolagen typu III**, myofibroblasty s aktinem stahují ránu a keratinocyty přerůstají přes vlhkou spodinu.  
-Nakonec ve fázi **remodelace** *(4)*, která trvá měsíce až přes rok, matrixové metaloproteinázy nahrazují tenký kolagen III pevnými svazky **kolagenu typu I** (návrat k poměru I : III zhruba 4 : 1), lysyloxidáza je kovalentně zesíťuje a kapiláry regredují, takže původně červená jizva vybledne.
+Podívejme se krátce na to, co se v ráně odehrává biologicky *(krok 1)*. V prvních minutách nastupuje **hemostáza**: vazokonstrikce a tvorba fibrinové zátky, přičemž degranulující trombocyty vyplaví destičkový a transformující růstový faktor (PDGF a TGF-β), které přivolají zánětlivé buňky.  
+V **zánětlivé fázi** *(šipka `→` na krok 2)* přicházejí jako první do 24–48 hodin neutrofily, které fagocytují bakterie. Mezi 48. a 72. hodinou je ale střídají **makrofágy**, což jsou hlavní dirigenti celého hojení — přepínají z prozánětlivého fenotypu M1 do reparačního M2 a sekretují růstové faktory VEGF, FGF a TGF-β.  
+Tím startuje **proliferace** *(šipka `→` na krok 3)* mezi 3. a 21. dnem: pod vlivem VEGF pučí nové kapiláry, vzniká sytě růžová granulační tkáň (na mikrofotografii v barvení hematoxylin-eosin vlevo vidíte novotvořené kapiláry v edematózním stromatu), fibroblasty ukládají prozatímní **kolagen typu III**, myofibroblasty stahují ránu a keratinocyty reepitelizují povrch.  
+Nakonec ve fázi **remodelace** *(šipka `→` na krok 4)*, která trvá měsíce až přes rok, matrixové metaloproteinázy nahrazují tenký kolagen III pevnými svazky **kolagenu typu I** (návrat k poměru I : III zhruba 4 : 1), lysyloxidáza je kovalentně zesíťuje a kapiláry regredují, takže původně červená jizva vybledne.
 
 ---
 
@@ -189,8 +189,8 @@ Nakonec ve fázi **remodelace** *(4)*, která trvá měsíce až přes rok, matr
   - Ve **3. týdnu** dosahuje **~20 %** pevnosti (vrchol časné syntézy kolagenu a start remodelace).
   - V **6. týdnu** dosahuje **~50–60 %** (proto po laparotomii doporučujeme šetřící režim 6–8 týdnů).
   - **Pravidlo 80 %:** finální zralá jizva dosáhne maximálně **~70–80 %** pevnosti neporušené tkáně — **nikdy 100 %**.
-- **Lokální faktory:** ischemie/hypoxie (nejdůležitější lokální faktor!), infekce (`> 10⁵` bakterií/g tkáně), hematom/serom, cizí těleso, tah, ozáření.
-- **Celkové faktory:** diabetes mellitus, malnutrice (albumin, **vitamin C** pro hydroxylaci prolinu/lysinu, **zinek** jako kofaktor MMP), kouření (nikotin + CO), kortikoidy, uremie, ikterus.
+- **Lokální faktory:** ischemie/hypoxie (nejdůležitější lokální faktor — těsné stehy, edém, **ischemická choroba dolních končetin – ICHDK**), infekce (`> 10⁵` bakterií/g tkáně), hematom/serom, cizí těleso, tah, předchozí radioterapie.
+- **Celkové faktory:** diabetes mellitus, malnutrice (albumin, **vitamin C** pro hydroxylaci prolinu/lysinu, **zinek** jako kofaktor metaloproteináz), kouření (nikotinová vazokonstrikce + oxid uhelnatý), kortikoidy, uremie, ikterus.
 
 ### Poznámky k výkladu
 Z fyziologie hojení plyne zásadní klinické poučení pro edukaci pacienta: podívejte se na křivku pevnosti v tahu vlevo. V **1. týdnu** má rána jen kolem **5 až 10 %** pevnosti zdravé tkáně a drží v podstatě jen za stehy; na konci **3. týdne** je na zhruba **20 %**. Kolem **6. týdne** se dostáváme na **50 až 60 %**, což je důvod, proč po břišních operacích omezujeme těžkou fyzickou zátěž zhruba na 6 týdnů. A ani po roce remodelace se pevnost nevrátí na 100 %, ale zastaví se na plató kolem **70 až 80 %**.  
@@ -199,21 +199,21 @@ Vpravo vidíme faktory, které tuto křivku zplošťují: lokálně je nepříte
 ---
 
 ## Slide 13 — Časné komplikace: hematom, serom & SSI
-**Čas:** `12:00 – 13:00` (~60 s) · **Interakce:** klávesy `1–3` zvýrazní anatomickou hloubku SSI na modelu
+**Čas:** `12:00 – 13:00` (~60 s) · **Interakce:** **žádná** (3D model vpravo přehledně zobrazuje všechna 3 anatomická patra SSI současně s barevnými svorkami)
 
 ### Co nezapomenout zmínit
-- **Hematom a serom:** vyplňují mrtvý prostor, zvyšují tlak na okraje a tvoří ideální živné médium pro bakterie → tenzní hematom evakuovat a stavět zdroj krvácení.
-- **3 anatomické úrovně SSI dle CDC/NHSN** *(přepnout `1 → 2 → 3`)*:
+- **Hematom a serom:** vyplňují mrtvý prostor, zvyšují tlak na okraje a tvoří živné médium pro bakterie → tenzní hematom evakuovat a stavět zdroj krvácení.
+- **3 anatomické úrovně SSI dle CDC / systému NHSN (*National Healthcare Safety Network*):**
   - `1` **Superficiální incizionální** (kůže a podkoží — sledování vždy do **30 dnů**).
   - `2` **Hluboká incizionální** (fascie a sval — do **30 dnů**, s implantátem do **90 dnů**).
   - `3` **Orgánová / prostorová** (dutina/orgán pod fascií, např. intraabdominální absces — 30 / **90 dnů**; *pozn.: starší učebnice uváděly u implantátu až 1 rok*).
-- **Léčba SSI (*Ubi pus, ibi evacua*):** základem je **mechanické otevření rány / uvolnění stehů a drenáž**, NE jen nasazení ATB naslepo! Stěr/vzorek ze spodiny bereme **až po vypláchnutí povrchového hnisu FR**. Systémová ATB přidáváme při okolní celulitině, sepse/horečce nebo přítomnosti implantátu.
-- **Klidná primární sutura (HAS / WHO):** bez rutinních lokálních antiseptik (princip neporušeného hojení).
+- **Léčba SSI (*Ubi pus, ibi evacua*):** základem je **mechanické uvolnění stehů a drenáž**, NE jen nasazení ATB naslepo! Stěr/vzorek ze spodiny bereme **až po vypláchnutí povrchového hnisu fyziologickým roztokem (FR)**. Systémová ATB přidáváme při flegmóně, sepsi nebo přítomnosti implantátu.
+- **Klidná primární sutura (WHO / francouzský úřad *Haute Autorité de Santé* – HAS):** bez rutinních lokálních antiseptik (princip neporušeného hojení).
 
 ### Poznámky k výkladu
 Mezi nejčastější časné lokální komplikace patří **serom** (kolekce lymfy a séra po rozsáhlé preparaci v podkoží, např. po mastektomii či kýle) a **hematom**, který nejen utlačuje okraje rány, ale železem z hemoglobinu přímo podporuje růst bakterií.  
-Ranné infekce dnes označujeme jako **SSI (*Surgical Site Infection*)** a podle CDC/NHSN je dělíme do tří pater *(přepnout `1, 2, 3`)*: povrchové v kůži a podkoží (typicky 4.–8. pooperační den se zarudnutím, bolestí, fluktuací a hnisem), hluboké postihující fascii a sval, a orgánové či prostorové pod úrovní fascie. Standardní okno sledování je 30 dnů, u výkonů s trvalým implantátem (TEP, síťka, chlopeň) ho aktuální protokol CDC/NHSN prodlužuje u hlubokých a prostorových SSI na **90 dnů** (ve starší české literatuře se ještě setkáte s 1 rokem).  
-Terapeuticky platí staré chirurgické *Ubi pus, ibi evacua*: u povrchové hnisající rány je léčbou **vypuštění stehů, evakuace hnisu a vlhké krytí**, nikoli zaléčení zavřeného hnisu antibiotiky. Kultivaci odebíráme ze spodiny až po oplachu fyziologickým roztokem, abychom nechytali jen povrchovou kolonizaci. Systémová ATB dáváme teprve při šířící se flegmóně/celulitině, celkových známkách zánětu nebo ohrožení implantátu.
+Ranné infekce označujeme jako **SSI (*Surgical Site Infection*)** a podle protokolu CDC a sítě NHSN je dělíme do tří pater, jak vidíte najednou na modelu vpravo: povrchové v kůži a podkoží (typicky 4.–8. pooperační den se zarudnutím, bolestí, fluktuací a hnisem), hluboké postihující fascii a sval, a orgánové či prostorové pod úrovní fascie. Standardní okno sledování je 30 dnů, u výkonů s trvalým implantátem (kloubní náhrada, síťka, chlopeň) ho aktuální protokol NHSN prodlužuje u hlubokých a prostorových SSI na **90 dnů** (ve starší české literatuře se ještě setkáte s 1 rokem).  
+Terapeuticky platí staré chirurgické *Ubi pus, ibi evacua*: u povrchové hnisající rány je léčbou **vypuštění stehů, evakuace hnisu a vlhké krytí**, nikoli zaléčení zavřeného hnisu antibiotiky. Kultivaci odebíráme ze spodiny až po oplachu fyziologickým roztokem, abychom nechytali jen povrchovou kolonizaci. Systémová ATB dáváme teprve při šířící se flegmóně, celkových známkách zánětu nebo ohrožení implantátu.
 
 ---
 

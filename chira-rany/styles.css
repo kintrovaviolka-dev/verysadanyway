@@ -82,8 +82,8 @@ body[data-theme="dark"] .bg-grid {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 28px;
+  gap: 10px;
+  padding: 12px 24px;
   pointer-events: none;
 }
 
@@ -104,6 +104,7 @@ body[data-theme="dark"] .bg-grid {
   backdrop-filter: blur(10px);
   padding: 6px 12px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .brand-dot {
@@ -134,6 +135,7 @@ body[data-theme="dark"] .bg-grid {
   padding: 5px 11px;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.25s, color 0.25s;
 }
 
@@ -166,6 +168,7 @@ body[data-theme="dark"] .chapter-pills button.active {
   backdrop-filter: blur(10px);
   padding: 6px 12px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .icon-btn {
@@ -183,6 +186,7 @@ body[data-theme="dark"] .chapter-pills button.active {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
   transition: border-color 0.2s, transform 0.15s;
 }
 
@@ -433,12 +437,33 @@ h3 {
   margin-top: 2px;
 }
 
-/* Interactive state switcher pills (fixed tissue, changing state) */
+/* Interactive state switcher pills (fixed tissue, changing state via → / ←) */
+.state-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .state-tabs {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
+}
+
+.step-hint {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .state-tab {
@@ -498,7 +523,15 @@ body[data-theme="dark"] .state-tab.active {
 .med-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: clamp(12.5px, 1.05vw, 15px);
+  font-size: clamp(13px, 1.08vw, 15.2px);
+}
+
+.med-table tbody tr[data-cdc] {
+  transition: background-color 0.18s;
+}
+
+.med-table tbody tr[data-cdc]:hover {
+  background: var(--accent-soft);
 }
 
 .med-table th, .med-table td {

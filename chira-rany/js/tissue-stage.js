@@ -84,49 +84,44 @@ export const STAGE_PRESETS = {
     healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.025,
   },
   cdc: {
-    yaw: -0.46, pitch: 0.48, explode: 0.0, woundGap: 0.54,
-    necrotic: 0.12, irrigation: 0, cdc: 1, suture: 'none',
+    yaw: -0.46, pitch: 0.48, explode: 0.0, woundGap: 0.56, zoom: 1.06,
+    necrotic: 0.12, irrigation: 0, cdc: 0, autoCdc: true, suture: 'none',
     healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.02,
   },
   irrigation: {
-    yaw: -0.48, pitch: 0.50, explode: 0.0, woundGap: 0.74,
+    yaw: -0.48, pitch: 0.50, explode: 0.0, woundGap: 0.74, zoom: 1.04,
     necrotic: 0.05, irrigation: 1.0, cdc: 0, suture: 'none',
     healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.0,
   },
   debridement: {
-    yaw: -0.52, pitch: 0.48, explode: 0.0, woundGap: 0.62,
-    necrotic: 1.0, irrigation: 0, cdc: 0, suture: 'none',
-    healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.0,
-  },
-  debridementClean: {
-    yaw: -0.52, pitch: 0.48, explode: 0.0, woundGap: 0.54,
-    necrotic: 0.0, irrigation: 0.2, cdc: 0, suture: 'none',
+    yaw: -0.46, pitch: 0.46, explode: 0.0, woundGap: 0.64, zoom: 1.12,
+    necrotic: 1.0, autoDebride: true, irrigation: 0, cdc: 0, suture: 'none',
     healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.0,
   },
   dock: {
-    yaw: -0.54, pitch: 0.44, explode: 0.0, woundGap: 0.22,
+    yaw: -0.54, pitch: 0.44, explode: 0.0, woundGap: 0.22, zoom: 1.0,
     necrotic: 0, irrigation: 0, cdc: 0, suture: 'none',
     healing: -1, closure: 'none', ssi: -1, docked: true, spin: 0.14,
   },
   closure: {
-    yaw: -0.48, pitch: 0.50, explode: 0.0, woundGap: 0.08,
+    yaw: -0.40, pitch: 0.46, explode: 0.0, woundGap: 0.06, zoom: 1.16,
     necrotic: 0, irrigation: 0, cdc: 0, suture: 'none',
     healing: -1, closure: 'primary', ssi: -1, docked: false, spin: 0.0,
   },
   sutures: {
-    yaw: -0.44, pitch: 0.54, explode: 0.0, woundGap: 0.06,
+    yaw: -0.34, pitch: 0.42, explode: 0.0, woundGap: 0.05, zoom: 1.24,
     necrotic: 0, irrigation: 0, cdc: 0, suture: 'simple',
     healing: -1, closure: 'none', ssi: -1, docked: false, spin: 0.0,
   },
   healing: {
-    yaw: -0.50, pitch: 0.46, explode: 0.0, woundGap: 0.44,
+    yaw: -0.38, pitch: 0.43, explode: 0.0, woundGap: 0.54, zoom: 1.20,
     necrotic: 0, irrigation: 0, cdc: 0, suture: 'none',
     healing: 0, closure: 'none', ssi: -1, docked: false, spin: 0.0,
   },
   ssi: {
-    yaw: -0.58, pitch: 0.39, explode: 0.14, woundGap: 0.32,
+    yaw: -0.56, pitch: 0.38, explode: 0.22, woundGap: 0.36, zoom: 0.96,
     necrotic: 0, irrigation: 0, cdc: 0, suture: 'none',
-    healing: -1, closure: 'none', ssi: 0, docked: false, spin: 0.0,
+    healing: -1, closure: 'none', ssi: 99, docked: false, spin: 0.0,
   },
 };
 
@@ -291,11 +286,14 @@ export class TissueStage {
       };
     }
     const minDim = Math.min(r.width, r.height);
-    const isExplode = this.curr && this.curr.explode > 0.35 && !this.target.docked;
+    const isSsiBrackets = !this.target.docked && this.target.ssi === 99;
+    const isExplodeCallouts = !this.target.docked && (this.curr && this.curr.explode > 0.35 && this.target.explode > 0.5);
+    const hasRightCallouts = isSsiBrackets || isExplodeCallouts;
+    const zoom = this.target.docked ? 1.0 : (this.target.zoom || 1.0);
     return {
-      x: r.left + r.width * (isExplode ? 0.35 : 0.5),
-      y: r.top + r.height * 0.52,
-      scale: this.target.docked ? minDim * 0.34 : minDim * (isExplode ? 0.21 : 0.265),
+      x: r.left + r.width * (isSsiBrackets ? 0.28 : hasRightCallouts ? 0.35 : 0.5),
+      y: r.top + r.height * (zoom > 1.15 ? 0.56 : 0.52),
+      scale: (this.target.docked ? minDim * 0.34 : minDim * (hasRightCallouts ? 0.21 : 0.265)) * zoom,
     };
   }
 
@@ -474,8 +472,18 @@ export class TissueStage {
       this.curr.explode = lerp(this.curr.explode, this.target.explode, k);
     }
 
-    this.curr.woundGap = lerp(this.curr.woundGap, this.target.woundGap, k);
-    this.curr.necrotic = lerp(this.curr.necrotic, this.target.necrotic, k);
+    // Automatic smooth surgical debridement cycle on Slide 5 (no manual clicking required)
+    let targetNecrotic = this.target.necrotic || 0;
+    let targetGap = this.target.woundGap;
+    if (this.target.autoDebride && !this.target.docked) {
+      // Smooth 6.2s cycle with plateau holds at necrotic (1) and clean debrided (0)
+      const wave = Math.cos(this.time * 1.02);
+      targetNecrotic = clamp(wave * 1.45 + 0.5, 0, 1);
+      targetGap = lerp(0.56, 0.68, targetNecrotic);
+    }
+
+    this.curr.woundGap = lerp(this.curr.woundGap, targetGap, k);
+    this.curr.necrotic = lerp(this.curr.necrotic, targetNecrotic, k);
     this.curr.irrigation = lerp(this.curr.irrigation, this.target.irrigation, k);
 
     this.render();
@@ -506,16 +514,21 @@ export class TissueStage {
     const explodeGap = this.curr.explode * 0.23;
     const intactAlpha = clamp(1 - this.curr.explode * 2.4, 0, 1);
 
-    // Eversion lift when sutured (Donati / simple / Allgöwer)
-    const eversion = (this.target.suture === 'donati') ? 0.055
-      : (this.target.suture === 'simple' || this.target.suture === 'allgower') ? 0.032
+    // Eversion lift when sutured (pronounced on Donati so audience clearly sees edge eversion!)
+    const eversion = (this.target.suture === 'donati') ? 0.088
+      : (this.target.suture === 'simple' || this.target.suture === 'allgower') ? 0.045
       : 0;
 
+    // Active CDC level (either hovered row override or gentle automatic 4-class showcase)
+    const activeCdc = this.target.cdc > 0
+      ? this.target.cdc
+      : (this.target.autoCdc ? (Math.floor(this.time * 0.45) % 4) + 1 : 0);
+
     // Erythema intensity near wound edges (inflammation, high CDC, superficial SSI, necrotic border)
-    const erythema = (this.target.healing === 1) ? 0.55
-      : (this.target.ssi === 0) ? 0.65
-      : (this.target.cdc >= 3) ? 0.42
-      : (this.curr.necrotic > 0.2) ? 0.38 * this.curr.necrotic
+    const erythema = (this.target.healing === 1) ? 0.65
+      : (this.target.ssi === 0 || this.target.ssi === 99) ? 0.55
+      : (activeCdc >= 3) ? 0.48
+      : (this.curr.necrotic > 0.2) ? 0.42 * this.curr.necrotic
       : 0.08;
 
     const totalH = LAYERS.reduce((acc, l) => acc + l.h, 0) + explodeGap * (LAYERS.length - 1);
@@ -548,8 +561,8 @@ export class TissueStage {
     }
 
     // SSI Organ/space pocket sits beneath muscle (draw first so muscle sits over it properly)
-    if (this.target.ssi === 2) {
-      this.drawOrganSpaceSsi(proj, layerCoords[4].yBot, scale);
+    if (this.target.ssi === 2 || this.target.ssi === 99) {
+      this.drawOrganSpaceSsi(proj, layerCoords[4].yBot, scale, this.target.ssi === 99);
     }
 
     const layerBounds = [];
@@ -558,12 +571,15 @@ export class TissueStage {
     // Within each layer (yaw < 0): Left slab (further) -> Cleft bridge if any -> Right slab (closer)
     for (let i = layerCoords.length - 1; i >= 0; i--) {
       const { layer, yTop, yBot, idx } = layerCoords[i];
-      const layerGapFactor = idx === 0 ? 1.0 : idx === 1 ? 0.90 : idx === 2 ? 0.74 : idx === 3 ? 0.42 : 0.14;
+      // For delayed primary closure, fascia & muscle at bottom are ALREADY sutured closed while skin/subcutis stay open!
+      const isDelayedClosedDeep = (this.target.closure === 'delayed' && idx >= 3);
+      const layerGapFactor = isDelayedClosedDeep ? 0.04
+        : (idx === 0 ? 1.0 : idx === 1 ? 0.90 : idx === 2 ? 0.74 : idx === 3 ? 0.42 : 0.14);
       const halfGap = gapBase * layerGapFactor;
 
       let ssiGlow = null;
-      if (this.target.ssi === 0 && idx <= 2) ssiGlow = 'rgba(239, 68, 68, 0.24)';
-      if (this.target.ssi === 1 && idx >= 3) ssiGlow = 'rgba(220, 38, 38, 0.34)';
+      if ((this.target.ssi === 0 || this.target.ssi === 99) && idx <= 2) ssiGlow = 'rgba(245, 158, 11, 0.22)';
+      if ((this.target.ssi === 1 || this.target.ssi === 99) && idx >= 3) ssiGlow = 'rgba(239, 68, 68, 0.28)';
 
       // 1. LEFT SLAB (-halfW .. -halfGap)
       this.drawHalfSlab({
@@ -575,8 +591,8 @@ export class TissueStage {
 
       // 2. Cleft Floor / Biological Fill between Left and Right slabs at appropriate depth
       if (idx === 2 && this.curr.explode < 0.2) {
-        if (this.target.cdc > 1) {
-          this.drawCdcOverlay(proj, layerCoords[0].yTop, layerCoords[2].yBot, halfD, scale);
+        if (activeCdc > 1) {
+          this.drawCdcOverlay(proj, layerCoords[0].yTop, layerCoords[2].yBot, halfD, scale, activeCdc);
         }
       }
 
@@ -627,6 +643,21 @@ export class TissueStage {
     // Sutures, knots & curved needle on top of epidermis/dermis
     if (this.target.suture && this.target.suture !== 'none') {
       this.drawSutureOverlay(proj, layerCoords[0].yTop, layerCoords[1].yBot, gapBase, halfD, scale, eversion);
+    }
+
+    // Animated surgical scalpel sweep during automatic debridement on Slide 5
+    if (this.target.autoDebride && !this.target.docked && !inFlight) {
+      this.drawAutoDebridementScalpel(proj, layerCoords[0].yTop, gapBase, halfD, scale);
+    }
+
+    // All-3-tiers SSI anatomical depth brackets on Slide 13
+    if (this.target.ssi === 99 && !this.target.docked && !inFlight) {
+      this.drawSsiTierBrackets(proj, layerBounds, layerCoords, halfW, halfD, scale);
+    }
+
+    // Floating crisp stage caption badge beneath 3D specimen so it never collides with top instruments
+    if (!this.target.docked && !inFlight) {
+      this.drawStageBadge(cx, cy + scale * 1.26, activeCdc);
     }
 
     // Explode layer callout labels (Slide 2 only — never show mid-flight)
@@ -1334,21 +1365,205 @@ export class TissueStage {
     ctx.restore();
   }
 
-  drawOrganSpaceSsi(proj, muscleBotY, scale) {
+  drawOrganSpaceSsi(proj, muscleBotY, scale, compact = false) {
     const ctx = this.ctx;
-    const o1 = proj(0, muscleBotY - 0.12, 0);
+    const o1 = proj(0, muscleBotY - 0.14, 0.15);
     ctx.save();
-    const grad = ctx.createRadialGradient(o1.x, o1.y, 4, o1.x, o1.y, scale * 0.46);
-    grad.addColorStop(0, 'rgba(239, 68, 68, 0.85)');
-    grad.addColorStop(1, 'rgba(153, 27, 27, 0.55)');
+    const grad = ctx.createRadialGradient(o1.x, o1.y, 4, o1.x, o1.y, scale * 0.48);
+    grad.addColorStop(0, 'rgba(248, 113, 113, 0.92)');
+    grad.addColorStop(0.55, 'rgba(220, 38, 38, 0.85)');
+    grad.addColorStop(1, 'rgba(127, 29, 29, 0.45)');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.ellipse(o1.x, o1.y, scale * 0.44, scale * 0.14, 0, 0, Math.PI * 2);
+    ctx.ellipse(o1.x, o1.y, scale * 0.46, scale * 0.15, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = `600 ${Math.max(10, Math.round(scale * 0.085))}px -apple-system, BlinkMacSystemFont, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText('Orgánová / prostorová SSI', o1.x, o1.y + 4);
+    if (!compact) {
+      ctx.fillStyle = '#fff';
+      ctx.font = `600 ${Math.max(10, Math.round(scale * 0.085))}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('Orgánová / prostorová SSI', o1.x, o1.y + 4);
+    }
+    ctx.restore();
+  }
+
+  drawAutoDebridementScalpel(proj, topY, gapBase, halfD, scale) {
+    // Show gleaming scalpel gliding along the wound margin during the transition from necrotic (1) -> clean (0)
+    const dWave = -Math.sin(this.time * 1.02); // > 0 when necrotic is decreasing!
+    if (dWave < 0.15 || this.curr.necrotic < 0.04 || this.curr.necrotic > 0.96) return;
+
+    const ctx = this.ctx;
+    const prog = 1 - this.curr.necrotic; // 0 (back) -> 1 (front)
+    const zPos = lerp(-halfD * 0.85, halfD * 0.85, prog);
+    const tip = proj(-gapBase - 0.04, topY + 0.02, zPos);
+    const heel = { x: tip.x - scale * 0.24, y: tip.y - scale * 0.28 };
+    const handleEnd = { x: tip.x - scale * 0.72, y: tip.y - scale * 0.78 };
+
+    ctx.save();
+    ctx.globalAlpha = clamp(dWave * 1.6, 0, 0.95);
+
+    // Stainless surgical handle
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 6.5;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(handleEnd.x, handleEnd.y);
+    ctx.lineTo(heel.x, heel.y);
+    ctx.stroke();
+
+    // #15 curved surgical blade
+    const gBlade = this.makeLinearGrad(heel, tip, '#e2e8f0', '#ffffff');
+    ctx.fillStyle = gBlade;
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(heel.x, heel.y);
+    ctx.lineTo(tip.x, tip.y);
+    ctx.quadraticCurveTo(tip.x - scale * 0.06, tip.y - scale * 0.18, heel.x - 4, heel.y + 4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  drawSsiTierBrackets(proj, layerBounds, layerCoords, halfW, halfD, scale) {
+    const ctx = this.ctx;
+    if (!layerBounds[0] || !layerBounds[4]) return;
+
+    const topSup = proj(halfW, layerCoords[0].yTop, -halfD);
+    const botSup = proj(halfW, layerCoords[2].yBot, -halfD);
+    const topDeep = proj(halfW, layerCoords[3].yTop, -halfD);
+    const botDeep = proj(halfW, layerCoords[4].yBot, -halfD);
+    const organPt = proj(halfW * 0.55, layerCoords[4].yBot - 0.14, 0.15);
+
+    const bx = Math.max(topSup.x, botDeep.x) + 16;
+    const tiers = [
+      { y0: topSup.y + 3, y1: botSup.y - 3, color: '#d97706', title: '1. Superficiální SSI', sub: 'kůže, podkoží (do 30 dnů)' },
+      { y0: topDeep.y + 3, y1: botDeep.y - 3, color: '#dc2626', title: '2. Hluboká SSI', sub: 'fascie, sval (30 / 90 dnů)' },
+    ];
+
+    ctx.save();
+    for (const t of tiers) {
+      const ym = (t.y0 + t.y1) * 0.5;
+      ctx.strokeStyle = t.color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(bx - 7, t.y0);
+      ctx.lineTo(bx, t.y0);
+      ctx.lineTo(bx, t.y1);
+      ctx.lineTo(bx - 7, t.y1);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = this.darkTheme ? '#f5f2eb' : '#14202b';
+      ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(t.title, bx + 10, ym - 1);
+      ctx.fillStyle = this.darkTheme ? 'rgba(245,242,235,0.72)' : 'rgba(20,32,43,0.68)';
+      ctx.font = '500 11px ui-monospace, SFMono-Regular, monospace';
+      ctx.fillText(t.sub, bx + 10, ym + 14);
+    }
+
+    // 3rd tier leader to sub-fascial organ/space pocket
+    const oy = Math.max(botDeep.y + 24, organPt.y);
+    ctx.strokeStyle = '#9f1239';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(organPt.x + scale * 0.22, organPt.y);
+    ctx.lineTo(bx, oy);
+    ctx.stroke();
+    ctx.fillStyle = '#9f1239';
+    ctx.beginPath();
+    ctx.arc(bx, oy, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = this.darkTheme ? '#f5f2eb' : '#14202b';
+    ctx.font = '700 13px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillText('3. Orgánová / prostorová', bx + 10, oy - 1);
+    ctx.fillStyle = this.darkTheme ? 'rgba(245,242,235,0.72)' : 'rgba(20,32,43,0.68)';
+    ctx.font = '500 11px ui-monospace, SFMono-Regular, monospace';
+    ctx.fillText('pod fascií (30 / 90 dnů)', bx + 10, oy + 14);
+    ctx.restore();
+  }
+
+  drawStageBadge(cx, topY, activeCdc) {
+    let text = null;
+    let accent = this.darkTheme ? '#2dd4bf' : '#0f766e';
+
+    if (this.target.autoDebride) {
+      if (this.curr.necrotic > 0.5) {
+        text = 'Před ošetřením: devitalizovaný nekrotický lem';
+        accent = '#f87171';
+      } else {
+        text = 'Po debridementu: vitální krvácející okraje';
+        accent = '#2dd4bf';
+      }
+    } else if (this.target.autoCdc || this.target.cdc > 0) {
+      const labels = {
+        1: ['I. Čistá rána (< 2 % SSI)', '#0f766e'],
+        2: ['II. Čistě kontaminovaná (3–10 %)', '#0284c7'],
+        3: ['III. Kontaminovaná (10–20 %)', '#d97706'],
+        4: ['IV. Špinavá / infikovaná (> 25 %)', '#dc2626'],
+      };
+      const item = labels[activeCdc];
+      if (item) [text, accent] = item;
+    } else if (this.target.closure && this.target.closure !== 'none') {
+      const map = {
+        primary: ['1. Primární sutura po vrstvách', '#0f766e'],
+        delayed: ['2. Otevřené podkoží s krytím → sutura 4.–5. den', '#b45309'],
+        secondary: ['3. Granulace ode dna + kontrakce okrajů', '#b8323c'],
+      };
+      if (map[this.target.closure]) [text, accent] = map[this.target.closure];
+    } else if (this.target.suture && this.target.suture !== 'none') {
+      const map = {
+        simple: '1. Jednotlivý steh: symetrický průchod dermis',
+        donati: '2. Donati: hluboko (daleko) + povrchová everze (blízko)',
+        allgower: '3. Allgöwer: vpravo čistě v dermis bez vpichu v kůži',
+        intradermal: '4. Intradermální: podélná vlnovka skrytá v dermis',
+      };
+      text = map[this.target.suture];
+      accent = this.target.suture === 'intradermal' ? '#7c3aed' : '#1d4ed8';
+    } else if (this.target.healing >= 0) {
+      const map = [
+        ['1. Hemostáza: fibrinová zátka + vazokonstrikce', '#9f1239'],
+        ['2. Zánět: migrace neutrofilů a makrofágů', '#d97706'],
+        ['3. Proliferace: granulační tkáň + pučení kapilár + epitel', '#dc2626'],
+        ['4. Remodelace: pevná vlákna kolagenu I v jizvě', '#0f766e'],
+      ];
+      if (map[this.target.healing]) [text, accent] = map[this.target.healing];
+    } else if (this.curr.irrigation > 0.4) {
+      text = 'Antisepse okolí + tlaková laváž 0,9% NaCl';
+      accent = '#0284c7';
+    }
+
+    if (!text) return;
+
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.font = '600 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
+    const padX = 13;
+    const tw = ctx.measureText(text).width;
+    const bw = tw + padX * 2 + 12;
+    const bh = 27;
+    const bx = clamp(cx - bw * 0.5, 24, this.w - bw - 24);
+    const by = clamp(topY, 66, this.h - bh - 22);
+
+    ctx.fillStyle = this.darkTheme ? 'rgba(20, 30, 39, 0.88)' : 'rgba(255, 255, 255, 0.92)';
+    ctx.strokeStyle = this.darkTheme ? 'rgba(255,255,255,0.16)' : 'rgba(20,32,43,0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 999);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(bx + 13, by + bh * 0.5, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = this.darkTheme ? '#f4f1ea' : '#14202b';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, bx + 23, by + bh * 0.5 + 0.5);
     ctx.restore();
   }
 
@@ -1526,25 +1741,33 @@ export class TissueStage {
     ctx.restore();
   }
 
-  drawCdcOverlay(proj, topY, bedY, halfD, scale) {
+  drawCdcOverlay(proj, topY, bedY, halfD, scale, cdcVal = null) {
     const ctx = this.ctx;
-    const cdc = this.target.cdc;
+    const cdc = cdcVal ?? this.target.cdc;
     if (cdc <= 1) return;
     ctx.save();
+    if (cdc === 4) {
+      // Purulent creamy-yellow exudate pool in wound bed for Class IV Dirty/Infected
+      const p1 = proj(-0.14, bedY + 0.10, halfD * 0.92);
+      const p2 = proj(0.14, bedY + 0.10, halfD * 0.92);
+      const p3 = proj(0.14, bedY + 0.10, -halfD * 0.92);
+      const p4 = proj(-0.14, bedY + 0.10, -halfD * 0.92);
+      this.drawPoly([p1, p2, p3, p4], 'rgba(234, 179, 8, 0.65)');
+    }
     const colors = {
-      2: 'rgba(245, 158, 11, 0.52)',
-      3: 'rgba(234, 88, 12, 0.68)',
-      4: 'rgba(220, 38, 38, 0.82)',
+      2: 'rgba(245, 158, 11, 0.65)',
+      3: 'rgba(234, 88, 12, 0.80)',
+      4: 'rgba(220, 38, 38, 0.90)',
     };
-    const count = cdc === 2 ? 5 : cdc === 3 ? 9 : 15;
+    const count = cdc === 2 ? 6 : cdc === 3 ? 11 : 18;
     for (let i = 0; i < count; i++) {
-      const z = lerp(-halfD * 0.82, halfD * 0.82, (i + 0.5) / count);
-      const x = Math.sin(i * 4.3) * 0.075;
-      const y = lerp(bedY + 0.06, topY - 0.10, (i % 3) / 2);
+      const z = lerp(-halfD * 0.84, halfD * 0.84, (i + 0.5) / count);
+      const x = Math.sin(i * 4.3 + this.time * 0.9) * 0.085;
+      const y = lerp(bedY + 0.08, topY - 0.08, (i % 3) / 2);
       const p = proj(x, y, z);
       ctx.fillStyle = colors[cdc] || colors[2];
       ctx.beginPath();
-      ctx.arc(p.x, p.y, scale * (cdc === 4 ? 0.042 : 0.030), 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, scale * (cdc === 4 ? 0.046 : 0.034), 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
@@ -1554,67 +1777,134 @@ export class TissueStage {
     const ctx = this.ctx;
     const mode = this.target.closure;
     const topY = layerCoords[0].yTop;
+    const dermBotY = layerCoords[1].yBot;
     const bedY = layerCoords[2].yBot;
+    const fasciaMidY = (layerCoords[3].yTop + layerCoords[3].yBot) * 0.5;
     ctx.save();
 
     if (mode === 'primary') {
-      const a = proj(0, topY + 0.008, -halfD * 0.94);
-      const b = proj(0, topY + 0.008, halfD * 0.94);
+      // Hairline coaptation + front cross-section layered closure (deep fascial stitch + dermal/skin stitch!)
+      const a = proj(0, topY + 0.01, -halfD * 0.94);
+      const b = proj(0, topY + 0.01, halfD * 0.94);
       ctx.strokeStyle = '#b8323c';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
+
+      // Deep violet absorbable fascial suture visible on front cut face
+      const fL = proj(-0.24, fasciaMidY, halfD + 0.008);
+      const fR = proj(0.24, fasciaMidY, halfD + 0.008);
+      const fTop = proj(0, fasciaMidY + 0.07, halfD + 0.008);
+      this.drawThreadSegment(fL, fR, fTop, '#7c3aed', '#ddd6fe', false, 0.9);
+
+      // Clean primary skin sutures on top & front cut face
+      for (const z of [-0.52, 0.12, halfD + 0.008]) {
+        const pIn = proj(-0.32, topY + 0.01, Math.min(z, halfD));
+        const pOut = proj(0.32, topY + 0.01, Math.min(z, halfD));
+        const pMid = proj(0, topY + 0.08, Math.min(z, halfD));
+        if (z > halfD) {
+          const dL = proj(-0.25, dermBotY + 0.04, z);
+          const dR = proj(0.25, dermBotY + 0.04, z);
+          this.drawThreadSegment(pIn, dL, null, '#1d4ed8', '#93c5fd', false, 0.95);
+          this.drawThreadSegment(dL, dR, null, '#1d4ed8', '#93c5fd', false, 0.95);
+          this.drawThreadSegment(dR, pOut, null, '#1d4ed8', '#93c5fd', false, 0.95);
+        }
+        this.drawThreadSegment(pIn, pOut, pMid, '#1d4ed8', '#93c5fd', false, 0.95);
+        this.drawSurgicalKnot(proj(-0.29, topY + 0.025, Math.min(z, halfD)), '#1e3a8a', '#93c5fd', 0.9);
+      }
     } else if (mode === 'delayed') {
-      // Sterile moist woven gauze dressing tucked gently over open wound
+      // Deep fascia is ALREADY closed at bottom, while subcutis + skin remain open with white moist gauze + pre-laid untied suture tails!
       const g = Math.max(0.14, gapBase);
-      const p1 = proj(-g * 0.92, topY + 0.03, -halfD * 0.90);
-      const p2 = proj(g * 0.92, topY + 0.03, -halfD * 0.90);
-      const p3 = proj(g * 0.92, topY + 0.03, halfD * 0.90);
-      const p4 = proj(-g * 0.92, topY + 0.03, halfD * 0.90);
-      this.drawPoly([p1, p2, p3, p4], 'rgba(232, 242, 244, 0.90)', 'rgba(15, 118, 110, 0.55)', 1.4);
-      // Gauze mesh lines
-      ctx.strokeStyle = 'rgba(15, 118, 110, 0.22)';
-      ctx.lineWidth = 0.8;
+      const fL = proj(-0.22, fasciaMidY, halfD + 0.008);
+      const fR = proj(0.22, fasciaMidY, halfD + 0.008);
+      this.drawThreadSegment(fL, fR, proj(0, fasciaMidY + 0.06, halfD + 0.008), '#7c3aed', '#ddd6fe', false, 0.9);
+
+      // Front cross-section gauze plug filling open subcutis/dermis cavity
+      const gTL = proj(-g * 0.92, topY - 0.02, halfD + 0.006);
+      const gTR = proj(g * 0.92, topY - 0.02, halfD + 0.006);
+      const gBR = proj(g * 0.70, bedY + 0.03, halfD + 0.006);
+      const gBL = proj(-g * 0.70, bedY + 0.03, halfD + 0.006);
+      this.drawPoly([gTL, gTR, gBR, gBL], 'rgba(241, 248, 250, 0.94)', 'rgba(15, 118, 110, 0.65)', 1.5);
+
+      // Top sterile moist woven gauze bridge
+      const p1 = proj(-g * 0.92, topY - 0.02, -halfD * 0.92);
+      const p2 = proj(g * 0.92, topY - 0.02, -halfD * 0.92);
+      const p3 = proj(g * 0.92, topY - 0.02, halfD * 0.92);
+      const p4 = proj(-g * 0.92, topY - 0.02, halfD * 0.92);
+      this.drawPoly([p1, p2, p3, p4], 'rgba(235, 245, 247, 0.93)', 'rgba(15, 118, 110, 0.55)', 1.4);
+
+      // Cross-hatch gauze weave
+      ctx.strokeStyle = 'rgba(15, 118, 110, 0.28)';
+      ctx.lineWidth = 1.0;
       for (let m = -3; m <= 3; m++) {
-        const z = m * 0.24;
-        const m1 = proj(-g * 0.85, topY + 0.032, z);
-        const m2 = proj(g * 0.85, topY + 0.032, z);
+        const z = m * 0.25;
+        const m1 = proj(-g * 0.84, topY - 0.015, z);
+        const m2 = proj(g * 0.84, topY - 0.015, z);
         ctx.beginPath();
         ctx.moveTo(m1.x, m1.y);
         ctx.lineTo(m2.x, m2.y);
         ctx.stroke();
       }
+
+      // Pre-laid untied blue suture tails draped open to left & right awaiting Day 4–5 closure!
+      for (const z of [-0.35, 0.45]) {
+        const lEntry = proj(-g - 0.20, topY + 0.01, z);
+        const lTail = proj(-g - 0.58, topY + 0.08, z + 0.10);
+        const rEntry = proj(g + 0.20, topY + 0.01, z);
+        const rTail = proj(g + 0.58, topY + 0.08, z + 0.10);
+        this.drawPunctureDimple(lEntry, 0.85);
+        this.drawPunctureDimple(rEntry, 0.85);
+        this.drawThreadSegment(lEntry, lTail, proj(-g - 0.38, topY + 0.13, z), '#1d4ed8', '#93c5fd', false, 0.85);
+        this.drawThreadSegment(rEntry, rTail, proj(g + 0.38, topY + 0.13, z), '#1d4ed8', '#93c5fd', false, 0.85);
+      }
     } else if (mode === 'secondary') {
-      // Beefy-red pebbled granulation bed filling from bottom + contraction vectors
-      const g = Math.max(0.16, gapBase);
-      for (let i = 0; i < 18; i++) {
-        const z = lerp(-halfD * 0.86, halfD * 0.86, i / 17);
-        const x = Math.sin(i * 3.1) * g * 0.44;
-        const p = proj(x, bedY + 0.16, z);
-        const r = scale * 0.055;
+      // Wide defect filling from bottom up with bright pebbled red granulation bed + bold contraction vectors
+      const g = Math.max(0.18, gapBase);
+      const granTopY = lerp(bedY, topY, 0.54);
+
+      // Front cross-section granulation fill rising halfway up the open wound
+      const fTL = proj(-g * 0.84, granTopY, halfD + 0.006);
+      const fTR = proj(g * 0.84, granTopY, halfD + 0.006);
+      const fBR = proj(g * 0.72, bedY + 0.02, halfD + 0.006);
+      const fBL = proj(-g * 0.72, bedY + 0.02, halfD + 0.006);
+      this.drawPoly([fTL, fTR, fBR, fBL], this.makeLinearGrad(fTL, fBL, '#f4727c', '#be2633'));
+
+      // Top pebbled granulation bed inside open cavity
+      for (let i = 0; i < 20; i++) {
+        const z = lerp(-halfD * 0.88, halfD * 0.88, i / 19);
+        const x = Math.sin(i * 2.7) * g * 0.48;
+        const p = proj(x, granTopY, z);
+        const r = scale * 0.056;
         const grad = ctx.createRadialGradient(p.x - r * 0.25, p.y - r * 0.25, 1, p.x, p.y, r);
-        grad.addColorStop(0, '#f8838b');
-        grad.addColorStop(1, '#c93842');
+        grad.addColorStop(0, '#fda4af');
+        grad.addColorStop(1, '#dc2626');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
         ctx.fill();
       }
-      // Contraction arrows on skin
-      const la1 = proj(-0.56, topY + 0.05, 0.2);
-      const la2 = proj(-0.24, topY + 0.05, 0.2);
-      const ra1 = proj(0.56, topY + 0.05, 0.2);
-      const ra2 = proj(0.24, topY + 0.05, 0.2);
-      ctx.strokeStyle = '#0f766e';
-      ctx.lineWidth = 2.4;
-      for (const [s, e] of [[la1, la2], [ra1, ra2]]) {
+
+      // Bold inward myofibroblast contraction arrows on skin surface
+      const drawArrow = (pStart, pEnd) => {
+        const ang = Math.atan2(pEnd.y - pStart.y, pEnd.x - pStart.x);
+        ctx.strokeStyle = '#0f766e';
+        ctx.fillStyle = '#0f766e';
+        ctx.lineWidth = 3.0;
         ctx.beginPath();
-        ctx.moveTo(s.x, s.y);
-        ctx.lineTo(e.x, e.y);
+        ctx.moveTo(pStart.x, pStart.y);
+        ctx.lineTo(pEnd.x, pEnd.y);
         ctx.stroke();
-      }
+        ctx.beginPath();
+        ctx.moveTo(pEnd.x, pEnd.y);
+        ctx.lineTo(pEnd.x - 9 * Math.cos(ang - 0.45), pEnd.y - 9 * Math.sin(ang - 0.45));
+        ctx.lineTo(pEnd.x - 9 * Math.cos(ang + 0.45), pEnd.y - 9 * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+      };
+      drawArrow(proj(-g - 0.56, topY + 0.04, 0.15), proj(-g - 0.14, topY + 0.04, 0.15));
+      drawArrow(proj(g + 0.56, topY + 0.04, 0.15), proj(g + 0.14, topY + 0.04, 0.15));
     }
     ctx.restore();
   }
@@ -1741,11 +2031,24 @@ export class TissueStage {
       const s4 = proj(-0.048, topY + 0.006, -halfD);
       this.drawPoly([s1, s2, s3, s4], '#f7ece6', 'rgba(185, 138, 125, 0.40)', 1.0);
 
-      const fS1 = proj(-0.055, topY, halfD + 0.006);
-      const fS2 = proj(0.055, topY, halfD + 0.006);
-      const fS3 = proj(0.035, dermBotY, halfD + 0.006);
-      const fS4 = proj(-0.035, dermBotY, halfD + 0.006);
-      this.drawPoly([fS1, fS2, fS3, fS4], 'rgba(246, 226, 222, 0.88)');
+      const fS1 = proj(-0.075, topY, halfD + 0.006);
+      const fS2 = proj(0.075, topY, halfD + 0.006);
+      const fS3 = proj(0.055, dermBotY, halfD + 0.006);
+      const fS4 = proj(-0.055, dermBotY, halfD + 0.006);
+      this.drawPoly([fS1, fS2, fS3, fS4], 'rgba(248, 232, 228, 0.92)');
+
+      // Prominent horizontal cross-linked Type I collagen fiber bundles across healed dermis!
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.0;
+      for (let r = 0; r < 5; r++) {
+        const cy = lerp(dermBotY + 0.06, topY - 0.12, r / 4);
+        const cL = proj(-0.24, cy, halfD + 0.008);
+        const cR = proj(0.24, cy, halfD + 0.008);
+        ctx.beginPath();
+        ctx.moveTo(cL.x, cL.y);
+        ctx.lineTo(cR.x, cR.y);
+        ctx.stroke();
+      }
     }
 
     ctx.restore();
@@ -1868,109 +2171,188 @@ export class TissueStage {
   }
 
   drawSutureOverlay(proj, topY, dermisBotY, gapBase, halfD, scale, eversion) {
+    const ctx = this.ctx;
     const mode = this.target.suture;
     const g = Math.max(0.03, gapBase);
-    const subBlue = 'rgba(29, 78, 216, 0.42)';
-    const zs = [-0.60, 0.0, 0.60];
-    const sRatio = clamp(scale / 95, 0.32, 1.0);
+    const subBlue = 'rgba(37, 99, 235, 0.45)';
+    // Include z = halfD + 0.009 so the frontmost stitch sits BOLDLY on the front histological cut-section!
+    const zs = scale > 55 ? [-0.62, -0.02, halfD + 0.009] : [-0.55, 0.0, 0.55];
+    const sRatio = clamp(scale / 95, 0.34, 1.15);
 
     // Subtle hairline coaptation line on skin
     const cA = proj(0, topY + eversion + 0.006, -halfD * 0.96);
-    const cB = proj(0, topY + eversion + 0.006, halfD * 0.96);
-    this.ctx.save();
-    this.ctx.strokeStyle = 'rgba(168, 52, 58, 0.58)';
-    this.ctx.lineWidth = 1.6 * sRatio;
-    this.ctx.beginPath();
-    this.ctx.moveTo(cA.x, cA.y);
-    this.ctx.lineTo(cB.x, cB.y);
-    this.ctx.stroke();
-    this.ctx.restore();
+    const cB = proj(0, topY + eversion + 0.006, halfD * 0.98);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(168, 52, 58, 0.62)';
+    ctx.lineWidth = 1.8 * sRatio;
+    ctx.beginPath();
+    ctx.moveTo(cA.x, cA.y);
+    ctx.lineTo(cB.x, cB.y);
+    ctx.stroke();
+    ctx.restore();
+
+    // Helper for drawing high-contrast solid suture cross-section on front cut face (z > halfD)
+    const drawFrontCutThread = (pts, color = '#1d4ed8', hi = '#bfdbfe') => {
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      // Crisp white halo against pink dermis so loop geometry is unmistakable from across the room
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.lineWidth = 5.6 * sRatio;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3.4 * sRatio;
+      ctx.stroke();
+
+      ctx.strokeStyle = hi;
+      ctx.lineWidth = 1.1 * sRatio;
+      ctx.stroke();
+      ctx.restore();
+    };
 
     if (mode === 'simple') {
       zs.forEach((z, idx) => {
-        const pIn = proj(-0.30, topY + 0.01, z);
-        const pDeepL = proj(-0.23, dermisBotY + 0.05, z);
-        const pDeepR = proj(0.23, dermisBotY + 0.05, z);
-        const pOut = proj(0.30, topY + 0.01, z);
-        const pMidTop = proj(0, topY + eversion + 0.09, z);
+        const isFront = z > halfD;
+        const zSkin = Math.min(z, halfD);
+        const pIn = proj(-0.36, topY + 0.01, zSkin);
+        const pDeepL = proj(-0.30, dermisBotY + 0.04, z);
+        const pDeepR = proj(0.30, dermisBotY + 0.04, z);
+        const pOut = proj(0.36, topY + 0.01, zSkin);
+        const pMidTop = proj(0, topY + eversion + 0.09, zSkin);
 
-        this.drawThreadSegment(pIn, pDeepL, null, subBlue, '', true, sRatio);
-        this.drawThreadSegment(pDeepL, pDeepR, null, subBlue, '', true, sRatio);
-        this.drawThreadSegment(pDeepR, pOut, null, subBlue, '', true, sRatio);
+        if (isFront) {
+          drawFrontCutThread([pIn, pDeepL, pDeepR, pOut]);
+        } else {
+          this.drawThreadSegment(pIn, pDeepL, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(pDeepL, pDeepR, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(pDeepR, pOut, null, subBlue, '', true, sRatio);
+        }
 
         this.drawPunctureDimple(pIn, sRatio);
         this.drawPunctureDimple(pOut, sRatio);
-        this.drawThreadSegment(pIn, pOut, pMidTop, '#1d4ed8', '#93c5fd', false, sRatio);
-        this.drawSurgicalKnot(proj(-0.27, topY + 0.025, z), '#1e3a8a', '#93c5fd', sRatio);
-
-        if (idx === 2 && scale > 55) {
-          this.drawCurvedNeedle(proj(0.32, topY + 0.05, z + 0.10), proj(0.62, topY + 0.24, z + 0.18), scale);
-        }
+        this.drawThreadSegment(pIn, pOut, pMidTop, '#1d4ed8', '#93c5fd', false, sRatio * (isFront ? 1.12 : 0.95));
+        this.drawSurgicalKnot(proj(-0.33, topY + 0.025, zSkin), '#1e3a8a', '#93c5fd', sRatio * (isFront ? 1.1 : 0.95));
       });
     } else if (mode === 'donati') {
-      zs.forEach((z, idx) => {
-        const farL = proj(-0.48, topY + 0.01, z);
-        const farR = proj(0.48, topY + 0.01, z);
-        const nearL = proj(-0.14, topY + eversion * 0.8 + 0.01, z);
-        const nearR = proj(0.14, topY + eversion * 0.8 + 0.01, z);
-        const deepL = proj(-0.34, dermisBotY - 0.03, z);
-        const deepR = proj(0.34, dermisBotY - 0.03, z);
-        const supMid = proj(0, topY - 0.05, z);
+      zs.forEach((z) => {
+        const isFront = z > halfD;
+        const zSkin = Math.min(z, halfD);
+        const farL = proj(-0.58, topY + 0.01, zSkin);
+        const farR = proj(0.58, topY + 0.01, zSkin);
+        const nearL = proj(-0.15, topY + eversion * 0.85 + 0.01, zSkin);
+        const nearR = proj(0.15, topY + eversion * 0.85 + 0.01, zSkin);
+        const deepL = proj(-0.46, dermisBotY - 0.03, z);
+        const deepR = proj(0.46, dermisBotY - 0.03, z);
+        const supR = proj(0.12, topY - 0.055, z);
+        const supL = proj(-0.12, topY - 0.055, z);
 
-        this.drawThreadSegment(farL, deepL, null, subBlue, '', true);
-        this.drawThreadSegment(deepL, deepR, null, subBlue, '', true);
-        this.drawThreadSegment(deepR, farR, null, subBlue, '', true);
-        this.drawThreadSegment(nearR, nearL, supMid, subBlue, '', true);
+        if (isFront) {
+          // Deep far-far loop in bold cobalt + superficial near-near everting loop in bright sky-blue!
+          drawFrontCutThread([farL, deepL, deepR, farR], '#1e40af', '#93c5fd');
+          drawFrontCutThread([nearR, supR, supL, nearL], '#0284c7', '#e0f2fe');
+        } else {
+          this.drawThreadSegment(farL, deepL, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(deepL, deepR, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(deepR, farR, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(nearR, nearL, proj(0, topY - 0.05, z), subBlue, '', true, sRatio);
+        }
 
-        for (const p of [farL, farR, nearL, nearR]) this.drawPunctureDimple(p);
-        this.drawThreadSegment(farR, nearR, proj(0.31, topY + 0.06, z));
-        this.drawThreadSegment(nearL, farL, proj(-0.31, topY + 0.06, z));
-        this.drawSurgicalKnot(proj(-0.45, topY + 0.028, z));
+        for (const p of [farL, farR, nearL, nearR]) this.drawPunctureDimple(p, sRatio);
+        this.drawThreadSegment(farR, nearR, proj(0.36, topY + 0.07, zSkin), '#1d4ed8', '#93c5fd', false, sRatio);
+        this.drawThreadSegment(nearL, farL, proj(-0.36, topY + 0.07, zSkin), '#1d4ed8', '#93c5fd', false, sRatio);
+        this.drawSurgicalKnot(proj(-0.54, topY + 0.028, zSkin), '#1e3a8a', '#93c5fd', sRatio * (isFront ? 1.1 : 0.95));
 
-        if (idx === 2) {
-          this.drawCurvedNeedle(proj(0.50, topY + 0.06, z + 0.08), proj(0.76, topY + 0.25, z + 0.16), scale);
+        if (isFront && scale > 70) {
+          ctx.save();
+          ctx.font = '700 11px ui-monospace, SFMono-Regular, monospace';
+          ctx.fillStyle = this.darkTheme ? '#93c5fd' : '#1e3a8a';
+          ctx.textAlign = 'center';
+          ctx.fillText('blízko', (nearL.x + nearR.x) * 0.5, nearL.y - 11);
+          ctx.fillText('daleko', farR.x + 18, farR.y - 8);
+          ctx.restore();
         }
       });
     } else if (mode === 'allgower') {
       zs.forEach((z) => {
-        const farL = proj(-0.44, topY + 0.01, z);
-        const nearL = proj(-0.14, topY + eversion * 0.6 + 0.01, z);
-        const deepL = proj(-0.28, dermisBotY - 0.01, z);
-        const intraR = proj(0.22, topY - 0.11, z);
+        const isFront = z > halfD;
+        const zSkin = Math.min(z, halfD);
+        const farL = proj(-0.52, topY + 0.01, zSkin);
+        const nearL = proj(-0.15, topY + eversion * 0.65 + 0.01, zSkin);
+        const deepL = proj(-0.36, dermisBotY - 0.01, z);
+        const intraDeepR = proj(0.26, dermisBotY + 0.08, z);
+        const intraSupR = proj(0.24, topY - 0.11, z);
 
-        this.drawThreadSegment(farL, deepL, null, subBlue, '', true);
-        this.drawThreadSegment(deepL, intraR, null, subBlue, '', true);
-        this.drawThreadSegment(intraR, nearL, null, subBlue, '', true);
+        if (isFront) {
+          // Clearly shows thread turning around INSIDE right dermis without piercing right epidermis!
+          drawFrontCutThread([farL, deepL, intraDeepR, intraSupR, nearL], '#1d4ed8', '#bfdbfe');
+        } else {
+          this.drawThreadSegment(farL, deepL, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(deepL, intraSupR, null, subBlue, '', true, sRatio);
+          this.drawThreadSegment(intraSupR, nearL, null, subBlue, '', true, sRatio);
+        }
 
-        this.drawPunctureDimple(farL);
-        this.drawPunctureDimple(nearL);
-        this.drawThreadSegment(nearL, farL, proj(-0.29, topY + 0.06, z));
-        this.drawSurgicalKnot(proj(-0.42, topY + 0.028, z));
+        this.drawPunctureDimple(farL, sRatio);
+        this.drawPunctureDimple(nearL, sRatio);
+        this.drawThreadSegment(nearL, farL, proj(-0.33, topY + 0.07, zSkin), '#1d4ed8', '#93c5fd', false, sRatio * 1.08);
+        this.drawSurgicalKnot(proj(-0.48, topY + 0.028, zSkin), '#1e3a8a', '#93c5fd', sRatio * 1.05);
+
+        if (isFront && scale > 70) {
+          const intactPt = proj(0.45, topY + 0.04, zSkin);
+          ctx.save();
+          ctx.font = '700 11px ui-monospace, SFMono-Regular, monospace';
+          ctx.fillStyle = '#0f766e';
+          ctx.textAlign = 'left';
+          ctx.fillText('✓ bez vpichu vpravo', intactPt.x - 10, intactPt.y - 8);
+          ctx.restore();
+        }
       });
     } else if (mode === 'intradermal') {
+      // Bold glowing violet horizontal serpentine running longitudinally inside dermis!
       const apexBack = proj(0, topY + 0.012, -halfD * 0.94);
-      const apexFront = proj(0, topY + 0.012, halfD * 0.94);
+      const apexFront = proj(0, topY - 0.09, halfD + 0.01);
       const pts = [apexBack];
-      const steps = 7;
+      const steps = 8;
       for (let i = 0; i < steps; i++) {
-        const z = lerp(-halfD * 0.76, halfD * 0.76, i / (steps - 1));
+        const z = lerp(-halfD * 0.78, halfD * 0.86, i / (steps - 1));
         const side = i % 2 === 0 ? -1 : 1;
-        pts.push(proj(side * (g + 0.19), topY - 0.10, z));
+        pts.push(proj(side * (g + 0.26), topY - 0.09, z));
       }
       pts.push(apexFront);
 
-      for (let i = 0; i < pts.length - 1; i++) {
-        this.drawThreadSegment(pts[i], pts[i + 1], null, 'rgba(124, 58, 237, 0.62)', '', true);
-      }
+      // Draw translucent dermal X-ray glow so the subcuticular serpentine is unmistakable through epidermis!
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.lineWidth = 5.4 * sRatio;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
 
-      this.drawPunctureDimple(apexBack);
-      this.drawPunctureDimple(apexFront);
-      // Exposed absorbable monofilament ends at apices
-      const tailBack = proj(-0.16, topY + 0.05, -halfD * 0.98);
-      const tailFront = proj(0.18, topY + 0.06, halfD * 0.98);
-      this.drawThreadSegment(tailBack, apexBack, null, '#6d28d9', '#ddd6fe', false);
-      this.drawThreadSegment(apexFront, tailFront, null, '#6d28d9', '#ddd6fe', false);
-      this.drawCurvedNeedle(tailFront, proj(0.46, topY + 0.22, halfD * 1.02), scale);
+      ctx.strokeStyle = '#7c3aed';
+      ctx.lineWidth = 3.2 * sRatio;
+      ctx.setLineDash([7 * sRatio, 4 * sRatio]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Front cross-section dermal bite dots (left & right intradermal dots on front cut face)
+      const cutDotL = proj(-0.26, topY - 0.11, halfD + 0.01);
+      const cutDotR = proj(0.26, topY - 0.11, halfD + 0.01);
+      drawFrontCutThread([cutDotL, apexFront, cutDotR], '#6d28d9', '#ede9fe');
+
+      this.drawPunctureDimple(apexBack, sRatio);
+      const tailBack = proj(-0.18, topY + 0.06, -halfD * 0.98);
+      const tailFront = proj(0.24, topY + 0.06, halfD * 1.02);
+      this.drawThreadSegment(tailBack, apexBack, null, '#6d28d9', '#ddd6fe', false, sRatio);
+      this.drawThreadSegment(apexFront, tailFront, null, '#6d28d9', '#ddd6fe', false, sRatio);
+      if (scale > 55) {
+        this.drawCurvedNeedle(tailFront, proj(0.54, topY + 0.24, halfD * 1.04), scale);
+      }
     }
   }
 

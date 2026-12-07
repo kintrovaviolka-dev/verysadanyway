@@ -42,26 +42,57 @@ const DOCK_VARIATIONS = {
   14: { label: 'REMODELACE',  variant: 2, overrides: { yaw: -0.40, pitch: 0.58, woundGap: 0.06, healing: 3, spin: 0.12 } },
   15: { label: '5 VRSTEV',    variant: 0, overrides: { yaw: -0.58, pitch: 0.38, woundGap: 0.28, explode: 0.48, spin: 0.15 } },
 };
-// Track per-slide sub-states so switching slides remembers or resets cleanly
+
+// Per-slide state: cdc=0 means automatic 4-class cycle (row hover temporarily sets 1..4)
 const slideStates = {
-  cdc: 1,
-  debride: 'before',
+  cdc: 0,
   closure: 'primary',
   suture: 'simple',
-  healing: 0,
-  ssi: 0,
+  healing: '0',
 };
+
+function getSlideTabsInfo(slideEl) {
+  const groupEl = slideEl.querySelector('[data-state-group]');
+  if (!groupEl) return null;
+  const group = groupEl.dataset.stateGroup;
+  const tabs = Array.from(groupEl.querySelectorAll('.state-tab'));
+  const vals = tabs.map((t) => t.dataset.stateVal);
+  const currVal = String(slideStates[group] ?? vals[0]);
+  const activeIdx = Math.max(0, vals.indexOf(currVal));
+  return { groupEl, group, tabs, vals, activeIdx };
+}
+
+function updateCounterAndStepHint(slideEl) {
+  const numStr = String(currentIndex + 1).padStart(2, '0');
+  const totalStr = String(total).padStart(2, '0');
+  const info = getSlideTabsInfo(slideEl);
+
+  if (info && info.vals.length > 1) {
+    const stepNum = info.activeIdx + 1;
+    const stepTotal = info.vals.length;
+    const prep = stepTotal === 4 ? 'ze' : 'z';
+    slideCounter.textContent = `${numStr} / ${totalStr} (${stepNum}/${stepTotal})`;
+    const hintEl = slideEl.querySelector('[data-step-hint]');
+    if (hintEl) {
+      hintEl.textContent = stepNum < stepTotal
+        ? `Krok ${stepNum} ${prep} ${stepTotal} · šipka → další podstav`
+        : `Krok ${stepNum} ${prep} ${stepTotal} · šipka → další slide`;
+    }
+  } else {
+    slideCounter.textContent = `${numStr} / ${totalStr}`;
+  }
+
+  prevBtn.disabled = currentIndex === 0 && (!info || info.activeIdx === 0);
+  nextBtn.disabled = currentIndex === total - 1 && (!info || info.activeIdx === info.vals.length - 1);
+}
 
 function getOverridesForSlide(slideEl) {
   const preset = slideEl.dataset.preset;
   if (preset === 'cdc') {
-    const cdc = Number(slideStates.cdc) || 1;
-    return { cdc, woundGap: cdc >= 3 ? 0.68 : 0.45 };
-  }
-  if (preset === 'debridement') {
-    return slideStates.debride === 'after'
-      ? { necrotic: 0.0, irrigation: 0.25, woundGap: 0.56 }
-      : { necrotic: 1.0, irrigation: 0.0, woundGap: 0.64 };
+    const cdc = Number(slideStates.cdc) || 0;
+    return cdc > 0
+      ? { cdc, autoCdc: false, woundGap: cdc >= 3 ? 0.68 : 0.45 }
+      : {};
   }
   if (preset === 'closure') {
     const c = slideStates.closure;
@@ -71,16 +102,12 @@ function getOverridesForSlide(slideEl) {
     };
   }
   if (preset === 'sutures') {
-    return { suture: slideStates.suture, woundGap: 0.08 };
+    return { suture: slideStates.suture, woundGap: 0.05 };
   }
   if (preset === 'healing') {
     const h = Number(slideStates.healing) || 0;
-    const gaps = [0.62, 0.58, 0.50, 0.06];
+    const gaps = [0.58, 0.54, 0.46, 0.05];
     return { healing: h, woundGap: gaps[h] ?? 0.45 };
-  }
-  if (preset === 'ssi') {
-    const s = Number(slideStates.ssi) || 0;
-    return { ssi: s };
   }
   if (preset === 'dock' && DOCK_VARIATIONS[currentIndex]) {
     return DOCK_VARIATIONS[currentIndex].overrides;
@@ -104,15 +131,42 @@ function syncStage(slideEl) {
     dockLabelEl.textContent = (isDocked && dockCfg) ? dockCfg.label : 'TKÁŇOVÁ KOTVA';
   }
   dockSlideNum.textContent = `${String(currentIndex + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
+  updateCounterAndStepHint(slideEl);
 }
 
-function goToSlide(idx, updateHash = true) {
+function applySubStateUI(group, val) {
+  slideStates[group] = String(val);
+
+  document.querySelectorAll(`[data-state-group="${group}"] .state-tab`).forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.stateVal === String(val));
+  });
+
+  document.querySelectorAll(`[data-panel-group="${group}"] .state-panel`).forEach((panel) => {
+    panel.classList.toggle('active', panel.dataset.panelVal === String(val));
+  });
+}
+
+function setSubState(group, val) {
+  applySubStateUI(group, val);
+  syncStage(slides[currentIndex]);
+}
+
+function goToSlide(idx, updateHash = true, subTabMode = 'first') {
   const next = Math.max(0, Math.min(total - 1, idx));
   currentIndex = next;
 
   slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
 
   const active = slides[currentIndex];
+  const info = getSlideTabsInfo(active);
+  if (info && info.vals.length > 0) {
+    if (subTabMode === 'first') {
+      applySubStateUI(info.group, info.vals[0]);
+    } else if (subTabMode === 'last') {
+      applySubStateUI(info.group, info.vals[info.vals.length - 1]);
+    }
+  }
+
   const bg = active.dataset.bg || '#fbf7f0';
   const theme = active.dataset.theme || 'light';
   document.documentElement.style.setProperty('--bg', bg);
@@ -120,11 +174,7 @@ function goToSlide(idx, updateHash = true) {
   document.body.setAttribute('data-theme', theme);
 
   const numStr = String(currentIndex + 1).padStart(2, '0');
-  slideCounter.textContent = `${numStr} / ${String(total).padStart(2, '0')}`;
   progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
-
-  prevBtn.disabled = currentIndex === 0;
-  nextBtn.disabled = currentIndex === total - 1;
 
   const ch = active.dataset.chapter;
   chapterBtns.forEach((btn) => {
@@ -145,23 +195,34 @@ function goToSlide(idx, updateHash = true) {
   syncStage(active);
 }
 
-function setSubState(group, val) {
-  slideStates[group] = val;
-
-  // Update tab buttons
-  document.querySelectorAll(`[data-state-group="${group}"] .state-tab`).forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.stateVal === String(val));
-  });
-
-  // Update optional detail panels
-  document.querySelectorAll(`[data-panel-group="${group}"] .state-panel`).forEach((panel) => {
-    panel.classList.toggle('active', panel.dataset.panelVal === String(val));
-  });
-
-  syncStage(slides[currentIndex]);
+// Unified presenter flow: ArrowRight / Space / clicker steps through text sub-panels (Slides 7, 9, 11) automatically!
+function stepForward(skipSubSteps = false) {
+  if (!skipSubSteps) {
+    const info = getSlideTabsInfo(slides[currentIndex]);
+    if (info && info.activeIdx < info.vals.length - 1) {
+      setSubState(info.group, info.vals[info.activeIdx + 1]);
+      return;
+    }
+  }
+  if (currentIndex < total - 1) {
+    goToSlide(currentIndex + 1, true, 'first');
+  }
 }
 
-// Wire state tabs
+function stepBackward(skipSubSteps = false) {
+  if (!skipSubSteps) {
+    const info = getSlideTabsInfo(slides[currentIndex]);
+    if (info && info.activeIdx > 0) {
+      setSubState(info.group, info.vals[info.activeIdx - 1]);
+      return;
+    }
+  }
+  if (currentIndex > 0) {
+    goToSlide(currentIndex - 1, true, skipSubSteps ? 'first' : 'last');
+  }
+}
+
+// Wire state tabs (Slides 7, 9, 11)
 document.querySelectorAll('[data-state-group]').forEach((groupEl) => {
   const group = groupEl.dataset.stateGroup;
   groupEl.querySelectorAll('.state-tab').forEach((btn) => {
@@ -169,13 +230,29 @@ document.querySelectorAll('[data-state-group]').forEach((groupEl) => {
   });
 });
 
-// Wire chapter pills & buttons
-chapterBtns.forEach((btn) => {
-  btn.addEventListener('click', () => goToSlide(Number(btn.dataset.go)));
+// Optional passive hover highlight on Slide 3 CDC table rows (reverts to auto-cycle when pointer leaves)
+document.querySelectorAll('tr[data-cdc]').forEach((row) => {
+  row.addEventListener('mouseenter', () => {
+    slideStates.cdc = Number(row.dataset.cdc) || 0;
+    if (slides[currentIndex]?.dataset.preset === 'cdc') {
+      syncStage(slides[currentIndex]);
+    }
+  });
+  row.addEventListener('mouseleave', () => {
+    slideStates.cdc = 0;
+    if (slides[currentIndex]?.dataset.preset === 'cdc') {
+      syncStage(slides[currentIndex]);
+    }
+  });
 });
 
-prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+// Wire chapter pills & nav buttons
+chapterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => goToSlide(Number(btn.dataset.go), true, 'first'));
+});
+
+prevBtn.addEventListener('click', (e) => stepBackward(e.shiftKey));
+nextBtn.addEventListener('click', (e) => stepForward(e.shiftKey));
 
 // Build Overview Grid
 slides.forEach((s, i) => {
@@ -184,7 +261,7 @@ slides.forEach((s, i) => {
   card.className = 'ov-card';
   card.innerHTML = `<span>${String(i + 1).padStart(2, '0')} · ${s.dataset.time || ''}</span><b>${s.dataset.title || ''}</b>`;
   card.addEventListener('click', () => {
-    goToSlide(i);
+    goToSlide(i, true, 'first');
     overviewModal.classList.remove('open');
   });
   overviewGrid.appendChild(card);
@@ -275,24 +352,22 @@ window.addEventListener('keydown', (e) => {
 
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
     e.preventDefault();
-    goToSlide(currentIndex + 1);
+    stepForward(e.shiftKey);
   } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
     e.preventDefault();
-    goToSlide(currentIndex - 1);
+    stepBackward(e.shiftKey);
   } else if (e.key === 'Home') {
     e.preventDefault();
-    goToSlide(0);
+    goToSlide(0, true, 'first');
   } else if (e.key === 'End') {
     e.preventDefault();
-    goToSlide(total - 1);
+    goToSlide(total - 1, true, 'first');
   } else if (['1', '2', '3', '4'].includes(e.key)) {
-    const active = slides[currentIndex];
-    const groupEl = active.querySelector('[data-state-group]');
-    if (!groupEl) return;
-    const tabs = Array.from(groupEl.querySelectorAll('.state-tab'));
+    const info = getSlideTabsInfo(slides[currentIndex]);
+    if (!info) return;
     const idx = Number(e.key) - 1;
-    if (tabs[idx]) {
-      setSubState(groupEl.dataset.stateGroup, tabs[idx].dataset.stateVal);
+    if (info.vals[idx] !== undefined) {
+      setSubState(info.group, info.vals[idx]);
     }
   }
 });
@@ -306,7 +381,8 @@ window.addEventListener('wheel', (e) => {
   if (Math.abs(e.deltaY) > 28 || Math.abs(e.deltaX) > 28) {
     wheelLock = now;
     const dir = (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? 1 : -1;
-    goToSlide(currentIndex + dir);
+    if (dir > 0) stepForward(false);
+    else stepBackward(false);
   }
 }, { passive: true });
 
@@ -319,11 +395,12 @@ window.addEventListener('touchstart', (e) => {
 window.addEventListener('touchend', (e) => {
   const dx = e.changedTouches[0].clientX - touchX;
   if (Math.abs(dx) > 48) {
-    goToSlide(currentIndex + (dx < 0 ? 1 : -1));
+    if (dx < 0) stepForward(false);
+    else stepBackward(false);
   }
 }, { passive: true });
 
 // Initialize from URL hash if present
 const hashMatch = location.hash.match(/^#slide-(\d+)$/);
 const startIdx = hashMatch ? Math.max(0, Math.min(total - 1, Number(hashMatch[1]) - 1)) : 0;
-goToSlide(startIdx, false);
+goToSlide(startIdx, false, 'first');
