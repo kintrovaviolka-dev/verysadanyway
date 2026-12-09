@@ -36,7 +36,7 @@
             <span>Neurologie</span>
             <span class="grade-tag">4. ročník • LF OU</span>
           </h1>
-          <p class="brand-subtitle">Obecná & Speciální neurologie • 67 zkouškových otázek • Spaced Repetition • LF OU</p>
+          <p class="brand-subtitle">Aktuální schéma • 22 zkouškových otázek • Spaced Repetition • LF OU</p>
         </div>
       </div>
 
@@ -82,19 +82,25 @@
     <section class="dashboard-section" aria-label="Statistiky učení">
       <div class="dashboard-grid">
         
-        <!-- Celkový pokrok -->
+        <!-- Celkový pokrok / Stav zvládnutí -->
         <div class="dash-card">
           <span class="dash-label">
             <span>📊</span>
-            <span>Prozkoumaná témata</span>
+            <span>Stav zvládnutí otázek</span>
           </span>
           <div class="dash-main-val">
-            <span id="stat-explored-count">0</span> / <span id="stat-total-modules">67</span>
+            <span id="stat-explored-count">0</span> / <span id="stat-total-modules">22</span>
           </div>
-          <div class="progress-track">
+          <div class="progress-track" title="Poměr ohodnocených otázek">
             <div class="progress-fill-bar" id="stat-explored-bar"></div>
           </div>
-          <span class="dash-subtext" id="stat-explored-pct">0 % zkouškových okruhů otevřeno</span>
+          <span class="dash-subtext" id="stat-explored-pct">0 z 22 otázek ohodnoceno</span>
+          <div class="dash-status-mini-counts" id="dash-status-mini-counts">
+            <span class="sc-badge sc-mastered" title="V pohodě">🟢 <b id="d-cnt-mastered">0</b></span>
+            <span class="sc-badge sc-learning" title="Celkem zvládám">🟡 <b id="d-cnt-learning">0</b></span>
+            <span class="sc-badge sc-struggling" title="Horší">🟠 <b id="d-cnt-struggling">0</b></span>
+            <span class="sc-badge sc-critical" title="Katastrofa">🔴 <b id="d-cnt-critical">0</b></span>
+          </div>
         </div>
 
         <!-- Leitnerovy krabičky -->
@@ -167,7 +173,7 @@
       <div class="mode-tabs" role="tablist">
         <button class="tab-btn active" role="tab" aria-selected="true" data-tab="theory" id="tab-theory">
           <span>📖</span>
-          <span id="tab-theory-label">67 Okruhů & Teorie</span>
+          <span id="tab-theory-label">22 nových otázek & Teorie</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="topical" id="tab-topical">
           <span>🧭</span>
@@ -191,11 +197,11 @@
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="flashcards" id="tab-flashcards">
           <span>⚡</span>
-          <span>Spaced Repetition (201 Kartiček)</span>
+          <span>Spaced Repetition (kartičky)</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz" id="tab-quiz">
           <span>📝</span>
-          <span>Cvičný test (134 Otázek)</span>
+          <span>Cvičný test (otázky ze všech schémat)</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-tab="cheatsheet" id="tab-cheatsheet">
           <span>📑</span>
@@ -220,6 +226,32 @@
           <span>🏥</span>
           <span>Speciální neurologie (42)</span>
         </button>
+      </div>
+      <button type="button" class="btn btn-secondary legacy-questions-toggle" id="legacy-questions-toggle">Zobrazit otázky staršího schématu (67)</button>
+
+      <!-- Filtr podle stavu zvládnutí otázek -->
+      <div class="status-filter-wrapper" id="status-filter-wrapper" role="group" aria-label="Filtrovat otázky podle stavu znalostí">
+        <span class="status-filter-label">Znalost:</span>
+        <div class="status-filter-pills" id="status-filter-pills">
+          <button type="button" class="status-filter-pill active" data-status-filter="all">
+            <span>Vše</span> <span class="sf-count" id="sfc-all">67</span>
+          </button>
+          <button type="button" class="status-filter-pill sf-mastered" data-status-filter="mastered" title="Otázky označené jako V pohodě">
+            <span>🟢 V pohodě</span> <span class="sf-count" id="sfc-mastered">0</span>
+          </button>
+          <button type="button" class="status-filter-pill sf-learning" data-status-filter="learning" title="Otázky označené jako Celkem zvládám">
+            <span>🟡 Celkem zvládám</span> <span class="sf-count" id="sfc-learning">0</span>
+          </button>
+          <button type="button" class="status-filter-pill sf-struggling" data-status-filter="struggling" title="Otázky označené jako Horší">
+            <span>🟠 Horší</span> <span class="sf-count" id="sfc-struggling">0</span>
+          </button>
+          <button type="button" class="status-filter-pill sf-critical" data-status-filter="critical" title="Otázky označené jako Katastrofa">
+            <span>🔴 Katastrofa</span> <span class="sf-count" id="sfc-critical">0</span>
+          </button>
+          <button type="button" class="status-filter-pill sf-unrated" data-status-filter="unrated" title="Dosud neohodnocené otázky">
+            <span>⚪ Neohodnoceno</span> <span class="sf-count" id="sfc-unrated">67</span>
+          </button>
+        </div>
       </div>
 
       <div class="search-filter-row">
@@ -322,6 +354,14 @@
           <div class="modal-title-area">
             <span class="grade-tag" id="modal-module-badge">Obecná neurologie</span>
             <h2 id="modal-module-title">Název otázky</h2>
+            <div class="modal-header-rating" id="modal-header-rating" role="group" aria-label="Moje hodnocení znalosti otázky">
+              <span class="header-rating-label">Znalost:</span>
+              <button type="button" class="m-rate-btn rb-mastered" data-mrate="mastered" title="Označit: V pohodě (ovládám ke zkoušce)">🟢 V pohodě</button>
+              <button type="button" class="m-rate-btn rb-learning" data-mrate="learning" title="Označit: Celkem zvládám (chce ještě projet)">🟡 Celkem zvládám</button>
+              <button type="button" class="m-rate-btn rb-struggling" data-mrate="struggling" title="Označit: Horší (mám mezery)">🟠 Horší</button>
+              <button type="button" class="m-rate-btn rb-critical" data-mrate="critical" title="Označit: Katastrofa (vůbec neumím)">🔴 Katastrofa</button>
+              <button type="button" class="m-rate-btn rb-clear" data-mrate="clear" title="Odebrat hodnocení" style="display: none;">✕ Smazat</button>
+            </div>
           </div>
           <div class="modal-header-actions">
             <button class="modal-nav-btn" id="modal-prev-btn" title="Předchozí otázka (← / P)" aria-label="Předchozí otázka">◀ Předchozí</button>
@@ -368,6 +408,12 @@
 
   <!-- Skripty -->
   <script src="data.js"></script>
+  <script src="NOVE22/nov_zkou_kov_ot_zky_1_7_form_t_port_lu.js"></script>
+  <script src="NOVE22/nov_zkou_kov_ot_zky_8_12_form_t_port_lu.js"></script>
+  <script src="NOVE22/nov_zkou_kov_ot_zky_13_17_form_t_port_lu.js"></script>
+  <script src="NOVE22/nov_zkou_kov_ot_zky_18_22_form_t_port_lu.js"></script>
+  <script src="new_questions.js"></script>
+  <script src="recall-advanced.js"></script>
   <script src="topical_data.js"></script>
   <script src="topical.js"></script>
   <script src="calculators_data.js"></script>

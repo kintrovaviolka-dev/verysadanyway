@@ -9,8 +9,55 @@ document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEYS = {
     THEME: "neuro_theme_preference",
     EXPLORED: "neuro_explored_modules",
+    RATINGS: "neuro_module_ratings",
     SR: "neuro_spaced_repetition_cards",
     QUIZ: "neuro_quiz_progress"
+  };
+
+  const STATUS_CONFIG = {
+    mastered: {
+      id: "mastered",
+      label: "V pohodě",
+      icon: "🟢",
+      badgeClass: "status-mastered",
+      desc: "Otázku bezpečně ovládám ke zkoušce"
+    },
+    learning: {
+      id: "learning",
+      label: "Celkem zvládám",
+      icon: "🟡",
+      badgeClass: "status-learning",
+      desc: "Rozumím podstatě, ale chce ještě projet"
+    },
+    struggling: {
+      id: "struggling",
+      label: "Horší",
+      icon: "🟠",
+      badgeClass: "status-struggling",
+      desc: "Mám velké mezery, musím se doučit"
+    },
+    critical: {
+      id: "critical",
+      label: "Katastrofa",
+      icon: "🔴",
+      badgeClass: "status-critical",
+      desc: "Zatím vůbec neumím / nepamatuji si"
+    }
+  };
+
+  const getStoredRatings = () => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEYS.RATINGS);
+      return stored ? JSON.parse(stored) : {};
+    } catch (e) {
+      return {};
+    }
+  };
+
+  const saveRatings = (ratings) => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.RATINGS, JSON.stringify(ratings));
+    } catch (e) {}
   };
 
   // Načtení Spaced Repetition stavu z LocalStorage
@@ -97,7 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
     activeSection: "all", // 'all' | 'obecna'
     activeCategory: "all",
     searchQuery: "",
+    activeStatusFilter: "all", // 'all' | 'mastered' | 'learning' | 'struggling' | 'critical' | 'unrated'
+    showLegacyQuestions: false,
     exploredModules: new Set(getStoredExplored()),
+    moduleRatings: getStoredRatings(), // moduleId -> 'mastered' | 'learning' | 'struggling' | 'critical'
     srCards: getStoredSRState(), // id -> { box: 1..4, nextReview: timestamp, reps: 0 }
     quizProgress: getStoredQuiz(),
     
@@ -304,23 +354,58 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- FILTROVÁNÍ MODULŮ ---
   const getFilteredModules = () => {
     return NEUROLOGY_DATA.modules.filter(mod => {
+      const matchScheme = state.showLegacyQuestions ? mod.questionScheme === "legacy" : mod.questionScheme === "current";
       const matchSection = state.activeSection === "all" || mod.section === state.activeSection;
       const matchCategory = state.activeCategory === "all" || mod.category === state.activeCategory;
+      const modRating = state.moduleRatings[mod.id] || "unrated";
+      const matchStatus = state.activeStatusFilter === "all" || modRating === state.activeStatusFilter;
       const matchSearch = !state.searchQuery || 
         mod.title.toLowerCase().includes(state.searchQuery) ||
         mod.shortDesc.toLowerCase().includes(state.searchQuery) ||
         (mod.badgePrefix && mod.badgePrefix.toLowerCase().includes(state.searchQuery)) ||
         `otázka ${mod.number}`.includes(state.searchQuery);
-      return matchSection && matchCategory && matchSearch;
+      return matchScheme && matchSection && matchCategory && matchStatus && matchSearch;
     });
   };
 
   const updateTabCounts = () => {
+    const scheme = state.showLegacyQuestions ? "legacy" : "current";
+    const schemeModules = NEUROLOGY_DATA.modules.filter(mod => mod.questionScheme === scheme);
     if (tabTheoryLabel) {
       const count = getFilteredModules().length;
-      tabTheoryLabel.textContent = `${count} Okruhů & Teorie`;
+      tabTheoryLabel.textContent = `${count} ${state.showLegacyQuestions ? 'starších otázek' : 'nových otázek'} & Teorie`;
     }
+    const allCount = getEl("sfc-all");
+    if (allCount) allCount.textContent = String(schemeModules.length);
+    sectionPills.forEach(pill => {
+      const section = pill.getAttribute("data-section");
+      const count = section === "all" ? schemeModules.length : schemeModules.filter(mod => mod.section === section).length;
+      pill.hidden = count === 0;
+      const label = pill.querySelector("span:last-child");
+      if (label) {
+        const name = section === "all" ? (state.showLegacyQuestions ? "Všechny otázky staršího schématu" : "Všechny nové otázky") : (section === "obecna" ? "Obecná neurologie" : "Speciální neurologie");
+        label.textContent = `${name} (${count})`;
+      }
+    });
   };
+
+  const legacyQuestionsToggle = getEl("legacy-questions-toggle");
+  if (legacyQuestionsToggle) legacyQuestionsToggle.addEventListener("click", () => {
+    state.showLegacyQuestions = !state.showLegacyQuestions;
+    state.activeSection = "all";
+    state.activeCategory = "all";
+    state.activeStatusFilter = "all";
+    sectionPills.forEach(pill => {
+      const active = pill.getAttribute("data-section") === "all";
+      pill.classList.toggle("active", active);
+      pill.setAttribute("aria-checked", active ? "true" : "false");
+    });
+    document.querySelectorAll(".status-filter-pill").forEach(pill => pill.classList.toggle("active", pill.getAttribute("data-status-filter") === "all"));
+    legacyQuestionsToggle.textContent = state.showLegacyQuestions ? "Zpět na nové otázky (22)" : "Zobrazit otázky staršího schématu (67)";
+    updateDashboardStats();
+    renderCategoryPills();
+    renderCurrentView();
+  });
 
   // --- TAB 1: TEORIE & KARTY MODULŮ ---
   const renderTheoryGrid = () => {
@@ -339,7 +424,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     filtered.forEach(mod => {
-      const isExplored = state.exploredModules.has(mod.id);
+      const rating = state.moduleRatings[mod.id];
+      const statusConf = rating ? STATUS_CONFIG[rating] : null;
       const card = document.createElement("div");
       card.className = "module-card";
       card.setAttribute("tabindex", "0");
@@ -361,8 +447,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <button type="button" class="mini-stat-pill pill-quiz" title="Spustit kontrolní kvíz (${mod.quiz ? mod.quiz.length : 0} otázky)" data-mod-id="${mod.id}" data-open-tab="quiz">📝 ${mod.quiz ? mod.quiz.length : 0} kvíz</button>
             ${mod.recall && mod.recall.scenarios && mod.recall.scenarios.length > 0 ? `<button type="button" class="mini-stat-pill pill-recall" title="Otevřít klinickou kazuistiku (${mod.recall.scenarios.length})" data-mod-id="${mod.id}" data-open-tab="recall">🎯 Kazuistika</button>` : ''}
           </div>
-          <span style="font-weight: 700; color: ${isExplored ? 'var(--accent-emerald)' : 'var(--primary-light)'};">
-            ${isExplored ? '✓ Prostudováno' : 'Otevřít →'}
+          <span class="card-status-badge ${statusConf ? statusConf.badgeClass : 'status-unrated'}" title="${statusConf ? statusConf.desc : 'Kliknutím otevřete detail otázky a ohodnoťte své znalosti'}">
+            ${statusConf ? `${statusConf.icon} ${statusConf.label}` : '⚪ Neohodnoceno'}
           </span>
         </div>
       `;
@@ -781,13 +867,8 @@ document.addEventListener("DOMContentLoaded", () => {
       state.isModHintShown = false;
     }
 
-    // Označit jako prozkoumané
-    state.exploredModules.add(moduleId);
-    saveExplored(Array.from(state.exploredModules));
-    updateDashboardStats();
-    renderTheoryGrid();
-
     modalModuleBadge.textContent = `${mod.badgePrefix || ('Otázka ' + mod.number)} • ${mod.sectionLabel || "Obecná neurologie"}`;
+    updateModalHeaderRating(moduleId);
     modalModuleTitle.textContent = mod.title;
 
     if (modalRecallCount) modalRecallCount.textContent = mod.recall?.scenarios?.length || 0;
@@ -921,26 +1002,34 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           ` : ''}
 
-          <div class="modal-leitner-evaluation">
-            <h4>Ohodnoťte svou znalost této otázky po prostudování:</h4>
-            <div class="modal-leitner-btn-group">
-              <button type="button" class="modal-leitner-btn l-btn-wrong" data-mod-grade="wrong" title="Ztěžka — zařadit karty do Boxu 1 a zopakovat dnes">
-                <span class="btn-icon">❌</span>
-                <span class="btn-text">Ztěžka</span>
-                <span class="btn-sub">Box 1 (dnes)</span>
+          <div class="modal-mastery-evaluation">
+            <h4>🎓 Ohodnoťte svou znalost této otázky:</h4>
+            <p class="mastery-subtitle">Zvolte své osobní ohodnocení – otázku si pak můžete snadno vyfiltrovat k zopakování:</p>
+            <div class="modal-mastery-btn-group">
+              <button type="button" class="modal-mastery-btn m-btn-mastered ${state.moduleRatings[mod.id] === 'mastered' ? 'active' : ''}" data-mod-mastery="mastered" title="V pohodě — otázku bezpečně ovládám ke zkoušce">
+                <span class="btn-icon">🟢</span>
+                <span class="btn-text">V pohodě</span>
+                <span class="btn-sub">Ovládám ke zkoušce</span>
               </button>
-              <button type="button" class="modal-leitner-btn l-btn-good" data-mod-grade="good" title="Slibné — posunout o box dopředu">
-                <span class="btn-icon">⚠️</span>
-                <span class="btn-text">Slibné</span>
-                <span class="btn-sub">+1 Box</span>
+              <button type="button" class="modal-mastery-btn m-btn-learning ${state.moduleRatings[mod.id] === 'learning' ? 'active' : ''}" data-mod-mastery="learning" title="Celkem zvládám — rozumím, ale chce ještě projet">
+                <span class="btn-icon">🟡</span>
+                <span class="btn-text">Celkem zvládám</span>
+                <span class="btn-sub">Chce ještě zopakovat</span>
               </button>
-              <button type="button" class="modal-leitner-btn l-btn-perfect" data-mod-grade="perfect" title="Skvěle — otázka zvládnuta (Box 4)">
-                <span class="btn-icon">✅</span>
-                <span class="btn-text">Skvěle</span>
-                <span class="btn-sub">Box 4 (Zvládnuto)</span>
+              <button type="button" class="modal-mastery-btn m-btn-struggling ${state.moduleRatings[mod.id] === 'struggling' ? 'active' : ''}" data-mod-mastery="struggling" title="Horší — mám velké mezery, musím se doučit">
+                <span class="btn-icon">🟠</span>
+                <span class="btn-text">Horší</span>
+                <span class="btn-sub">Mám mezery, doučit se</span>
+              </button>
+              <button type="button" class="modal-mastery-btn m-btn-critical ${state.moduleRatings[mod.id] === 'critical' ? 'active' : ''}" data-mod-mastery="critical" title="Katastrofa — zatím vůbec neumím">
+                <span class="btn-icon">🔴</span>
+                <span class="btn-text">Katastrofa</span>
+                <span class="btn-sub">Zatím vůbec neumím</span>
               </button>
             </div>
-            <div class="modal-leitner-feedback" id="modal-leitner-feedback" style="display: none;"></div>
+            <div class="modal-mastery-feedback" id="modal-mastery-feedback" style="${state.moduleRatings[mod.id] ? 'display: block;' : 'display: none;'}">
+              ${state.moduleRatings[mod.id] ? getMasteryFeedbackHtml(state.moduleRatings[mod.id], mod) : ''}
+            </div>
           </div>
         </div>
       `;
@@ -974,12 +1063,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      // Leitner tlačítka v modálu
-      modalModuleBody.querySelectorAll(".modal-leitner-btn").forEach(btn => {
+      // Mastery tlačítka v modálu (teorie)
+      modalModuleBody.querySelectorAll(".modal-mastery-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const grade = btn.getAttribute("data-mod-grade");
-          gradeModuleFlashcards(mod, grade);
-          highlightModalLeitnerBtn(grade);
+          const mastery = btn.getAttribute("data-mod-mastery");
+          setModuleRating(mod.id, mastery);
         });
       });
     }
@@ -994,6 +1082,80 @@ document.addEventListener("DOMContentLoaded", () => {
 
     else if (state.currentModalTab === "quiz") {
       renderModalQuizTab(mod);
+    }
+  };
+
+  const updateModalHeaderRating = (moduleId) => {
+    const currentRating = state.moduleRatings[moduleId] || null;
+    const ratingContainer = getEl("modal-header-rating");
+    if (!ratingContainer) return;
+
+    const btns = ratingContainer.querySelectorAll(".m-rate-btn");
+    btns.forEach(btn => {
+      const rateVal = btn.getAttribute("data-mrate");
+      if (rateVal === "clear") {
+        btn.style.display = currentRating ? "inline-flex" : "none";
+      } else {
+        btn.classList.toggle("active", rateVal === currentRating);
+      }
+    });
+  };
+
+  const getMasteryFeedbackHtml = (rating, mod) => {
+    const cardCount = mod.cards ? mod.cards.length : 0;
+    if (rating === "mastered") {
+      return `🎉 <strong>Označeno: V pohodě!</strong> Výborně, otázku máte zvládnutou ke zkoušce.${cardCount > 0 ? ` Kartičky (${cardCount}) posunuty do Boxu 4.` : ''}`;
+    } else if (rating === "learning") {
+      return `👍 <strong>Označeno: Celkem zvládám.</strong> Dobrý přehled, doporučujeme ještě zopakovat před termínem.${cardCount > 0 ? ` Kartičky (${cardCount}) posunuty o box výše.` : ''}`;
+    } else if (rating === "struggling") {
+      return `⚠️ <strong>Označeno: Horší.</strong> Otázka uložena k intenzivnějšímu doučení.${cardCount > 0 ? ` Kartičky (${cardCount}) zařazeny do Boxu 1 na dnešek.` : ''}`;
+    } else if (rating === "critical") {
+      return `🔴 <strong>Označeno: Katastrofa.</strong> Žádný stres, otázku si snadno vyfiltrujete v liště nahoře a můžete se k ní vrátit.${cardCount > 0 ? ` Kartičky (${cardCount}) zařazeny do Boxu 1 k okamžitému procvičení.` : ''}`;
+    }
+    return "";
+  };
+
+  const setModuleRating = (moduleId, newRating) => {
+    const mod = NEUROLOGY_DATA.modules.find(m => m.id === moduleId);
+    if (!mod) return;
+
+    if (!newRating || newRating === "clear") {
+      delete state.moduleRatings[moduleId];
+    } else {
+      state.moduleRatings[moduleId] = newRating;
+
+      // Synchronizace s flashcard Leitner systémem
+      if (mod.cards && mod.cards.length > 0) {
+        if (newRating === "mastered") {
+          mod.cards.forEach(c => applyCardGrade(c.id, "easy"));
+        } else if (newRating === "learning") {
+          mod.cards.forEach(c => applyCardGrade(c.id, "good"));
+        } else if (newRating === "struggling" || newRating === "critical") {
+          mod.cards.forEach(c => applyCardGrade(c.id, "wrong"));
+        }
+      }
+    }
+
+    saveRatings(state.moduleRatings);
+    updateDashboardStats();
+    renderTheoryGrid();
+    updateModalHeaderRating(moduleId);
+
+    // Aktualizace tlačítek v těle otevřeného modálu
+    const theoryEval = modalModuleBody.querySelector(".modal-mastery-evaluation");
+    if (theoryEval) {
+      theoryEval.querySelectorAll(".modal-mastery-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-mod-mastery") === newRating);
+      });
+      const feedbackEl = theoryEval.querySelector("#modal-mastery-feedback");
+      if (feedbackEl) {
+        if (newRating) {
+          feedbackEl.style.display = "block";
+          feedbackEl.innerHTML = getMasteryFeedbackHtml(newRating, mod);
+        } else {
+          feedbackEl.style.display = "none";
+        }
+      }
     }
   };
 
@@ -1389,15 +1551,50 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- AKTUALIZACE DASHBOARD STATISTIK ---
   const updateDashboardStats = () => {
-    // 1. Prozkoumaná témata
-    const totalMods = NEUROLOGY_DATA.modules.length;
-    const exploredCount = state.exploredModules.size;
-    const exploredPct = Math.round((exploredCount / totalMods) * 100);
+    // 1. Stav zvládnutí otázek (Mastery)
+    const visibleSchemeModules = NEUROLOGY_DATA.modules.filter(m => m.questionScheme === (state.showLegacyQuestions ? "legacy" : "current"));
+    const totalMods = visibleSchemeModules.length;
+    let cntMastered = 0, cntLearning = 0, cntStruggling = 0, cntCritical = 0;
 
-    statExploredCount.textContent = String(exploredCount);
-    statTotalModules.textContent = String(totalMods);
-    statExploredBar.style.width = `${exploredPct}%`;
-    statExploredPct.textContent = `${exploredPct} % zkouškových okruhů prozkoumáno`;
+    visibleSchemeModules.forEach(m => {
+      const r = state.moduleRatings[m.id];
+      if (r === "mastered") cntMastered++;
+      else if (r === "learning") cntLearning++;
+      else if (r === "struggling") cntStruggling++;
+      else if (r === "critical") cntCritical++;
+    });
+
+    const totalRated = cntMastered + cntLearning + cntStruggling + cntCritical;
+    const cntUnrated = totalMods - totalRated;
+    const ratedPct = Math.round((totalRated / totalMods) * 100);
+
+    if (statExploredCount) statExploredCount.textContent = String(totalRated);
+    if (statTotalModules) statTotalModules.textContent = String(totalMods);
+    if (statExploredBar) statExploredBar.style.width = `${ratedPct}%`;
+    if (statExploredPct) statExploredPct.textContent = `${totalRated} z ${totalMods} otázek ohodnoceno (${ratedPct} %)`;
+
+    const dCntMastered = getEl("d-cnt-mastered");
+    const dCntLearning = getEl("d-cnt-learning");
+    const dCntStruggling = getEl("d-cnt-struggling");
+    const dCntCritical = getEl("d-cnt-critical");
+    if (dCntMastered) dCntMastered.textContent = String(cntMastered);
+    if (dCntLearning) dCntLearning.textContent = String(cntLearning);
+    if (dCntStruggling) dCntStruggling.textContent = String(cntStruggling);
+    if (dCntCritical) dCntCritical.textContent = String(cntCritical);
+
+    // Počítadla ve filtrech
+    const sfcAll = getEl("sfc-all");
+    const sfcMastered = getEl("sfc-mastered");
+    const sfcLearning = getEl("sfc-learning");
+    const sfcStruggling = getEl("sfc-struggling");
+    const sfcCritical = getEl("sfc-critical");
+    const sfcUnrated = getEl("sfc-unrated");
+    if (sfcAll) sfcAll.textContent = String(totalMods);
+    if (sfcMastered) sfcMastered.textContent = String(cntMastered);
+    if (sfcLearning) sfcLearning.textContent = String(cntLearning);
+    if (sfcStruggling) sfcStruggling.textContent = String(cntStruggling);
+    if (sfcCritical) sfcCritical.textContent = String(cntCritical);
+    if (sfcUnrated) sfcUnrated.textContent = String(cntUnrated);
 
     // 2. Leitnerovy boxy
     let b1 = 0, b2 = 0, b3 = 0, b4 = 0;
@@ -1421,6 +1618,10 @@ document.addEventListener("DOMContentLoaded", () => {
     box3Count.textContent = String(b3);
     box4Count.textContent = String(b4);
     statTotalCards.textContent = String(allCards.length);
+    const flashcardTabLabel = getEl("tab-flashcards")?.querySelector("span:last-child");
+    const quizTabLabel = getEl("tab-quiz")?.querySelector("span:last-child");
+    if (flashcardTabLabel) flashcardTabLabel.textContent = `Spaced Repetition (${allCards.length} kartiček)`;
+    if (quizTabLabel) quizTabLabel.textContent = `Cvičný test (${allQuizQuestions.length} otázek)`;
 
     // 3. K opakování dnes
     statDueCount.textContent = String(dueCount);
@@ -1452,6 +1653,30 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (state.activeTab === "quiz") renderQuiz();
     else if (state.activeTab === "cheatsheet") renderCheatSheet();
   };
+
+  // Listenery pro hodnocení v hlavičce modálu
+  const modalHeaderRating = getEl("modal-header-rating");
+  if (modalHeaderRating) {
+    modalHeaderRating.querySelectorAll(".m-rate-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!state.currentModalModuleId) return;
+        const rateVal = btn.getAttribute("data-mrate");
+        setModuleRating(state.currentModalModuleId, rateVal === "clear" ? null : rateVal);
+      });
+    });
+  }
+
+  // Listenery pro filtr podle stavu znalostí
+  const statusFilterPills = document.querySelectorAll(".status-filter-pill");
+  statusFilterPills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      state.activeStatusFilter = pill.getAttribute("data-status-filter") || "all";
+      statusFilterPills.forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      updateTabCounts();
+      renderCurrentView();
+    });
+  });
 
   // --- INICIALIZACE ---
   renderCategoryPills();
