@@ -407,7 +407,23 @@ if (Array.isArray(dermaData)) {
     if (item.content && item.content.clinical) {
       const clinText = cleanHtml(item.content.clinical);
       if (clinText.length > 50) {
-        dermaQuestions.push({
+        if (item.id === 'derma-9') {
+          dermaQuestions.push({
+            id: `derma-${item.id}-recall-acitretin`,
+            subjectId: 'derma',
+            subjectTitle: 'Dermatologie',
+            grade: 4,
+            topicId: item.id,
+            topicTitle: cleanHtml(item.title),
+            type: 'fill_in',
+            question: 'Který systémový retinoid se používá k léčbě psoriázy?',
+            acceptedAnswers: ['acitretin'],
+            hint: 'Napište název léčiva.',
+            explanation: 'Acitretin je systémový retinoid používaný u vybraných pacientů s psoriázou.',
+            pearl: 'Isotretinoin se používá zejména u těžkého akné; acitretin může být použit u psoriázy.',
+            tags: ['Dopisovací', cleanHtml(item.section) || 'Dermatologie']
+          });
+        } else dermaQuestions.push({
           id: `derma-${item.id}-case`,
           subjectId: 'derma',
           subjectTitle: 'Dermatologie',

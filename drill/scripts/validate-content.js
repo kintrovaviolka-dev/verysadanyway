@@ -69,6 +69,7 @@ for (const subject of manifest.subjects || []) {
     if (requireReview && (!hasSource || !hasReview)) fail(`${prefix}: pro nově publikovaný obsah je povinný source a reviewedAt.`);
 
     if (question && question.reported === true) {
+      if (subject.id !== 'mikra') fail(`${prefix}: označení vynesené otázky je povolené jen u mikrobiologie.`);
       if (!question.reportedEvidence || !isText(question.reportedEvidence.note) || !Array.isArray(question.reportedEvidence.references) || question.reportedEvidence.references.length === 0) {
         fail(`${prefix}: vynesená otázka musí mít auditní stopu.`);
       }

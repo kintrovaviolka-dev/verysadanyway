@@ -3,6 +3,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-1",
             "title": "Anatomie kůže - epidermis",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "epidermis",
@@ -48,6 +49,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-2",
             "title": "Anatomie kůže - korium",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "dermis",
@@ -93,6 +95,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-3",
             "title": "Anatomie kůže - kožní adnexa",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "kožní adnexa",
@@ -139,6 +142,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-4",
             "title": "Fyziologie kůže",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "fyziologie",
@@ -183,6 +187,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-5",
             "title": "Klinické dermatologické vyšetření",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "vyšetření",
@@ -229,6 +234,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-6",
             "title": "Kožní eflorescence; jejich lokalizace a konfigurace",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "eflorescence",
@@ -246,7 +252,7 @@ const DATA_DERMATOLOGIE = [
                   "pathogenesis": "Kožní projevy procházejí evolucí: vezikula se může zakalit a změnit v pustulu, ta praská, exsudát zasychá a tvoří krustu, po jejímž odloučení zbývá eroze, která se hojí epitelizací bez jizvy.",
                   "macroscopy": "<strong>Primární eflorescence</strong>:<br>- <strong>Makula (skvrna)</strong>: Plošná změna barvy kůže v úrovni okolí (erytém, pigmentace, purpura).<br>- <strong>Papula (pupínek)</strong>: Ohraničené tuhé vyvýšení kůže do 1 cm v průměru.<br>- <strong>Nodulus (uzel)</strong>: Větší ohraničené vyvýšení kůže nad 1 cm (zasahuje hlouběji).<br>- <strong>Pomfus/Urtika (kopřivkový pupen)</strong>: Plochý, svědivý, edematózní pupen prchavého charakteru (mizí do 24 h).<br>- <strong>Vezikula (puchýřek)</strong>: Dutinka s čirou tekutinou do 1 cm.<br>- <strong>Bula (puchýř)</strong>: Dutina s tekutinou nad 1 cm.<br>- <strong>Pustula (neštovička)</strong>: Dutinka vyplněná hnisem.<br><br><strong>Sekundární eflorescence</strong>:<br>- <strong>Skvama (šupina)</strong>: Odlupující se rohovina (deskvamace).<br>- <strong>Krusta (strup)</strong>: Zaschlý exsudát (hnis, krev, serum).<br>- <strong>Eschara (příškvár)</strong>: Tuhá nekróza kůže (černá, nebolí).<br>- <strong>Eroze</strong>: Povrchový defekt pouze v epidermis (nezasahuje pod bazální membránu, nehojí se jizvou).<br>- <strong>Exkoriace</strong>: Lineární defekt zasahující do škáry (škrábance, hojí se jizvou).<br>- <strong>Ragáda (trhlina)</strong>: Lineární puklina v napjaté, ztluštělé kůži.<br>- <strong>Ulkus (vřed)</strong>: Hluboký defekt kůže zasahující do dermis nebo subkutis (vždy se hojí jizvou).<br>- <strong>Jizva (cicatrix)</strong>: Náhrada ztracené tkáně méněcenným vazivem.<br>- <strong>Atrofie</strong>: Ztenčení kůže (úbytek struktur kůže).",
                   "microscopy": "Histologický korelát: Spongióza (mezibuněčný edém) tvoří vezikuly u ekzému. Akantolýza tvoří buly u pemfigu. U ulcerace nacházíme kompletní ztráta epidermis a horní dermis s fibrinózním povlakem a zánětlivou reakcí v okolí.",
-                  "clinical": "Důležité je popsat <strong>uspořádání (konfiguraci)</strong>: anulární (kruhové - tinea), lineární (kontaktní dermatitida), herpetiformní (shluky - herpes simplex) a <strong>lokalizaci</strong> (predilekční místa - např. seboroická dermatitida v seboroických zónách, atopický ekzém ve flexurách u dětí)."
+                  "clinical": "Rozlišujte také <strong>Langerovy linie</strong> (směr štěpnosti kůže, důležitý při plánování řezů) a <strong>Blaschkovy linie</strong> (embryonální vzorce migrace kožních buněčných klonů); nejsou totožné."
             },
             "quiz": [
                   {
@@ -276,6 +282,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-7",
             "title": "Histopatologické změny v kůži",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "histopatologie",
@@ -321,6 +328,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-8",
             "title": "Zevní léčba v dermatologii",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "zevní léčba",
@@ -368,6 +376,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-9",
             "title": "Systémová farmakoterapie v dermatologii",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "systémová léčba",
@@ -413,6 +422,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-10",
             "title": "Fyzikální terapie v dermatologii",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "fyzikální terapie",
@@ -460,6 +470,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-11",
             "title": "Chirurgická terapie",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "chirurgie",
@@ -506,6 +517,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-12",
             "title": "Receptář (základní recepty)",
+            "semester": 1,
             "section": "Obecná část",
             "keywords": [
                   "recept",
@@ -552,6 +564,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-13",
             "title": "Dermatózy vyvolané mechanickými, tepelnými a chemickými vlivy",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "tlakový puchýř",
@@ -600,6 +613,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-14",
             "title": "Změny na kůži vyvolané sluncem",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "dermatitis solaris",
@@ -645,6 +659,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-15",
             "title": "Fotodermatózy",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "polymorfní světelná erupce",
@@ -690,6 +705,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-16",
             "title": "Parazitární kožní onemocnění",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "scabies",
@@ -736,6 +752,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-17",
             "title": "Dermatofytózy",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "tinea",
@@ -751,7 +768,7 @@ const DATA_DERMATOLOGIE = [
                   "pathogenesis": "Dermatofyty adherují k povrchu rohovějících buněk a produkují proteolytické enzymy - **keratinázy**, které štěpí keratin a umožňují hyfám invazi do stratum corneum, nehtové ploténky nebo vlasového folikulu. Infekce se šíří radiálně (od středu). Zoofilní a geofilní druhy vyvolávají u člověka intenzivní zánětlivou imunitní reakci. Antropofilní druhy vyvolávají jen mírný zánět, ale mají sklon k chronicitě.",
                   "macroscopy": "Klinické formy podle lokalizace:<br>- **Tinea pedis**: Interdigitální (macerace, ragády v meziprstí), hyperkeratotická (typu mokasíny - šupiny na ploskách) a dyshidrotická (svědivé puchýřky).<br>- **Tinea corporis**: Kruhová, excentricky se šířící ložiska s vyvýšeným, červeným, šupinatým a aktivním okrajem a blednoucím středem.<br>- **Tinea inguinalis**: Červenohnědá ložiska v tříslech s aktivním lemem, typicky u mužů.<br>- **Tinea unguium (onychomycosis)**: Subungvální hyperkeratóza, drolení a žluté zbarvení nehtové ploténky, obvykle od distálního okraje.<br>- **Tinea capitis**: Postižení vlasaté části hlavy. Povrchové (olupování, ulámané vlasy) vs. hluboké (**Kerion Celsi** - silně zánětlivý, bolestivý hrbol s infiltrátem, ze kterého při tlaku vytéká hnis z folikulů).",
                   "microscopy": "Nativní KOH preparát: Šupiny kůže rozpuštěné v 10-20% KOH odhalí pod mikroskopem **septovaná a větvící se hyfová vlákna** (mycelium) a řetízky artrospor. Ve vlasech prokazujeme ektotrix (spory na povrchu vlasu) nebo endotrix (spory uvnitř vlasu) invazi.",
-                  "clinical": "Diagnostika: Klinický obraz, nativní mikroskopie s KOH (rychlý průkaz), kultivace na Sabouraudově agaru (trvá 2-4 týdny), Woodova lampa (zelená fluorescence u *Microsporum*). Léčba: **Lokální** (u nekomplikovaných forem): imidazoly (clotrimazol, ketokonazol) nebo allylaminy (terbinafin). **Celková** (u tinea capitis, Kerion Celsi a onychomykózy s postižením >50 % ploténky): celkově terbinafin, itraconazol či fluconazol."
+                  "clinical": "Tinea manuum bývá často jednostranná a může se kombinovat s oboustrannou tinea pedis (vzorec „dvě nohy – jedna ruka“). PCR může být dostupná jako doplňková metoda podle laboratoře a klinické otázky; základními postupy jsou klinické posouzení, KOH mikroskopie a podle potřeby kultivace."
             },
             "quiz": [
                   {
@@ -781,6 +798,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-18",
             "title": "Kandidózy",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "candida albicans",
@@ -798,7 +816,7 @@ const DATA_DERMATOLOGIE = [
                   "pathogenesis": "Při narušení obranyschopnosti přechází *Candida* z nepatogenní kvasinkové formy (blastospory) do patogenní invazivní formy (pseudohyfy a hyfy), která proniká epitelem a poškozuje ho vylučováním proteolytických enzymů. Kvasinkám se daří v teplém, vlhkém a sladkém prostředí (vysoká glykémie u diabetiků podporuje adhezi kvasinek).",
                   "macroscopy": "Klinické projevy:<br>- **Soor (moučnivka)**: Sliznice úst (nebo vaginy) krytá bělavými, tvarohovitými povlaky, které lze setřít, přičemž pod nimi zbývá červená krvácející eroze.<br>- **Anguli infectiosi**: Bolestivé popraskané ústní koutky.<br>- **Candidiasis intertriginosa**: Živě červená, mokvající, ostře ohraničená ložiska v záhybech kůže s typickým **satelitním výsevem** papulek a pustulek na periferii.<br>- **Candidosis vulvovaginalis**: Svědění, pálení sliznice a hrudkovitý výtok.<br>- **Paronychia a onychomykóza**: Zánět nehtového valu (val je zarudlý, oteklý, silně bolestivý, při tlaku vytéká hnis). Nehet je postižen sekundárně od kořene (proximálně), dochází k jeho deformaci, příčnému rýhování a hnědozelenému zbarvení.",
                   "microscopy": "Nativní preparát v KOH: Průkaz oválných **pučících kvasinkových buněk (blastospor)** a podlouhlých vláken tvořených řetízky kvasinek - **pseudohyf** (pseudomycelia) a hyf pronikajících rohovými šupinami.",
-                  "clinical": "Diagnostika: Klinický obraz, mikroskopie (KOH nativní preparát), rychlá kultivace na Sabouraudově agaru (kolonie rostou do 48h jako bílé krémové kolonie). Léčba: Lokální antimykotika (clotrimazol, nystatin, ketokonazol v krémech, pastách či vaginálních čípcích). Důležité je ložiska vysušovat (zinková pasta). Celková antimykotika (fluconazol, itraconazol): u těžkých slizničních, chronických či systémových kandidóz."
+                  "clinical": "Kštice není typickou lokalizací kožní kandidózy; šupinaté ložisko s výpadem vlasů vede spíše k úvaze o tinea capitis. Pityriasis versicolor je jiná povrchová mykóza způsobená kvasinkami rodu <em>Malassezia</em>; typicky tvoří jemně se šupící skvrny na horní části trupu, krku nebo pažích."
             },
             "quiz": [
                   {
@@ -828,6 +846,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-19",
             "title": "Kožní projevy diabetes mellitus",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "diabetes mellitus",
@@ -873,6 +892,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-20",
             "title": "Kožní projevy endokrinopatií, plicních a KVS onemocnění",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "pyoderma gangraenosum",
@@ -918,6 +938,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-21",
             "title": "Pyodermie",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "impetigo",
@@ -964,6 +985,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-22",
             "title": "Infekce vyvolané korynebakteriemi",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "erythrasma",
@@ -1008,6 +1030,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-23",
             "title": "Paraneoplázie",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "acanthosis nigricans",
@@ -1052,6 +1075,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-24",
             "title": "Kožní borelióza",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "borrelia burgdorferi",
@@ -1096,6 +1120,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-25",
             "title": "Onemocnění vyvolaná virem Herpes simplex",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "herpes simplex",
@@ -1112,7 +1137,7 @@ const DATA_DERMATOLOGIE = [
                   "pathogenesis": "Virus proniká mikrotraumaty kůže/sliznice, replikuje se v keratinocytech a vyvolá jejich destrukci (lýzu). Následně migruje retrográdně podél axonů senzorických nervů do regionálních ganglií (ganglion trigeminale pro HSV-1, sakrální ganglia pro HSV-2), kde latentně přežívá. Reaktivace (vyvolaná UV zářením, horečkou, stresem, menstruací či imunosupresí) vyvolá anterográdní transport viru zpět do kůže a lokální výsev.",
                   "macroscopy": "<strong>Primoinfekce</strong>: Často asymptomatická. Manifestní forma: **Gingivostomatitis herpetica** (u dětí) - horečka, bolestivé zarudnutí a zduření dásní, výsev drobných puchýřků a erozí v celých ústech, slintání a lymfadenitida. <strong>Recidivující formy</strong>: **Herpes simplex labialis** (opar na rtu) - prodromy (pálení, pnutí), následně výsev herpetiformních (ve skupinkách) uspořádaných drobných puchýřků s čirým obsahem na zarudlé spodině, které se kalí, praskají a tvoří krusty. **Herpes simplex genitalis**: Bolestivé eroze na genitálu. **Eczema herpeticum**: Těžká komplikace u atopiků - náhlý výsev tisíců drobných, v centru **pupekovitě vkleslých puchýřků** na obličeji a trupu, doprovázený horečkami a sepsí.",
                   "microscopy": "Průkaz **intraepidermálního puchýře** vzniklého balonovou degenerací a akantolýzou keratinocytů. Buňky jsou zaoblené, ztrácejí spoje a tvoří se **vícejaderné obrovské buňky** (multinucleated giant cells) s intranukleárními virovými inkluzemi (Cowdryho inkluze typu A).",
-                  "clinical": "Diagnostika: Klinický obraz, PCR z tekutiny puchýře (nejcitlivější), Tzanckův test (cytologie ze spodiny puchýře s průkazem vícejaderných buněk). Léčba: Lokální (u oparu rtu): antiseptika, lokální aciclovir krém v prodromálním stadiu. Celková léčba (**Aciclovir**, valaciclovir perorálně): Indikována u primoinfekcí, herpes genitalis a recidivujících forem. U eczema herpeticum je nutná **okamžitá hospitalizace a i.v. podání acicloviru**."
+                  "clinical": "Diferenciálně odlište herpanginu, která je způsobena enteroviry, nejčastěji coxsackieviry skupiny A; nejde o herpetickou infekci. Herpangina se typicky projevuje vezikulami a ulceracemi v zadní části dutiny ústní."
             },
             "quiz": [
                   {
@@ -1142,6 +1167,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-26",
             "title": "Onemocnění vyvolaná virem Varicela-zoster",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "varicella",
@@ -1188,6 +1214,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-27",
             "title": "Onemocnění vyvolané pox viry a papilomaviry",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "molluscum contagiosum",
@@ -1234,6 +1261,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-28",
             "title": "Urtikárie a angioedém",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "urtikárie",
@@ -1280,6 +1308,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-29",
             "title": "Lékové exantémy",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lékový exantém",
@@ -1325,6 +1354,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-30",
             "title": "Dermatitis contacta irritativa",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "iritativní dermatitida",
@@ -1369,6 +1399,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-31",
             "title": "Eczema contactum allergicum",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "alergický ekzém",
@@ -1384,7 +1415,7 @@ const DATA_DERMATOLOGIE = [
                   "pathogenesis": "Jde o <strong>oddálený IV. typ přecitlivělosti</strong> zprostředkovaný T-lymfocyty. Má dvě fáze:<br>1. <strong>Senzibilizační fáze</strong>: Hapten proniká kůží, váže se na protein, je pohlcen <strong>Langerhansovými buňkami (LB)</strong>. Ty migrují do regionálních lymfatických uzlin, kde prezentují antigen naivním T-lymfocytům. Dochází k proliferaci specifických paměťových T-lymfocytů (nesoucích kožní homingový receptor <strong>CLA</strong>), které se usídlují v kůži. Fáze trvá 5–7 dní.<br>2. <strong>Výbavná fáze</strong>: Při opakovaném kontaktu s alergenem prezentují antigen makrofágy a keratinocyty. Paměťové T-lymfocyty uvolňují cytokiny (<strong>IFN-gamma</strong>, <strong>IL-2</strong>), které aktivují keratinocyty a přitahují další buňky zánětu, což vede ke spongióze a tvorbě puchýřů.",
                   "macroscopy": "V <strong>akutní fázi</strong> se projevuje jako silně svědivé, jasně červené, edematózní ložisko, na jehož povrchu se vysévají drobné, těsně uspořádané papulovezikuly (puchýřky). Ty praskají a splývají v mokvající plochy, které následně zasychají v krusty. V <strong>chronické fázi</strong> zánět ustupuje, kůže je zhrubělá, šupinatá, s výrazným kožním reliéfem (<strong>lichenifikace</strong>) a bolestivými prasklinami (<strong>ragády</strong>). Typická je <strong>evoluční polymorfie</strong> (přítomnost různých stadií eflorescencí současně).",
                   "microscopy": "Histologickým korelátem ekzémové reakce je <strong>spongióza</strong> (intercelulární edém epidermis), která oddaluje keratinocyty a napíná desmosomy, což vede ke vzniku intraepidermálních puchýřků. V epidermis nacházíme exocytózu (průnik lymfocytů) a v horním koriu perivaskulární mononukleární infiltrát s eozinofily.",
-                  "clinical": "Diagnostika spočívá v anamnéze a provedení <strong>epikutánních (patch) testů</strong>. Alergeny se aplikují na záda pacienta ve speciálních komůrkách na 24-48 hodin, odečítá se po 48, 72 a event. 96 hodinách (hodnotí se erytém, papuly, vezikuly). Léčba zahrnuje <strong>odstranění alergenu</strong>. V akutní fázi se aplikují vysychavé obklady (Jarischův roztok) a lokální <strong>fluorované kortikosteroidy</strong> (později se přejíždí na slabší). U chronických forem se používají masťové základy s dehtem či ichtamolem. U těžkých torpidních stavů lze využít hraniční RTG paprsky (Buckyho lampa)."
+                  "clinical": "U epikutánních testů se alergeny obvykle ponechávají pod okluzí 48 hodin; první odečet bývá 2. den a další 3. nebo 4. den. U některých alergenů, včetně akrylátů, je důležitý i pozdní odečet přibližně 7. den. Konkrétní protokol se může mezi pracovišti lišit. Nevytvrzené methakrylátové monomery mohou pronikat některými rukavicemi; volba materiálu a doba výměny se řídí údaji výrobce o permeaci pro danou látku. Kontaminované rukavice se ihned vymění a znovu se nepoužívají."
             },
             "quiz": [
                   {
@@ -1402,18 +1433,19 @@ const DATA_DERMATOLOGIE = [
                         "question": "Jak se provádí a odečítá standardní diagnostická metoda k určení kontaktního alergického ekzému (epikutánní testy)?",
                         "options": [
                               "Alergen se vstříkne intradermálně do předloktí a reakce (pupen) se odečte za 15 minut",
-                              "Alergeny se aplikují ve speciálních komůrkách na kůži zad na 24 až 48 hodin; odečty se provádějí za 48, 72 a případně 96 hodin, kdy se hodnotí přítomnost erytému, papul či vezikul",
+                              "Alergeny se obvykle ponechávají pod okluzí 48 hodin; odečty bývají 2. den a 3. nebo 4. den, u vybraných alergenů také přibližně 7. den",
                               "Odebere se krev na průkaz specifických IgE metodou Western blot",
                               "Pacientovi se podá eliminační dieta a sleduje se ústup pruritu do 2 hodin"
                         ],
                         "correct": 1,
-                        "explanation": "Epikutánní (patch) testy slouží k detekci přecitlivělosti IV. typu. Testovací látky se lepí na zdravou kůži zad na 48 hodin. Reakce se odečítá s odstupem (po 48, 72 a 96 hodinách), protože buněčná reakce potřebuje čas na rozvoj. Hodnotí se reakce od mírného erytému (+) až po silnou vezikulózní či bulózní reakci (+++)."
+                        "explanation": "Epikutánní (patch) testy slouží k detekci přecitlivělosti IV. typu. Testovací látky se obvykle ponechávají pod okluzí 48 hodin. Odečty se provádějí 2. den a dále 3. nebo 4. den; u některých alergenů je přínosný i pozdní odečet kolem 7. dne. Přesné načasování se řídí protokolem pracoviště.."
                   }
             ]
       },
       {
             "id": "derma-32",
             "title": "Eczema microbiale a eczema dyshidroticum",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "eczema microbiale",
@@ -1458,6 +1490,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-33",
             "title": "Eczema atopicum",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "atopický ekzém",
@@ -1503,6 +1536,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-34",
             "title": "Dermatitis seborrhoica",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "seboroická dermatitida",
@@ -1547,6 +1581,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-35",
             "title": "Kožní projevy chronické venózní insuficience",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "venózní insuficience",
@@ -1591,6 +1626,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-36",
             "title": "Pityriasis rubra pilaris a Pityriasis rosea",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "Pityriasis rosea",
@@ -1635,6 +1671,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-37",
             "title": "Lichen planus",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lichen planus",
@@ -1679,6 +1716,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-38",
             "title": "Psoriasis",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lupénka",
@@ -1724,6 +1762,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-39",
             "title": "Dyskeratosis follicularis (morbus Darier)",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "morbus Darier",
@@ -1769,6 +1808,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-40",
             "title": "Autoimunitní bulózní dermatitida – skupina pemphigu",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "pemphigus vulgaris",
@@ -1815,6 +1855,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-41",
             "title": "Autoimunitní bulózní dermatitida – skupina pemphigoidu",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "pemphigoid bullosus",
@@ -1860,6 +1901,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-42",
             "title": "Autoimunitní bulózní dermatózy – dermatitis herpetiformis Duhring",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "dermatitis herpetiformis",
@@ -1905,6 +1947,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-43",
             "title": "Lupus erythematodes",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lupus erythematodes",
@@ -1951,6 +1994,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-44",
             "title": "Dermatomyositis (DM)",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "dermatomyositis",
@@ -1997,6 +2041,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-45",
             "title": "Sklerodermie",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "sklerodermie",
@@ -2043,6 +2088,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-46",
             "title": "Nekrobiotické granulomatózní procesy",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "granuloma anulare",
@@ -2088,6 +2134,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-47",
             "title": "Nemoci vlasů",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "alopecie",
@@ -2134,6 +2181,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-48",
             "title": "Acne vulgaris",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "acne vulgaris",
@@ -2180,6 +2228,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-49",
             "title": "Rosacea a dermatitis perioralis",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "rosacea",
@@ -2226,6 +2275,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-50",
             "title": "Anatomie žilního systému DKK, flebologické vyšetření, varixy DKK",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "v. saphena magna",
@@ -2272,6 +2322,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-51",
             "title": "Chronická žilní insuficience, venózní bércový vřed",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "chronická žilní insuficience",
@@ -2318,6 +2369,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-52",
             "title": "Lymfedém",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lymfedém",
@@ -2363,6 +2415,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-53",
             "title": "Vaskulární névy",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "naevus flammeus",
@@ -2408,6 +2461,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-54",
             "title": "Melanocytární névy",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "melanocyt",
@@ -2454,6 +2508,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-55",
             "title": "Prekancerózy a karcinomy in situ",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "prekanceróza",
@@ -2499,6 +2554,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-56",
             "title": "Benigní kožní nádory",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "verruca seborrhoica",
@@ -2544,6 +2600,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-57",
             "title": "Kožní karcinomy",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "bazaliom",
@@ -2589,6 +2646,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-58",
             "title": "Maligní melanom",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "melanom",
@@ -2634,6 +2692,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-59",
             "title": "Onemocnění nehtů",
+            "semester": 1,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "nehet",
@@ -2679,6 +2738,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-60",
             "title": "Primární kožní lymfomy – mycosis fungoides",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "lymfom",
@@ -2724,6 +2784,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-61",
             "title": "Pruritus a prurigo",
+            "semester": 2,
             "section": "Speciální dermatologie (Specka)",
             "keywords": [
                   "pruritus",
@@ -2769,6 +2830,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-62",
             "title": "Syphilis – etiologie, základní rozdělení, léčba",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "syfilis",
@@ -2814,6 +2876,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-63",
             "title": "Syphilis – mikroskopická a sérologická diagnostika",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "zástinová mikroskopie",
@@ -2859,6 +2922,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-64",
             "title": "Syphilis primaria – klinický obraz, lokalizace, diferenciální diagnostika",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "ulcus durum",
@@ -2903,6 +2967,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-65",
             "title": "Syphilis secundaria – klinický obraz, lokalizace, slizniční příznaky",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "syphilis secundaria",
@@ -2948,6 +3013,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-66",
             "title": "Syphilis tertiaria – kožní, slizniční, neurologické a orgánové projevy",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "syphilis tertiaria",
@@ -2993,6 +3059,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-67",
             "title": "Syphilis congenita recens a tarda",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "syphilis congenita",
@@ -3038,6 +3105,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-68",
             "title": "Chancroid, lymfogranuloma venereum, granuloma inguinale",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "chancroid",
@@ -3084,6 +3152,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-69",
             "title": "Kapavka – klinický obraz",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "kapavka",
@@ -3130,6 +3199,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-70",
             "title": "Kapavka – diagnostika, léčba, kritéria vyléčení",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "kapavka",
@@ -3175,6 +3245,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-71",
             "title": "Chlamydiové infekce genitálního traktu",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "Chlamydia trachomatis",
@@ -3220,6 +3291,7 @@ const DATA_DERMATOLOGIE = [
       {
             "id": "derma-72",
             "title": "Diferenciální diagnostika genitálního výtoku (přehled STI)",
+            "semester": 2,
             "section": "Venerologie",
             "keywords": [
                   "fluor vaginalis",
@@ -3262,7 +3334,568 @@ const DATA_DERMATOLOGIE = [
                         "explanation": "<strong>Trichomoniáza</strong>, způsobená bičíkatým prvokem Trichomonas vaginalis, se typicky prezentuje hojným, žlutozeleným, <strong>zpěněným výtokem</strong> (často popisovaným jako pivní pěna), zvýšeným pH vaginy a tečkovitým krvácením na děložním čípku (\"jahodový čípek\")."
                   }
             ]
-      }
+      },
+      {
+            "id": "peer-recall",
+            "title": "Opakování podle vzpomínek po testu",
+            "section": "Opakování podle vzpomínek po testu",
+            "keywords": [
+                  "opakování",
+                  "kožní test"
+            ],
+            "quiz": [
+                  {
+                        "question": "Jaký typ epitelu tvoří epidermis?",
+                        "options": [
+                              "Jednovrstevný cylindrický epitel",
+                              "Vícevrstevný dlaždicový rohovějící epitel",
+                              "Přechodní epitel",
+                              "Víceřadý cylindrický epitel"
+                        ],
+                        "correct": 1,
+                        "explanation": "Epidermis je tvořena vícevrstevným dlaždicovým rohovějícím epitelem."
+                  },
+                  {
+                        "question": "Který lék se používá systémově u středně těžké až těžké psoriázy?",
+                        "options": [
+                              "Methotrexát",
+                              "Amoxicilin",
+                              "Aciklovir",
+                              "Cetirizin"
+                        ],
+                        "correct": 0,
+                        "explanation": "Methotrexát je jednou z možností systémové léčby psoriázy; volba léčby závisí na pacientovi a závažnosti."
+                  },
+                  {
+                        "question": "Co označuje termín bulla?",
+                        "options": [
+                              "Plochou změnu barvy",
+                              "Puchýř větší než 1 cm",
+                              "Drobné krvácení do kůže",
+                              "Zrohovatělou papulu"
+                        ],
+                        "correct": 1,
+                        "explanation": "Bulla je dutina vyplněná tekutinou, obvykle větší než 1 cm."
+                  },
+                  {
+                        "question": "Která skupina léků se běžně systémově používá u psoriázy?",
+                        "options": [
+                              "Biologická léčba cílená na imunitní dráhy",
+                              "Systémová antibiotika jako dlouhodobá základní léčba",
+                              "Antimykotika jako léčba první volby",
+                              "Antihistaminika jako monoterapie kožního zánětu"
+                        ],
+                        "correct": 0,
+                        "explanation": "U středně těžké až těžké psoriázy se používají mimo jiné konvenční imunosupresiva, retinoidy a biologická léčba; antibiotika nejsou běžnou systémovou léčbou psoriázy."
+                  },
+                  {
+                        "question": "Kde se typicky nacházejí Gottronovy papuly při dermatomyozitidě?",
+                        "options": [
+                              "Nad interfalangeálními a metakarpofalangeálními klouby",
+                              "V kožních záhybech pod prsy",
+                              "Na ploskách nohou",
+                              "Výhradně na sliznici dutiny ústní"
+                        ],
+                        "correct": 0,
+                        "explanation": "Gottronovy papuly jsou typicky nad klouby prstů rukou; jde o charakteristický kožní projev dermatomyozitidy."
+                  },
+                  {
+                        "question": "Kde se typicky objevuje macula cerulea při pedikulóze pubis?",
+                        "options": [
+                              "Na kštici",
+                              "V pubické oblasti či na stehnech",
+                              "Na dlaních",
+                              "Na sliznici úst"
+                        ],
+                        "correct": 1,
+                        "explanation": "Maculae caeruleae jsou modrošedé skvrny v místech sání vší ohanbí, často v pubické oblasti nebo na stehnech."
+                  },
+                  {
+                        "question": "Jaký obraz je typický pro tinea manuum?",
+                        "options": [
+                              "Vždy symetrické postižení obou dlaní",
+                              "Často jednostranné postižení dlaně, někdy s oboustrannou tinea pedis",
+                              "Výhradně puchýřky na hřbetech rukou",
+                              "Postižení pouze nehtů"
+                        ],
+                        "correct": 1,
+                        "explanation": "Tinea manuum bývá často jednostranná; klasický vzorec může kombinovat postižení jedné ruky a obou nohou."
+                  },
+                  {
+                        "question": "Kde má pityriasis versicolor typickou predilekci?",
+                        "options": [
+                              "Na horní části trupu",
+                              "Pouze na bércích",
+                              "Na dlaních a ploskách",
+                              "Výhradně v obličeji"
+                        ],
+                        "correct": 0,
+                        "explanation": "Pityriasis versicolor nejčastěji postihuje horní část trupu, zejména hrudník a záda."
+                  },
+                  {
+                        "question": "Jak obvykle začíná nekomplikovaný morbiliformní lékový exantém?",
+                        "options": [
+                              "Symetricky na trupu s možným šířením na končetiny",
+                              "Výhradně na ploskách",
+                              "Jedním dermatomálním pruhem",
+                              "Pouze kolem úst"
+                        ],
+                        "correct": 0,
+                        "explanation": "Morbilliformní lékový exantém bývá symetrický a často začíná na trupu; časová souvislost s léčivem je zásadní."
+                  },
+                  {
+                        "question": "Který mechanismus je typický pro alergickou kontaktní dermatitidu?",
+                        "options": [
+                              "Opožděná buněčná hypersenzitivita po senzibilizaci",
+                              "Okamžitá IgE reakce při každém prvním kontaktu",
+                              "Imunokomplexová reakce typu III jako obvyklý mechanismus",
+                              "Přímé poškození kůže bez účasti imunity"
+                        ],
+                        "correct": 0,
+                        "explanation": "Alergická kontaktní dermatitida je opožděná, T-lymfocyty zprostředkovaná hypersenzitivita typu IV a předchází jí senzibilizace."
+                  },
+                  {
+                        "question": "Shodují se Langerovy linie s liniemi Blaschkovými?",
+                        "options": [
+                              "Ano, jde o dva názvy pro totéž",
+                              "Ne, vyjadřují odlišné anatomické a vývojové vzorce",
+                              "Ano, oboje jsou linie napětí kůže",
+                              "Ne, Blaschkovy linie jsou kožní cévy"
+                        ],
+                        "correct": 1,
+                        "explanation": "Langerovy linie souvisejí se směrem štěpnosti a napětím kůže; Blaschkovy linie odrážejí embryonální migraci buněčných klonů."
+                  },
+                  {
+                        "question": "Která fáze vlasového cyklu je nejkratší?",
+                        "options": [
+                              "Anagen",
+                              "Katagen",
+                              "Telogen",
+                              "Exogen"
+                        ],
+                        "correct": 1,
+                        "explanation": "Katagen je krátká přechodná fáze mezi růstovým anagenem a klidovým telogenem."
+                  },
+                  {
+                        "question": "Jaká je typická primární eflorescence lichen planus?",
+                        "options": [
+                              "Papula",
+                              "Bulla",
+                              "Pustula",
+                              "Eroze"
+                        ],
+                        "correct": 0,
+                        "explanation": "Lichen planus se typicky projevuje plochými, polygonálními, violaceózními papulami."
+                  },
+                  {
+                        "question": "Jaký je běžný základní mikroskopický postup při přímém vyšetření kožní mykózy?",
+                        "options": [
+                              "Preparát s KOH k průkazu houbových elementů",
+                              "Barvení Ziehl-Neelsen",
+                              "Průkaz protilátek v séru jako jediná metoda",
+                              "Test s amoniakem"
+                        ],
+                        "correct": 0,
+                        "explanation": "KOH preparát pomáhá rozpustit keratin a mikroskopicky zobrazit hyfy či kvasinkové elementy; podle situace se doplňuje kultivace nebo PCR."
+                  },
+                  {
+                        "question": "Jak se u mnoha pacientů mění atopický ekzém s věkem?",
+                        "options": [
+                              "Často se zmírňuje, ale může přetrvávat nebo se vracet",
+                              "Vždy se mění v psoriázu",
+                              "Vždy zcela vymizí před dospělostí",
+                              "Pravidelně přechází v bakteriální infekci"
+                        ],
+                        "correct": 0,
+                        "explanation": "Atopický ekzém se u části pacientů s věkem zlepší, ale průběh je individuální a onemocnění může přetrvávat i do dospělosti."
+                  },
+                  {
+                        "question": "Které tvrzení nejlépe vystihuje lupus erythematodes?",
+                        "options": [
+                              "Kožní forma může být izolovaná, systémový lupus může postihovat orgány",
+                              "Všechny formy lupusu vždy postihují vnitřní orgány",
+                              "Lupus je vždy bakteriální infekce",
+                              "Chronický kožní lupus vždy přechází do systémového lupusu"
+                        ],
+                        "correct": 0,
+                        "explanation": "Kožní lupus může být lokalizovaný na kůži; systémový lupus může postihovat více orgánových systémů. Jedna forma automaticky neurčuje druhou."
+                  },
+                  {
+                        "question": "U kterého onemocnění bývá pozitivní Nikolského příznak?",
+                        "options": [
+                              "Pemphigus vulgaris",
+                              "Bulózní pemfigoid",
+                              "Tinea corporis",
+                              "Rosacea"
+                        ],
+                        "correct": 0,
+                        "explanation": "Nikolského příznak bývá pozitivní u pemphigus vulgaris v důsledku akantolýzy; u bulózního pemfigoidu obvykle pozitivní není."
+                  },
+                  {
+                        "question": "Co je kalus?",
+                        "options": [
+                              "Ohraničené ztluštění rohové vrstvy z tlaku či tření",
+                              "Povrchová bakteriální infekce",
+                              "Puchýř naplněný krví",
+                              "Zánět vlasového folikulu"
+                        ],
+                        "correct": 0,
+                        "explanation": "Kalus (mozol) je plošnější hyperkeratóza vznikající při opakovaném tlaku nebo tření."
+                  },
+                  {
+                        "question": "Co znamená lichenifikace?",
+                        "options": [
+                              "Zhrubění kůže se zvýrazněním kožních rýh po chronickém tření či škrábání",
+                              "Ztrátu pigmentu po zánětu",
+                              "Povrchovou nekrózu epidermis",
+                              "Tvorbu drobných hnisavých puchýřků"
+                        ],
+                        "correct": 0,
+                        "explanation": "Lichenifikace je sekundární změna při chronickém tření či škrábání: kůže ztlušťuje a její kresba se zvýrazňuje."
+                  },
+                  {
+                        "question": "Která kvasinka často komplikuje intertrigo v kožních záhybech?",
+                        "options": [
+                              "Candida albicans",
+                              "Malassezia furfur",
+                              "Trichophyton rubrum",
+                              "Microsporum canis"
+                        ],
+                        "correct": 0,
+                        "explanation": "Vlhké, macerované kožní záhyby při intertrigu mohou být sekundárně kolonizovány kvasinkou Candida albicans; kandidóza může vytvářet satelitní papulopustuly."
+                  },
+                  {
+                        "question": "Která metoda může pomoci diagnostikovat svrab přímo?",
+                        "options": [
+                              "Dermatoskopie nebo mikroskopie materiálu z chodbičky",
+                              "Pouze histologie zdravé kůže",
+                              "PCR z krve jako rutinní metoda",
+                              "Epikutánní test"
+                        ],
+                        "correct": 0,
+                        "explanation": "Svrab lze diagnostikovat klinicky a podpořit dermatoskopií nebo mikroskopickým průkazem roztoče, vajíček či trusu."
+                  },
+                  {
+                        "question": "Jaká histologická změna je typická pro herpes simplex ve vezikule?",
+                        "options": [
+                              "Balónová degenerace keratinocytů",
+                              "Parakeratóza s neutrofily v rohové vrstvě",
+                              "Granulomy s kaseózní nekrózou",
+                              "Akantolýza jako jediný nález"
+                        ],
+                        "correct": 0,
+                        "explanation": "Herpetická infekce způsobuje cytopatické změny keratinocytů včetně balónové degenerace a intraepidermálních vezikul."
+                  },
+                  {
+                        "question": "Jaké barvy bývá granulační spodina venózního bércového vředu?",
+                        "options": [
+                              "Červenou až růžovou",
+                              "Černou",
+                              "Modrou",
+                              "Křídově bílou"
+                        ],
+                        "correct": 0,
+                        "explanation": "Karta venózního bércového vředu popisuje granulační spodinu jako červenou; jde o otázku vztahující se konkrétně k tomuto nálezu."
+                  },
+                  {
+                        "question": "Která dvojice nejlépe vystihuje typickou morfologii herpetické gingivostomatitidy?",
+                        "options": [
+                              "Bolestivé vezikuly, které přecházejí v eroze či ulcerace",
+                              "Neinfekční komedony bez erozí",
+                              "Tuhé nebolestivé uzly bez slizničních změn",
+                              "Pouze suché šupiny na dlaních"
+                        ],
+                        "correct": 0,
+                        "explanation": "Primární herpetická gingivostomatitida se projevuje bolestivými vezikulami a následnými erozemi či ulceracemi na gingivě a ústní sliznici."
+                  },
+                  {
+                        "question": "Který virus typicky způsobuje herpanginu?",
+                        "options": [
+                              "Coxsackievirus skupiny A, patřící mezi enteroviry",
+                              "Virus herpes simplex 1",
+                              "Varicella-zoster virus",
+                              "Virus spalniček"
+                        ],
+                        "correct": 0,
+                        "explanation": "Herpangina je nejčastěji způsobena enteroviry, zejména coxsackieviry; nejde o infekci herpesviry."
+                  },
+                  {
+                        "question": "Jak se nazývá syndrom spojený s herpes zoster oticus, otalgií a periferní parézou nervus facialis?",
+                        "options": [
+                              "Ramsayův–Huntův syndrom",
+                              "Reiterův syndrom",
+                              "Sweetův syndrom",
+                              "Stevensův–Johnsonův syndrom"
+                        ],
+                        "correct": 0,
+                        "explanation": "Ramsayův–Huntův syndrom vzniká při reaktivaci VZV v oblasti ganglion geniculi; typicky zahrnuje zoster oticus a periferní parézu VII. nervu."
+                  },
+                  {
+                        "question": "Které tvrzení o bulózním pemfigoidu je nejpřesnější?",
+                        "options": [
+                              "Nikolského příznak bývá obvykle negativní",
+                              "Nikolského příznak je vždy pozitivní",
+                              "Jde o infekci způsobenou VZV",
+                              "Typicky postihuje pouze vlasové folikuly"
+                        ],
+                        "correct": 0,
+                        "explanation": "U bulózního pemfigoidu bývá Nikolského příznak obvykle negativní; puchýře jsou subepidermální."
+                  },
+                  {
+                        "question": "Která místa jsou typická pro lichen planus?",
+                        "options": [
+                              "Kůže, dutina ústní a někdy nehty či kštice",
+                              "Výhradně dlaně",
+                              "Pouze sliznice spojivek",
+                              "Výhradně genitální kůže"
+                        ],
+                        "correct": 0,
+                        "explanation": "Lichen planus může postihovat kůži, ústní sliznici, nehty i kštici; rozsah se liší."
+                  },
+                  {
+                        "question": "Jaký je obvyklý počáteční přístup k mokvajícím akutním ekzematickým lézím?",
+                        "options": [
+                              "Chladivé obklady či vlhké vysychavé obklady",
+                              "Silná okluzivní mast na celý mokvající povrch",
+                              "Pouze systémová antibiotika",
+                              "Mechanické odstranění epidermis"
+                        ],
+                        "correct": 0,
+                        "explanation": "U výrazně mokvajícího akutního ekzému se často používají chladivé obklady; další lokální léčba se volí podle fáze a rozsahu."
+                  },
+                  {
+                        "question": "Jaký test se používá k průkazu alergické kontaktní přecitlivělosti?",
+                        "options": [
+                              "Epikutánní (patch) test",
+                              "Prick test jako jediný test",
+                              "Nikolského test",
+                              "Diaskopie"
+                        ],
+                        "correct": 0,
+                        "explanation": "Kontaktní alergie se vyšetřuje epikutánními testy; reakce se odečítají v určených časových bodech podle protokolu pracoviště."
+                  },
+                  {
+                        "question": "Které dvě fáze charakterizují alergickou kontaktní dermatitidu?",
+                        "options": [
+                              "Senzibilizační a elicitační (vybavnou) fázi",
+                              "Inkubaci a bakteriemii",
+                              "Prodromální a paralytickou fázi",
+                              "Anagenní a telogenní fázi"
+                        ],
+                        "correct": 0,
+                        "explanation": "Po senzibilizaci může při opakované expozici alergenu nastat elicitační, tedy vybavná fáze ekzému."
+                  },
+                  {
+                        "question": "Jaká je vhodná ochrana při práci s nevytvrzenými akryláty či methakryláty?",
+                        "options": [
+                              "Dodržet bezpečnostní list a použít vhodné rukavice; některé monomery mohou pronikat běžnými rukavicemi",
+                              "Jakékoli jednorázové rukavice zaručují úplnou ochranu",
+                              "Stačí pracovat bez rukavic, pokud materiál rychle zaschne",
+                              "Rukavice chrání i po kontaminaci bez nutnosti výměny"
+                        ],
+                        "correct": 0,
+                        "explanation": "Nevytvrzené akryláty mohou senzibilizovat a některé monomery prostupují běžnými rukavicemi; nutný je materiál rukavic a postup podle bezpečnostního listu."
+                  },
+                  {
+                        "question": "Který postup je nejvhodnější po kontaminaci rukavic nevytvrzeným methakrylátem?",
+                        "options": [
+                              "Rukavice bezpečně odstranit a vyměnit podle pracovního postupu",
+                              "Pokračovat v práci až do konce směny",
+                              "Opláchnout rukavici a znovu ji použít",
+                              "Zakryt kontaminaci další vrstvou rukavic bez výměny"
+                        ],
+                        "correct": 0,
+                        "explanation": "Při kontaminaci se rukavice mají bezpečně odstranit a vyměnit podle pracovního protokolu; opakované používání zvyšuje expozici."
+                  },
+                  {
+                        "question": "Která primární morfa nejlépe odpovídá erythema migrans u časné lymské boreliózy?",
+                        "options": [
+                              "Postupně se zvětšující erytematózní makula či plak",
+                              "Skupina bolestivých dermatomálních vezikul",
+                              "Neblednoucí petechie na celém těle",
+                              "Pevný puchýř s Nikolského příznakem"
+                        ],
+                        "correct": 0,
+                        "explanation": "Erythema migrans je postupně se zvětšující erytematózní ložisko v místě přenosu; nemusí mít klasický terčovitý vzhled."
+                  },
+                  {
+                        "question": "Které tvrzení o erysipelatu je nejpřesnější?",
+                        "options": [
+                              "Je akutní bakteriální infekce, která vyžaduje antibiotickou léčbu",
+                              "Je virové onemocnění léčené antivirotiky",
+                              "Je vždy neinfekční alergická reakce",
+                              "Léčí se pouze lokálním antimykotikem"
+                        ],
+                        "correct": 0,
+                        "explanation": "Erysipelas je obvykle streptokoková infekce kůže a podkožních lymfatických cest; léčba zahrnuje antibiotika zvolená podle klinické situace."
+                  },
+                  {
+                        "question": "Který nález nejlépe odpovídá rosacee?",
+                        "options": [
+                              "Centrální erytém obličeje, později případně papuly a pustuly",
+                              "Komedony jako nezbytný znak",
+                              "Výhradně svědivé puchýře na trupu",
+                              "Dermatomální ulcerace"
+                        ],
+                        "correct": 0,
+                        "explanation": "Rosacea často začíná erytematózní a teleangiektatickou formou v centru obličeje; komedony nejsou typickým znakem."
+                  },
+                  {
+                        "question": "Čím se nejčastěji vysvětluje rhinophyma?",
+                        "options": [
+                              "Chronickými změnami s hyperplazií mazových žláz a vaziva při rosacee",
+                              "Akutní virovou nekrózou epidermis",
+                              "Vrozeným nedostatkem melaninu",
+                              "Přímou invazí dermatofytu do chrupavky"
+                        ],
+                        "correct": 0,
+                        "explanation": "Rhinophyma je pozdní phymatózní projev rosacey se zbytněním tkáně nosu, včetně hyperplazie mazových žláz a vaziva."
+                  },
+                  {
+                        "question": "Kde se typicky vyskytuje seboroická dermatitida?",
+                        "options": [
+                              "V místech bohatých na mazové žlázy, například na kštici a v obličeji",
+                              "Pouze na ploskách",
+                              "Výhradně v loketních jamkách",
+                              "Vždy na sliznicích"
+                        ],
+                        "correct": 0,
+                        "explanation": "Seboroická dermatitida postihuje oblasti bohaté na mazové žlázy, zejména kštici, obličej a někdy horní část trupu."
+                  },
+                  {
+                        "question": "Který lék může způsobit zhoršení periorální dermatitidy při dlouhodobém používání na obličeji a rebound po vysazení?",
+                        "options": [
+                              "Lokální kortikosteroid",
+                              "Lokální emoliencium bez parfemace",
+                              "Fyziologický roztok",
+                              "Antimykotikum bez kortikosteroidu"
+                        ],
+                        "correct": 0,
+                        "explanation": "Lokální kortikosteroidy mohou periorální dermatitidu zhoršovat; po vysazení může přechodně dojít k rebound vzplanutí."
+                  },
+                  {
+                        "question": "V jakých jednotkách se udává Breslowova tloušťka melanomu?",
+                        "options": [
+                              "V milimetrech",
+                              "V centimetrech za den",
+                              "V procentech",
+                              "V mikromolech na litr"
+                        ],
+                        "correct": 0,
+                        "explanation": "Breslowova tloušťka se měří v milimetrech a je důležitým prognostickým parametrem melanomu."
+                  },
+                  {
+                        "question": "Který histologický podtyp je nejčastějším typem kožního melanomu?",
+                        "options": [
+                              "Superficiálně se šířící melanom",
+                              "Desmoplastický melanom",
+                              "Akrální lentiginózní melanom",
+                              "Uveální melanom"
+                        ],
+                        "correct": 0,
+                        "explanation": "Superficiálně se šířící melanom je nejčastějším podtypem kožního melanomu."
+                  },
+                  {
+                        "question": "Jaká je standardní léčba lokalizovaného spinocelulárního karcinomu kůže u vhodného pacienta?",
+                        "options": [
+                              "Chirurgická excize s histologickým vyšetřením",
+                              "Dlouhodobá systémová antibiotika",
+                              "Pouze antihistaminika",
+                              "Bez vyšetření opakované lokální kortikoidy"
+                        ],
+                        "correct": 0,
+                        "explanation": "Lokalizovaný spinocelulární karcinom se obvykle řeší chirurgicky; postup závisí na riziku nádoru, lokalizaci a pacientovi."
+                  },
+                  {
+                        "question": "Které označení nejlépe vystihuje fibroma molle?",
+                        "options": [
+                              "Benigní vazivový kožní výrůstek, často označovaný jako měkký fibrom",
+                              "Kavernózní cévní malformace",
+                              "Melanom in situ",
+                              "Bakteriální absces"
+                        ],
+                        "correct": 0,
+                        "explanation": "Fibroma molle (acrochordon, měkký fibrom) je benigní vazivový výrůstek; není synonymem kavernózního hemangiomu."
+                  },
+                  {
+                        "question": "Co znamená rebound fenomén po vysazení léčby?",
+                        "options": [
+                              "Dočasné zhoršení projevů po ukončení léčby",
+                              "Trvalé vyléčení po první dávce",
+                              "Vznik alergie na všechny léky",
+                              "Zlepšení pouze v místě aplikace"
+                        ],
+                        "correct": 0,
+                        "explanation": "Rebound označuje návrat či přechodné zhoršení příznaků po vysazení léčby, která je předtím potlačovala."
+                  },
+                  {
+                        "question": "Který vzorec distribuce je typický pro atopický ekzém u starších dětí a dospělých?",
+                        "options": [
+                              "Flexurální oblasti, zejména loketní a podkolenní jamky",
+                              "Výhradně extenzorové plochy",
+                              "Pouze dlaně a plosky",
+                              "Jen oblast kolem pupku"
+                        ],
+                        "correct": 0,
+                        "explanation": "U starších dětí a dospělých bývá atopický ekzém často flexurální, například v loketních a podkolenních jamkách."
+                  },
+                  {
+                        "question": "Které tvrzení o latentní syfilis je správné?",
+                        "options": [
+                              "Nemá klinické kožní projevy, diagnózu podporuje sérologie",
+                              "Vždy způsobuje palmoplantární vyrážku",
+                              "Je charakterizována bolestivými dermatomálními puchýři",
+                              "Sérologie je u latentní fáze vždy negativní"
+                        ],
+                        "correct": 0,
+                        "explanation": "Latentní syfilis je definována absencí klinických projevů; diagnostika se opírá o sérologické testy."
+                  },
+                  {
+                        "question": "Kdy se obvykle začínají tvořit protilátky po získání syfilis?",
+                        "options": [
+                              "Po několika týdnech; načasování závisí na testu a fázi infekce",
+                              "Vždy do 24 hodin",
+                              "Až po několika letech",
+                              "Nikdy, syfilis nemá sérologickou odpověď"
+                        ],
+                        "correct": 0,
+                        "explanation": "Sérologická odpověď se rozvíjí v průběhu týdnů; velmi časná infekce může být ještě seronegativní, proto výsledek hodnotí lékař v kontextu."
+                  },
+                  {
+                        "question": "Které místo je typické pro vyrážku sekundární syfilis?",
+                        "options": [
+                              "Dlaně a plosky mohou být postiženy",
+                              "Pouze kštice",
+                              "Výhradně jedna mezižeberní dermatoma",
+                              "Jen nehtové valy"
+                        ],
+                        "correct": 0,
+                        "explanation": "Sekundární syfilis může vyvolat generalizovanou vyrážku včetně dlaní a plosek; klinický obraz je různorodý."
+                  },
+                  {
+                        "question": "Jaký odběr se používá při podezření na syfilis k potvrzení diagnózy?",
+                        "options": [
+                              "Sérologické vyšetření krve s treponemovým a netreponemovým testem",
+                              "KOH seškrab z nehtu",
+                              "Epikutánní test",
+                              "Bakteriální výtěr z vlasu"
+                        ],
+                        "correct": 0,
+                        "explanation": "Diagnostika syfilis stojí na sérologii; typ a interpretace testů závisí na klinické situaci a předchozí léčbě."
+                  },
+                  {
+                        "question": "Které tvrzení o vrozené syfilis je správné?",
+                        "options": [
+                              "Může být časná i pozdní a má závažné systémové i kožní projevy",
+                              "Je vždy asymptomatická po celý život",
+                              "Vzniká přenosem vzduchem po narození",
+                              "Léčí se pouze lokální mastí"
+                        ],
+                        "correct": 0,
+                        "explanation": "Vrozená syfilis vzniká přenosem z matky na plod a může mít časné i pozdní projevy; vyžaduje odbornou diagnostiku a systémovou léčbu."
+                  }
+            ]
+      },
 ];
 
 window.DATA_DERMATOLOGIE = DATA_DERMATOLOGIE;

@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Načtení databáze otázek
-  const QUESTIONS = (window.DATA_DERMATOLOGIE || []).map(q => {
+  const QUESTIONS = (window.DATA_DERMATOLOGIE || []).filter(q => q.id !== "peer-recall").map(q => {
     let category = "Obecná";
     if (q.section.includes("Speciální")) {
       category = "Speciální";
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
         <h3 class="card-title">${q.title}</h3>
         <div class="card-footer">
-          <span class="card-section">${q.section}</span>
+          <span class="card-section">${q.section} · ${q.semester === 1 ? "1. semestr" : "2. semestr · předběžně"}</span>
           ${isDue ? `<span class="due-badge">K opakování</span>` : ""}
           ${isUnstudied && !isDue ? `<span class="due-badge" style="background-color: var(--primary-light); color: var(--primary); border-color: rgba(255,122,89,0.2)">Nová</span>` : ""}
         </div>
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Naplnění textů
     dialogTitle.textContent = activeQuestion.title;
-    dialogSection.textContent = activeQuestion.section;
+    dialogSection.textContent = `${activeQuestion.semester === 1 ? "1. semestr" : "2. semestr · předběžně"} · ${activeQuestion.section}`;
     
     studyDefinition.innerHTML = DOMPurify.sanitize(activeQuestion.content.definition);
     studyEtiology.innerHTML = DOMPurify.sanitize(activeQuestion.content.etiology);

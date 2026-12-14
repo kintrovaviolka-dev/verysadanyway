@@ -1160,7 +1160,7 @@
     subBadge.textContent = `${q.subjectTitle || ''} • ${q.topicTitle || ''}`;
 
     const reportedBadge = document.getElementById('question-reported-badge');
-    if (reportedBadge) reportedBadge.hidden = q.reported !== true;
+    if (reportedBadge) reportedBadge.hidden = !(q.subjectId === 'mikra' && q.reported === true);
 
     const mediaBox = document.getElementById('question-media');
     const mediaImage = document.getElementById('question-media-image');

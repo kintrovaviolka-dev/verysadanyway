@@ -1,6 +1,6 @@
 {
-  "version": "2026.5.0",
-  "lastUpdated": "2026-11-08T22:33:35.226Z",
+  "version": "2026.4.0",
+  "lastUpdated": "2026-12-14T22:53:12.494Z",
   "subjects": [
     {
       "id": "patola",
@@ -123,19 +123,19 @@
     },
     {
       "id": "derma",
-      "revision": "2026.3.0-786fc8626db0",
+      "revision": "2026.4.0-ad7d3433ac40",
       "title": "Dermatologie",
       "grade": 4,
       "icon": "☀️",
       "color": "#ff7a59",
-      "totalQuestions": 216,
+      "totalQuestions": 266,
       "counts": {
-        "single_choice": 144,
-        "case_study": 72,
-        "fill_in": 0
+        "single_choice": 194,
+        "case_study": 71,
+        "fill_in": 1
       },
-      "sizeBytes": 351339,
-      "sizeFormatted": "343 kB",
+      "sizeBytes": 393533,
+      "sizeFormatted": "384 kB",
       "file": "/drill/data/modules/derma.json"
     },
     {
@@ -157,7 +157,7 @@
     },
     {
       "id": "urgent",
-      "revision": "2026.5.0-596d48caad8f",
+      "revision": "2026.4.0-596d48caad8f",
       "title": "Urgentní příjem",
       "grade": 5,
       "icon": "🚨",

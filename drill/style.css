@@ -756,6 +756,10 @@ select:focus-visible {
   text-transform: uppercase;
 }
 
+.reported-question-badge[hidden] {
+  display: none;
+}
+
 .drill-question-media {
   margin: 0 0 20px;
   max-width: 680px;
