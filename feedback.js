@@ -377,7 +377,7 @@
       display: flex;
       gap: 8px;
     }
-    .support-popup-btn-kofi {
+    .support-popup-btn-revolut {
       flex: 1;
       display: inline-flex;
       align-items: center;
@@ -395,7 +395,7 @@
       transition: all 0.2s ease;
       box-shadow: 0 4px 12px rgba(255, 94, 91, 0.2);
     }
-    .support-popup-btn-kofi:hover {
+    .support-popup-btn-revolut:hover {
       transform: translateY(-1px);
       box-shadow: 0 6px 16px rgba(255, 94, 91, 0.3);
     }
@@ -821,11 +821,11 @@
             <button id="support-popup-close" class="support-popup-close-btn" aria-label="Zavřít"><span aria-hidden="true">&times;</span></button>
           </div>
           <p class="support-popup-body">
-            Ahoj! Pokud ti tenhle portál pomáhá při studiu a šetří čas, zvaž prosím drobnou podporu na Ko-fi. Každý příspěvek mi pomáhá s provozem a dalším vylepšováním. Děkuju! ❤️
+            Ahoj! Pokud ti tenhle portál pomáhá při studiu a šetří čas, zvaž prosím drobnou podporu přes Revolut. Každý příspěvek mi pomáhá s provozem a dalším vylepšováním. Děkuju! ❤️
           </p>
           <div class="support-popup-footer">
-            <a href="https://ko-fi.com/violkadev" target="_blank" id="support-popup-kofi-btn" class="support-popup-btn-kofi">
-              <span>Podpořit na Ko-fi</span>
+            <a href="https://revolut.me/v_kintrova" target="_blank" id="support-popup-revolut-btn" class="support-popup-btn-revolut">
+              <span>Podpořit přes Revolut</span>
               <span aria-hidden="true">☕</span>
             </a>
             <button id="support-popup-later-btn" class="support-popup-btn-later">Později</button>
@@ -836,7 +836,7 @@
       
       const toast = document.getElementById('support-popup-toast');
       const closeBtn = document.getElementById('support-popup-close');
-      const kofiBtn = document.getElementById('support-popup-kofi-btn');
+      const revolutBtn = document.getElementById('support-popup-revolut-btn');
       const laterBtn = document.getElementById('support-popup-later-btn');
 
       // Animace zobrazení
@@ -861,8 +861,8 @@
       if (laterBtn) {
         laterBtn.addEventListener('click', function() { dismissPopup(7); });   // 7 dní klid
       }
-      if (kofiBtn) {
-        kofiBtn.addEventListener('click', function() { dismissPopup(90); });  // 90 dní klid
+      if (revolutBtn) {
+        revolutBtn.addEventListener('click', function() { dismissPopup(90); });  // 90 dní klid
       }
     }, 45000);
   }
