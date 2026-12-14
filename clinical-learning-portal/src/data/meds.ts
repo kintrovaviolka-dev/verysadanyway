@@ -580,5 +580,70 @@ export const ANESTHESIA_MEDS: Medication[] = [
       'Combination PONV prophylaxis: dexamethasone (4–8 mg) at induction plus ondansetron (4 mg) at emergence yields the highest synergistic protection.',
       'Always warn awake patients before IV injection about the harmless but startling transient burning sensation in the perineum; infusing slowly over 1–2 minutes avoids this.'
     ]
+  },
+  {
+    id: 'ondansetron',
+    name: 'Ondansetron',
+    genericName: 'Ondansetron (Zofran)',
+    category: 'reversal',
+    categoryLabel: 'Antiemeticum',
+    class: 'Selective 5-HT₃ receptor antagonist',
+    mechanism: 'Competitively blocks serotonin 5-HT₃ receptors on vagal afferents in the gastrointestinal tract and centrally in the nucleus tractus solitarii and chemoreceptor trigger zone. Surgical and opioid-related serotonin release therefore triggers less vagal input and less emetic signaling. It has little effect on gastric emptying and is not a dopamine antagonist.',
+    indications: [
+      'Prevention and treatment of postoperative nausea and vomiting (PONV)',
+      'Prevention of nausea and vomiting caused by cytotoxic chemotherapy or radiotherapy'
+    ],
+    dosageInduction: 'PONV: 4 mg IV slowly (over at least 30 seconds; commonly over 2–5 minutes) near the end of anesthesia. Do not exceed 16 mg as a single IV dose because QT prolongation is dose-dependent.',
+    pediatricDosage: 'PONV prevention: 0.1 mg/kg IV (maximum 4 mg), administered slowly near the end of anesthesia.',
+    standardPrep: '2 mg/mL injection; a 4 mg dose is 2 mL.',
+    onset: 'Approximately 10–30 minutes IV.',
+    duration: 'Approximately 4–12 hours; elimination half-life is about 3–6 hours in adults.',
+    contraindications: [
+      'Concomitant use with apomorphine (profound hypotension and loss of consciousness have been reported)',
+      'Congenital long-QT syndrome'
+    ],
+    adverseEffects: [
+      'Headache and constipation',
+      'Dose-dependent QTc prolongation; torsades de pointes is rare but risk rises with bradycardia, hypokalemia, hypomagnesemia, or other QT-prolonging drugs',
+      'Transient elevation of liver enzymes'
+    ],
+    pearls: [
+      'For PONV prophylaxis, give it near the end of surgery: unlike dexamethasone, ondansetron has a rapid onset and can be timed close to emergence.',
+      'Combining drugs from different classes (for example dexamethasone at induction and ondansetron near emergence) improves prophylaxis in patients with multiple PONV risk factors.',
+      'Ondansetron blocks the 5-HT₃ pathway; it does not prevent motion-sickness nausea mediated mainly by histamine H₁ and muscarinic pathways.'
+    ]
+  },
+  {
+    id: 'lidocaine',
+    name: 'Lidocaine',
+    genericName: 'Lidocaine (Lignocaine; Xylocaine)',
+    category: 'analgesics',
+    categoryLabel: 'Antiarrhythmicum / lokální anestetikum',
+    class: 'Amide local anesthetic; class Ib sodium-channel blocker',
+    mechanism: 'Reversibly blocks voltage-gated sodium channels from the intracellular side, stabilizing the inactivated state and reducing phase-0 depolarization. In peripheral nerves this interrupts impulse conduction and produces local anesthesia. In ventricular myocardium it preferentially suppresses abnormal automaticity in ischemic, depolarized tissue and shortens action-potential duration, with relatively little effect on healthy atrial tissue or the His–Purkinje system at therapeutic concentrations.',
+    indications: [
+      'Local and regional anesthesia',
+      'Treatment of ventricular arrhythmias, particularly ventricular fibrillation or pulseless ventricular tachycardia when used as an alternative antiarrhythmic',
+      'Selected perioperative use as an IV analgesic adjunct and to blunt airway responses to laryngoscopy'
+    ],
+    dosageInduction: 'For ventricular arrhythmia: 1–1.5 mg/kg IV/IO bolus; if needed, repeat 0.5–0.75 mg/kg every 5–10 minutes to a maximum cumulative dose of 3 mg/kg in 1 hour. Use ECG monitoring.',
+    pediatricDosage: 'For ventricular arrhythmia in cardiac arrest: 1 mg/kg IV/IO initial dose; follow the current resuscitation algorithm for repeat dosing.',
+    standardPrep: 'IV antiarrhythmic solution commonly 20 mg/mL (2%); local-anesthetic concentrations vary by route and indication.',
+    onset: 'Seconds after IV bolus; approximately 45–90 seconds for peak antiarrhythmic effect.',
+    duration: 'Approximately 10–20 minutes after a single IV bolus; longer with continuous infusion.',
+    contraindications: [
+      'Severe sinoatrial, atrioventricular, or intraventricular block without a functioning pacemaker',
+      'Known serious hypersensitivity to amide local anesthetics'
+    ],
+    adverseEffects: [
+      'Dose-related CNS toxicity: circumoral numbness, tinnitus, metallic taste, agitation, seizures, and eventually coma or respiratory depression',
+      'Cardiac toxicity at high concentrations: hypotension, bradycardia, conduction block, and cardiac arrest',
+      'Drowsiness, dizziness, or paresthesia'
+    ],
+    pearls: [
+      'Lidocaine is a class Ib antiarrhythmic: it is most useful for ventricular dysrhythmias and is not a treatment for atrial fibrillation or supraventricular tachycardia.',
+      'Hepatic metabolism and hepatic blood flow determine clearance. Infusions accumulate in severe liver dysfunction, low cardiac output, and prolonged administration.',
+      'Early systemic local-anesthetic toxicity often begins with neurologic symptoms (circumoral numbness, tinnitus, metallic taste); seizures and cardiovascular collapse are later signs.'
+    ]
   }
 ];

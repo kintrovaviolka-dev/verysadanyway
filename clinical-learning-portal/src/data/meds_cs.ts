@@ -580,5 +580,70 @@ export const ANESTHESIA_MEDS_CS: Medication[] = [
       'Kombinační profylaxe PONV: podání dexamethasonu (4–8 mg) v úvodu a ondansetronu (4 mg) na konci operace poskytuje maximální synergickou ochranu.',
       'Před aplikací u bdělého pacienta jej vždy varujte před přechodným nepříjemným pocitem pálení v rozkroku; pomalé podání v infuzi tento fenomén eliminuje.'
     ]
+  },
+  {
+    id: 'ondansetron',
+    name: 'Ondansetron',
+    genericName: 'Ondansetron (Zofran)',
+    category: 'reversal',
+    categoryLabel: 'Antiemetikum',
+    class: 'Selektivní antagonista serotoninových receptorů 5-HT₃',
+    mechanism: 'Kompetitivně blokuje serotoninové receptory 5-HT₃ na vagových aferentech v gastrointestinálním traktu a centrálně v nucleus tractus solitarii a chemoreceptorové spouštěcí zóně. Serotonin uvolněný při operaci nebo působením opioidů proto vyvolá méně vagových impulzů a méně emetických signálů. Výrazně nemění vyprazdňování žaludku a není antagonistou dopaminu.',
+    indications: [
+      'Prevence a léčba pooperační nauzey a zvracení (PONV)',
+      'Prevence nauzey a zvracení při cytotoxické chemoterapii nebo radioterapii'
+    ],
+    dosageInduction: 'PONV: 4 mg IV pomalu (alespoň 30 sekund, běžně během 2–5 minut) ke konci anestezie. Nepřekračujte jednorázovou IV dávku 16 mg, protože prodloužení QT je závislé na dávce.',
+    pediatricDosage: 'Prevence PONV: 0,1 mg/kg IV (maximum 4 mg), podat pomalu ke konci anestezie.',
+    standardPrep: 'Injekční roztok 2 mg/mL; dávka 4 mg odpovídá 2 mL.',
+    onset: 'Přibližně 10–30 minut po IV podání.',
+    duration: 'Přibližně 4–12 hodin; eliminační poločas u dospělých je asi 3–6 hodin.',
+    contraindications: [
+      'Současné podávání apomorfinu (byla popsána výrazná hypotenze a ztráta vědomí)',
+      'Vrozený syndrom dlouhého QT'
+    ],
+    adverseEffects: [
+      'Bolest hlavy a zácpa',
+      'Na dávce závislé prodloužení QTc; torsades de pointes je vzácná, ale riziko zvyšuje bradykardie, hypokalémie, hypomagnezémie nebo další léky prodlužující QT',
+      'Přechodné zvýšení jaterních enzymů'
+    ],
+    pearls: [
+      'Při profylaxi PONV jej podejte ke konci operace: na rozdíl od dexamethasonu má rychlý nástup a lze jej časovat blízko probouzení.',
+      'Kombinace léčiv z různých tříd (například dexamethason při úvodu a ondansetron ke konci operace) zlepšuje profylaxi u pacientů s více rizikovými faktory PONV.',
+      'Ondansetron blokuje serotoninovou dráhu 5-HT₃; neúčinkuje na kinetózu, kterou zprostředkovávají především histaminové H₁ a muskarinové receptory.'
+    ]
+  },
+  {
+    id: 'lidocaine',
+    name: 'Lidocaine',
+    genericName: 'Lidokain (lignokain; Xylocaine)',
+    category: 'analgesics',
+    categoryLabel: 'Antiarytmikum / lokální anestetikum',
+    class: 'Amidové lokální anestetikum; blokátor sodíkových kanálů třídy Ib',
+    mechanism: 'Reverzibilně blokuje napěťově řízené sodíkové kanály z intracelulární strany, stabilizuje jejich inaktivovaný stav a zpomaluje depolarizaci fáze 0. V periferních nervech tím přerušuje vedení vzruchu a navozuje lokální anestezii. V komorovém myokardu přednostně tlumí patologickou automacii v ischemické depolarizované tkáni a zkracuje trvání akčního potenciálu; v terapeutických koncentracích má relativně malý účinek na zdravou síňovou tkáň a Hisův–Purkyňův systém.',
+    indications: [
+      'Lokální a regionální anestezie',
+      'Léčba komorových arytmií, zejména fibrilace komor nebo bezpulzové komorové tachykardie jako alternativa antiarytmika',
+      'Vybrané perioperační použití jako IV analgetické adjuvans a k potlačení reakce dýchacích cest na laryngoskopii'
+    ],
+    dosageInduction: 'Při komorové arytmii: bolus 1–1,5 mg/kg IV/IO; v případě potřeby opakovat 0,5–0,75 mg/kg každých 5–10 minut do celkové dávky 3 mg/kg během 1 hodiny. Podávat při monitoraci EKG.',
+    pediatricDosage: 'Při komorové arytmii během srdeční zástavy: úvodní dávka 1 mg/kg IV/IO; další dávkování podle aktuálního resuscitačního algoritmu.',
+    standardPrep: 'IV antiarytmický roztok běžně 20 mg/mL (2 %); koncentrace lokálních anestetik se liší podle cesty a indikace.',
+    onset: 'Sekundy po IV bolusu; maximální antiarytmický účinek přibližně za 45–90 sekund.',
+    duration: 'Přibližně 10–20 minut po jednorázovém IV bolusu; při kontinuální infuzi déle.',
+    contraindications: [
+      'Závažná sinoatriální, atrioventrikulární nebo intraventrikulární blokáda bez funkčního kardiostimulátoru',
+      'Známá závažná přecitlivělost na amidová lokální anestetika'
+    ],
+    adverseEffects: [
+      'Na koncentraci závislá toxicita CNS: periorální necitlivost, tinnitus, kovová chuť, agitovanost, křeče až kóma nebo útlum dýchání',
+      'Při vysoké koncentraci kardiotoxicita: hypotenze, bradykardie, převodní blokáda a srdeční zástava',
+      'Ospalost, závratě nebo parestezie'
+    ],
+    pearls: [
+      'Lidokain je antiarytmikum třídy Ib: využívá se především u komorových arytmií, není léčbou fibrilace síní ani supraventrikulární tachykardie.',
+      'Clearance závisí na jaterním metabolismu a průtoku játry. Při těžké jaterní dysfunkci, nízkém srdečním výdeji a dlouhé infuzi se léčivo kumuluje.',
+      'Časné projevy systémové toxicity lokálního anestetika bývají neurologické (periorální necitlivost, tinnitus, kovová chuť); křeče a oběhový kolaps jsou pozdějšími známkami.'
+    ]
   }
 ];
