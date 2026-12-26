@@ -63,25 +63,11 @@
     </section>
 
     <!-- PWA MedDrill Oznámení & Spuštění -->
-    <section class="pwa-hero-announcement" id="pwa-announcement" aria-label="Nová PWA aplikace MedDrill">
-      <div class="pwa-announcement-glow" aria-hidden="true"></div>
-      <div class="pwa-announcement-content">
-        <div class="pwa-badge">
-          <span class="pwa-pulse-dot" aria-hidden="true"></span>
-          <span>NOVINKA 2026 • PWA APLIKACE DO TELEFONU</span>
-        </div>
-        <div class="pwa-text">
-          <h2>MedDrill: Active Recall otázky, kazuistiky & dopisování 📱⚡</h2>
-          <p>Procvičujte testové otázky a klinické případy kdekoliv – v tramvaji i v nemocnici <strong>100% offline</strong>. Zvolte si svůj ročník, tvořte vlastní balíčky a sledujte svůj denní streak.</p>
-        </div>
-        <div class="pwa-actions">
-          <a href="/drill/" class="btn-pwa-primary">
-            <span>🚀 Spustit MedDrill PWA</span>
-          </a>
-          <button type="button" class="btn-pwa-secondary" id="btn-portal-pwa-install">
-            <span>📲 Jak nainstalovat na plochu</span>
-          </button>
-        </div>
+    <section class="pwa-hero-announcement pwa-compact" id="pwa-announcement" aria-label="Aplikace MedDrill (PWA)">
+      <span class="pwa-compact-text">📱 <strong>MedDrill</strong> – procvičování otázek offline jako aplikace v telefonu (PWA)</span>
+      <div class="pwa-actions">
+        <a href="/drill/" class="btn-pwa-primary"><span>Spustit</span></a>
+        <button type="button" class="btn-pwa-secondary" id="btn-portal-pwa-install"><span>📲 Instalace</span></button>
       </div>
     </section>
 
@@ -93,28 +79,33 @@
           <span class="icon" aria-hidden="true">⚡</span>
           <h3>Patofyziologie</h3>
           <p>Studijní materiály, schémata patogeneze a procvičování na zápočty.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-09-21">21. 9. 2026</time></span>
         </div>
         <div class="subject-card patola" data-subject="patola" id="subject-patola" role="button" tabindex="0" data-grade="3">
           <span class="icon" aria-hidden="true">🔬</span>
           <h3>Patologie</h3>
           <p>Morfologické popisy, histologické taháky a seznam zkouškových témat.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-11-01">1. 11. 2026</time></span>
           <a href="/drill/?subject=patola" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Patologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card oset" data-subject="oset" id="subject-oset" role="button" tabindex="0" data-grade="3">
           <span class="icon" aria-hidden="true">🩺</span>
           <h3>Ošetřovatelství</h3>
           <p>Studijní skripta ke stažení a složka se všemi podklady.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-10-02">2. 10. 2026</time></span>
         </div>
         <div class="subject-card imunologie" data-subject="imunologie" id="subject-imunologie" role="button" tabindex="0" data-grade="3">
           <span class="icon" aria-hidden="true">🛡️</span>
           <h3>Imunologie</h3>
           <p>Aktivní procvičování testových otázek a zkouškových okruhů.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-10-07">7. 10. 2026</time></span>
           <a href="/drill/?subject=imuno" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Imunologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card mikrobiologie" data-subject="mikrobiologie" id="subject-mikrobiologie" role="button" tabindex="0" data-grade="3">
           <span class="icon" aria-hidden="true">🦠</span>
           <h3>Mikrobiologie</h3>
           <p>Interaktivní dvojotázky s Leitnerovým systémem: bakteriologie, virologie, mykologie a diagnostika.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-14">14. 12. 2026</time></span>
           <a href="/drill/?subject=mikra" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Mikrobiologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card farmakologie" data-subject="farmakologie" id="subject-farmakologie" role="button" tabindex="0" data-grade="4">
@@ -122,6 +113,7 @@
           <span class="year-v2-badge">4. ročník</span>
           <h3>Farmakologie</h3>
           <p>Zkouškové okruhy, PK/TDM trenažér, receptorové mechanismy a bezpečnost léčiv.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-14">14. 12. 2026</time></span>
           <a href="/drill/?subject=farma" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Farmakologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card dermatologie" data-subject="dermatologie" id="subject-dermatologie" role="button" tabindex="0" data-grade="4">
@@ -129,6 +121,7 @@
           <span class="year-v2-badge">4. ročník</span>
           <h3>Dermatologie</h3>
           <p>Atlas eflorescencí, zkouškové okruhy, klinické kazuistiky a opakování.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-15">15. 12. 2026</time></span>
           <a href="/drill/?subject=derma" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Dermatologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card kardiologie" data-subject="kardiologie" id="subject-kardiologie" role="button" tabindex="0" data-grade="4">
@@ -136,6 +129,7 @@
           <span class="year-v2-badge">4. ročník</span>
           <h3>Kardiologie</h3>
           <p>EKG, kartičky, klinické souvislosti a procvičování vztahů mezi srdečními objemy a výdejem.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-10-28">28. 10. 2026</time></span>
           <a href="/drill/?subject=kardio" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Kardiologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card radiologie" data-subject="radiologie" id="subject-radiologie" role="button" tabindex="0" data-grade="4">
@@ -143,12 +137,14 @@
           <span class="year-v2-badge">4. ročník</span>
           <h3>Radiologie</h3>
           <p>Obrazový atlas, volba zobrazovacích metod, interpretace nálezů a nastavení CT oken.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-14">14. 12. 2026</time></span>
         </div>
         <div class="subject-card psychiatrie" data-subject="psychiatrie" id="subject-psychiatrie" role="button" tabindex="0" data-grade="4">
           <span class="icon" aria-hidden="true">🧠</span>
           <span class="year-v2-badge">4. ročník</span>
           <h3>Psychiatrie</h3>
           <p>Obecná a speciální psychiatrie, klinické souvislosti, psychofarmakoterapie a opakování.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-10-17">17. 10. 2026</time></span>
           <a href="/drill/?subject=psych" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Psychiatrii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card neurologie" data-subject="neurologie" id="subject-neurologie" role="button" tabindex="0" data-grade="4">
@@ -156,28 +152,33 @@
           <span class="year-v2-badge">4. ročník</span>
           <h3>Neurologie</h3>
           <p>Neurologické okruhy, atlas vyšetření, topická diagnostika a léze zorných drah.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-09">9. 12. 2026</time></span>
           <a href="/drill/?subject=neuro" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Neurologii v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card aro" data-subject="aro" id="subject-aro" role="button" tabindex="0" data-grade="5">
           <span class="icon" aria-hidden="true">🩺</span>
           <h3>ARO · Ústní zkouška</h3>
           <p>55 otázek, losování ze dvou okruhů, vlastní příprava a zdrojované dodatky ERC 2025, PONV a SSC 2026.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-11-04">4. 11. 2026</time></span>
         </div>
         <div class="subject-card clinical-portal" data-subject="clinical-portal" id="subject-clinical-portal" role="button" tabindex="0" data-grade="5">
           <span class="icon" aria-hidden="true">🫁</span>
           <h3>Resuscitace, Anestezie & UPV</h3>
           <p>Výukový portál resuscitace, anestetických léčiv a mechanické plicní ventilace (UPV) s kalkulátory.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-12-14">14. 12. 2026</time></span>
         </div>
         <div class="subject-card urgentni-prijem" data-subject="urgentni-prijem" id="subject-urgentni-prijem" role="button" tabindex="0" data-grade="5">
           <span class="icon" aria-hidden="true">🚨</span>
           <h3>Urgentní příjem</h3>
           <p>Klinický simulátor lékaře na urgentním příjmu. Vyřešte 18 realistických kazuistik.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-10-17">17. 10. 2026</time></span>
           <a href="/drill/?subject=urgent" class="card-drill-badge" onclick="event.stopPropagation();" title="Procvičit Urgentní příjem v PWA MedDrill">⚡ Procvičit v PWA</a>
         </div>
         <div class="subject-card upv" data-subject="upv" id="subject-upv" role="button" tabindex="0" data-grade="5">
           <span class="icon" aria-hidden="true">💨</span>
           <h3>UPV Výukový portál</h3>
           <p>Interaktivní výukový portál mechanické plicní ventilace, křivky, smyčky, asynchronie a kalkulátory.</p>
+          <span class="card-revision">Poslední revize: <time datetime="2026-11-08">8. 11. 2026</time></span>
         </div>
         <div class="subject-card podcast" data-subject="podcast" id="subject-podcast" role="button" tabindex="0" data-grade="all" style="display: none !important;" aria-hidden="true">
           <span class="icon" aria-hidden="true">🎙️</span>
