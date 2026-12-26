@@ -19,6 +19,8 @@ function copyTree(source, target) {
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || forbidden.test(entry.name) || entry.isSymbolicLink()) continue;
     const from = path.join(source, entry.name), to = path.join(target, entry.name);
+    const relative = path.relative(root, from).split(path.sep).join('/');
+    if (relative === 'derma/studijni-modul' || relative === 'derma/prezentace_prednasky') continue;
     if (entry.isDirectory()) copyTree(from, to);
     else if (extensions.test(entry.name) && !/\.(?:test|spec)\.js$/.test(entry.name)) fs.copyFileSync(from, to);
   }

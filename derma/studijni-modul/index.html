@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dermatologie · Studijní modul</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="lessons.js"></script>
+<script defer src="practice.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">D</span><div><strong>Derma studium</strong><small>Studijní modul</small></div></div>
+  <div class="top-actions"><button id="review-all" class="outline">↻ Opakování</button><button id="gallery" class="outline">▦ Snímky</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-head"><h2>Studijní okruhy</h2><button id="mobile-menu" class="outline">Okruhy ▾</button></div>
+  <div id="side-content">
+    <input id="search" type="search" placeholder="Hledat téma nebo pojem…" aria-label="Hledat téma">
+    <select id="scope" aria-label="Rozsah témat"><option value="slides">Témata ze snímků</option><option value="all">Všechna témata</option><option value="extra">Doplňková témata</option></select>
+    <div id="topic-list"></div>
+  </div>
+</aside>
+<main id="main">
+  <section class="hero">
+    <div class="hero-content"><span class="eyebrow">PŘÍPRAVA NA ZÁPOČET</span><h1>Dermatologie přehledně</h1><p>Pročti teorii, vybav si odpověď a upevni si znalosti.</p></div>
+    <div class="progress"><div class="progress-head"><span>Tvůj postup</span><strong id="percent">0 %</strong></div><div class="track"><div id="bar"></div></div><small id="progress-label"></small></div>
+  </section>
+  <div id="workspace"></div>
+  <footer>Studijní materiál podle přednášek a existujících dermatologických karet. Léčebné údaje slouží k výuce.</footer>
+</main>
+</div>
+<dialog id="modal"><div class="dialog-head"><h2 id="modal-title"></h2><button id="close" class="outline" aria-label="Zavřít">✕</button></div><div id="modal-body"></div></dialog>
+</body>
+</html>

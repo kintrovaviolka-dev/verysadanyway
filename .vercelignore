@@ -32,3 +32,7 @@ mikra/skripta_*.md
 .jules/
 .env*
 .venv/
+
+# Samostatný studijní modul dermatologie
+derma/studijni-modul/
+derma/prezentace_prednasky/
