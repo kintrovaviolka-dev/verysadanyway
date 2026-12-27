@@ -5,6 +5,7 @@ const crypto = require('crypto');
 const { GoogleGenAI, Type } = require('@google/genai');
 const { CASES } = require('./cases');
 const { createPatientRouter, privateGuard } = require('./private-patient/runtime.cjs');
+const podcastRouter = require('./api/podcast');
 
 // --- LOAD ENVIRONMENT VARIABLES ---
 // Load environment variables natively in Node.js (v20.12+)
@@ -26,6 +27,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '64kb' }));
 app.use(privateGuard);
 app.use('/api/patient', createPatientRouter({ getClient: getGeminiClient }));
+app.use('/temp-audio', express.static(path.join(__dirname, 'temp-audio')));
+app.use('/api', podcastRouter);
 
 // Clinical portal is served by Vite or its dist build below, never stale root assets.
 

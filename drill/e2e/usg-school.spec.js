@@ -276,3 +276,151 @@ test('unavailable clipboard and QR library expose a usable direct link', async (
   await expect(page.locator('#copyStatus')).toContainText('Kopírování není dostupné');
   await expect(page.locator('#probeDirectUrlText')).toHaveAttribute('href', /probe\.html\?room=usg-/);
 });
+
+test('B-mode is grayscale with textured walls and dark blood and fluid', async ({ page }) => {
+  await openStation(page);
+  const results = await page.evaluate(() => {
+    engine.isFrozen = true;
+    return ['physiological', 'pericardial_effusion'].map((activeCase) => {
+      engine.activeCase = activeCase;
+      engine.drawBMode(engine.startTime + 40);
+      const size = engine.bModeSize;
+      const source = engine.echoCtx.getImageData(0, 0, size, size).data;
+      const image = engine.bModeImage.data;
+      const tissue = [], fluid = [];
+      const levels = new Set();
+      let coloredPixels = 0;
+      for (let y = 80; y < 340; y++) {
+        for (let x = 30; x < size - 30; x++) {
+          const i = y * size + x;
+          if (engine.sensitivity[i] < 0.45) continue;
+          const p = i * 4, value = image[p];
+          if (value !== image[p + 1] || value !== image[p + 2]) coloredPixels++;
+          if (source[p] > 100) { tissue.push(value); levels.add(value); }
+          if (source[p] <= 6) fluid.push(value);
+        }
+      }
+      const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
+      return {
+        coloredPixels, tissuePixels: tissue.length, fluidPixels: fluid.length,
+        tissueMean: mean(tissue), fluidMean: mean(fluid), levels: levels.size
+      };
+    });
+  });
+  for (const result of results) {
+    expect(result.coloredPixels).toBe(0);
+    expect(result.tissuePixels).toBeGreaterThan(1000);
+    expect(result.fluidPixels).toBeGreaterThan(5000);
+    expect(result.tissueMean).toBeGreaterThan(result.fluidMean * 5);
+    expect(result.fluidMean).toBeLessThan(18);
+    expect(result.levels).toBeGreaterThan(60);
+  }
+  expect(results[1].fluidPixels).toBeGreaterThan(results[0].fluidPixels * 1.3);
+});
+
+test('gain changes a frozen image monotonically without regenerating scatterers', async ({ page }) => {
+  await openStation(page);
+  const result = await page.evaluate(() => {
+    engine.isFrozen = true;
+    const time = engine.startTime + 40;
+    const scatterers = engine.speckle;
+    const original = engine.drawEchocardiogram.bind(engine);
+    let calls = 0;
+    engine.drawEchocardiogram = (...args) => { calls++; return original(...args); };
+    const images = [0.5, 1, 1.6].map((gain) => {
+      engine.gain = gain;
+      engine.drawBMode(time);
+      return new Uint8ClampedArray(engine.bModeImage.data);
+    });
+    const cached = engine.bModeCanvas.toDataURL();
+    engine.drawBMode(time);
+    let decreasing = 0, increased = 0;
+    for (let p = 0; p < images[0].length; p += 4) {
+      if (images[0][p] > images[1][p] || images[1][p] > images[2][p]) decreasing++;
+      if (images[2][p] > images[0][p] + 10) increased++;
+    }
+    return { decreasing, increased, calls, sameScatterers: engine.speckle === scatterers, cached: cached === engine.bModeCanvas.toDataURL() };
+  });
+  expect(result.decreasing).toBe(0);
+  expect(result.increased).toBeGreaterThan(10000);
+  expect(result.calls).toBe(3);
+  expect(result.sameScatterers).toBe(true);
+  expect(result.cached).toBe(true);
+});
+
+test('cardiac motion is continuous, periodic and separates ejection from filling', async ({ page }) => {
+  await openStation(page);
+  const result = await page.evaluate(() => {
+    const phaseAt = (phase) => engine.getCardiacPhase(engine.startTime + phase * engine.cycleDuration);
+    const keys = ['lvContraction', 'mvOpen', 'avOpen', 'rvCollapse'];
+    let maxJump = 0, overlap = 0, outOfRange = 0;
+    for (let i = 0; i < 10000; i++) {
+      const current = phaseAt(i / 10000), next = phaseAt((i + 1) / 10000);
+      for (const key of keys) {
+        maxJump = Math.max(maxJump, Math.abs(next[key] - current[key]));
+        if (current[key] < 0 || current[key] > 1.00001) outOfRange++;
+      }
+      if (current.avOpen > 0.1 && current.mvOpen > 0.1) overlap++;
+    }
+    return { maxJump, overlap, outOfRange, endSystole: phaseAt(0.55), earlyFilling: phaseAt(0.70), endDiastole: phaseAt(0.2) };
+  });
+  expect(result.maxJump).toBeLessThan(0.005);
+  expect(result.overlap).toBe(0);
+  expect(result.outOfRange).toBe(0);
+  expect(result.endSystole.lvContraction).toBeCloseTo(1);
+  expect(result.endDiastole.lvContraction).toBeCloseTo(0);
+  expect(result.earlyFilling.mvOpen).toBeGreaterThan(0.9);
+});
+
+test('effusion RV indentation is phase-dependent and image memory stays bounded on resize', async ({ page }) => {
+  await openStation(page);
+  const result = await page.evaluate(() => {
+    engine.isFrozen = true;
+    engine.activeCase = 'pericardial_effusion';
+    const rvArea = (phase) => {
+      engine.drawEchocardiogram(engine.echoCtx, engine.startTime + phase * engine.cycleDuration);
+      const pixels = engine.echoCtx.getImageData(130, 118, 110, 62).data;
+      // RV blood has reflectivity 6, distinct from fluid (3) outside the free wall.
+      let count = 0;
+      for (let p = 0; p < pixels.length; p += 4) if (pixels[p] === 6) count++;
+      return count;
+    };
+    const relaxed = rvArea(0.5), indented = rvArea(0.64);
+    engine.drawBMode(engine.startTime + 40);
+    return { relaxed, indented, size: engine.bModeCanvas.width, length: engine.bModeImage.data.length };
+  });
+  expect(result.relaxed).toBeGreaterThan(500);
+  expect(result.indented).toBeLessThan(result.relaxed * 0.75);
+  await page.setViewportSize({ width: 2560, height: 1440 });
+  expect(await page.evaluate(() => engine.bModeImage.data.length)).toBe(result.length);
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect(await page.evaluate(() => engine.bModeCanvas.width)).toBe(result.size);
+  expect(result.size).toBe(448);
+});
+
+test('depth attenuation and off-axis dropout reduce echoes without coloring them', async ({ page }) => {
+  await openStation(page);
+  const result = await page.evaluate(() => {
+    engine.isFrozen = true;
+    // Uniform reflectivity isolates image formation from anatomical differences.
+    engine.drawEchocardiogram = (ctx) => {
+      ctx.fillStyle = '#808080';
+      ctx.fillRect(0, 0, engine.bModeSize, engine.bModeSize);
+    };
+    engine.lastImageKey = '';
+    const mean = (x, y, w, h) => {
+      const data = engine.bModeCtx.getImageData(x, y, w, h).data;
+      let sum = 0;
+      for (let p = 0; p < data.length; p += 4) sum += data[p];
+      return sum / (w * h);
+    };
+    engine.drawBMode(engine.startTime);
+    const near = mean(195, 70, 58, 40), far = mean(195, 310, 58, 40);
+    const onAxis = mean(160, 170, 128, 80);
+    engine.currentOrientation.pitch = 30;
+    engine.drawBMode(engine.startTime);
+    return { near, far, onAxis, offAxis: mean(160, 170, 128, 80) };
+  });
+  expect(result.far).toBeLessThan(result.near * 0.9);
+  expect(result.offAxis).toBeLessThan(result.onAxis * 0.65);
+});

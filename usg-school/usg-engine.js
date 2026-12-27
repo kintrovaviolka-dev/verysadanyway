@@ -1,6 +1,6 @@
 /**
  * USG School - Core Real-Time Echocardiography Engine
- * Procedural & Cine-Loop Engine for PLAX view with dynamic degradation & pathology simulation
+ * Procedural PLAX teaching model with a bounded-resolution B-mode image pipeline.
  */
 
 class UsgEngine {
@@ -42,8 +42,7 @@ class UsgEngine {
       this.resizeObserver.observe(canvas);
     });
 
-    // Generate static speckle noise pattern for performance
-    this.initSpeckleTexture();
+    this.initBMode();
 
     // Start render loop
     this.render = this.render.bind(this);
@@ -63,22 +62,53 @@ class UsgEngine {
     this.ecgHeight = this.ecgCanvas.clientHeight;
   }
 
-  initSpeckleTexture() {
-    this.speckleCanvas = document.createElement('canvas');
-    this.speckleCanvas.width = 256;
-    this.speckleCanvas.height = 256;
-    const sCtx = this.speckleCanvas.getContext('2d');
-    const imgData = sCtx.createImageData(256, 256);
-    const data = imgData.data;
+  initBMode() {
+    // Keep acoustic resolution independent of viewport size and device pixel ratio.
+    this.bModeSize = 448;
+    this.echoCanvas = document.createElement('canvas');
+    this.echoCanvas.width = this.echoCanvas.height = this.bModeSize;
+    this.echoCtx = this.echoCanvas.getContext('2d', { willReadFrequently: true });
+    this.bModeCanvas = document.createElement('canvas');
+    this.bModeCanvas.width = this.bModeCanvas.height = this.bModeSize;
+    this.bModeCtx = this.bModeCanvas.getContext('2d');
+    this.bModeImage = this.bModeCtx.createImageData(this.bModeSize, this.bModeSize);
+    this.speckle = new Float32Array(this.bModeSize ** 2);
+    this.temporalNoise = new Float32Array(this.speckle.length);
+    this.sensitivity = new Float32Array(this.speckle.length);
+    this.tissueVariation = new Float32Array(this.speckle.length);
+    this.spread = new Float32Array(this.speckle.length);
+    this.lastImageKey = '';
 
-    for (let i = 0; i < data.length; i += 4) {
-      const val = Math.random() < 0.25 ? Math.floor(Math.random() * 80 + 30) : 0;
-      data[i] = val;
-      data[i + 1] = val;
-      data[i + 2] = val;
-      data[i + 3] = val > 0 ? 90 : 0;
+    // Fixed scatterers avoid flickering white noise and make frozen frames repeatable.
+    let seed = 173;
+    const random = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return (seed + 1) / 4294967297;
+    };
+    const raw = new Float32Array(this.speckle.length);
+    for (let i = 0; i < raw.length; i++) raw[i] = Math.sqrt(-2 * Math.log(random()));
+    const coarseNoise = (x, y) => {
+      const ix = Math.floor(x), iy = Math.floor(y);
+      const fx = x - ix, fy = y - iy;
+      const a = raw[iy * this.bModeSize + ix] * (1 - fx) + raw[iy * this.bModeSize + ix + 1] * fx;
+      const b = raw[(iy + 1) * this.bModeSize + ix] * (1 - fx) + raw[(iy + 1) * this.bModeSize + ix + 1] * fx;
+      return a * (1 - fy) + b * fy;
+    };
+    for (let y = 0; y < this.bModeSize; y++) {
+      for (let x = 0; x < this.bModeSize; x++) {
+        const i = y * this.bModeSize + x;
+        const left = y * this.bModeSize + Math.max(0, x - 1);
+        const above = Math.max(0, y - 1) * this.bModeSize + x;
+        this.speckle[i] = (raw[i] * 0.55 + raw[left] * 0.3 + raw[above] * 0.15) / 1.25;
+        this.temporalNoise[i] = random() - 0.5;
+        this.tissueVariation[i] = 0.2 + coarseNoise(x / 12, y / 8) * 0.65;
+        const depth = Math.hypot(x - 224, y - 8) / 368;
+        const angle = Math.atan2(x - 224, y - 8);
+        const edge = Math.max(0, Math.min(1, (0.594 - Math.abs(angle)) / 0.05));
+        const scanline = 0.96 + 0.04 * Math.cos(angle * 260);
+        this.sensitivity[i] = edge * scanline * (1 - Math.min(1, depth) * 0.48);
+      }
     }
-    sCtx.putImageData(imgData, 0, 0);
   }
 
   setProbeData(data) {
@@ -128,49 +158,22 @@ class UsgEngine {
     }
   }
 
-  // -------------------------------------------------------------
-  // Cardiac Cycle Math (0.0 to 1.0)
-  // 0.0 - 0.35 = Systole (Ventricular contraction, AV open, MV closed)
-  // 0.35 - 0.70 = Early Diastole (Rapid filling, MV E-wave peak open)
-  // 0.70 - 0.85 = Diastasis (MV half open)
-  // 0.85 - 1.0 = Late Diastole (Atrial kick, MV A-wave open, AV closed)
-  // -------------------------------------------------------------
   getCardiacPhase(time) {
-    const elapsed = (time - this.startTime) % this.cycleDuration;
-    const phase = elapsed / this.cycleDuration;
-
-    let systoleProgress = 0;
-    let mvOpen = 0; // 0 (closed) to 1 (fully open)
-    let avOpen = 0; // 0 (closed) to 1 (fully open)
-    let lvContraction = 0; // 0 (EDV) to 1 (ESV)
-
-    if (phase < 0.35) {
-      // Systole
-      const p = phase / 0.35;
-      systoleProgress = Math.sin(p * Math.PI);
-      lvContraction = Math.sin(p * Math.PI);
-      avOpen = Math.sin(p * Math.PI);
-      mvOpen = 0;
-    } else if (phase < 0.65) {
-      // Early Diastole (E-Wave)
-      const p = (phase - 0.35) / 0.30;
-      mvOpen = Math.sin(p * Math.PI) * 1.0; // Peak E-wave
-      avOpen = 0;
-      lvContraction = (1 - p) * 0.2;
-    } else if (phase < 0.80) {
-      // Diastasis
-      mvOpen = 0.2;
-      avOpen = 0;
-      lvContraction = 0;
-    } else {
-      // Late Diastole (A-Wave - Atrial Kick)
-      const p = (phase - 0.80) / 0.20;
-      mvOpen = Math.sin(p * Math.PI) * 0.65; // A-wave peak
-      avOpen = 0;
-      lvContraction = 0;
-    }
-
-    return { phase, lvContraction, mvOpen, avOpen };
+    const phase = (((time - this.startTime) / this.cycleDuration) % 1 + 1) % 1;
+    const smooth = (start, end) => {
+      const p = Math.max(0, Math.min(1, (phase - start) / (end - start)));
+      return p * p * (3 - 2 * p);
+    };
+    const pulse = (start, end) => {
+      const p = Math.max(0, Math.min(1, (phase - start) / (end - start)));
+      return Math.sin(p * Math.PI) ** 2;
+    };
+    // Mechanical systole follows the QRS; filling and wall motion remain continuous.
+    const lvContraction = smooth(0.22, 0.55) * (1 - smooth(0.56, 0.84));
+    const avOpen = pulse(0.26, 0.52);
+    const mvOpen = 0.12 * (1 - smooth(0.16, 0.22) + smooth(0.60, 0.65))
+      + 0.88 * pulse(0.60, 0.80) + 0.5 * pulse(0.86, 0.99);
+    return { phase, lvContraction, mvOpen, avOpen, rvCollapse: pulse(0.56, 0.72) };
   }
 
   // Render Loop
@@ -197,15 +200,15 @@ class UsgEngine {
     ctx.moveTo(apexX, apexY);
     ctx.arc(apexX, apexY, sectorRadius, Math.PI / 2 - sectorAngle / 2, Math.PI / 2 + sectorAngle / 2);
     ctx.closePath();
-    ctx.fillStyle = '#010308';
+    ctx.fillStyle = '#030303';
     ctx.fill();
     ctx.clip(); // Clip everything to the acoustic cone
 
-    // 2. Draw Cardiac Structures inside Sector
-    this.drawEchocardiogram(ctx, apexX, apexY, sectorRadius, simTime);
-
-    // 3. Draw Scanlines & Acoustic Artifacts
-    this.drawAcousticNoiseAndArtifacts(ctx, apexX, apexY, sectorRadius);
+    this.drawBMode(simTime);
+    const imageScale = sectorRadius / 368;
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(this.bModeCanvas, apexX - 224 * imageScale, apexY - 8 * imageScale,
+      this.bModeSize * imageScale, this.bModeSize * imageScale);
 
     ctx.restore();
 
@@ -223,267 +226,210 @@ class UsgEngine {
     requestAnimationFrame(this.render);
   }
 
-  // Draw Anatomical Structures for PLAX
-  drawEchocardiogram(ctx, apexX, apexY, radius, time) {
-    const cardiac = this.getCardiacPhase(time);
-    const pitch = this.currentOrientation.pitch;
-    const roll = this.currentOrientation.roll;
-    const yaw = this.currentOrientation.yaw;
-
-    // Off-axis transformations based on probe orientation
-    const fanningShiftY = pitch * 3.5;
-    const rockingShiftX = yaw * 3.0;
-    const foreshortening = Math.cos((roll * Math.PI) / 180);
-
-    // Center anchor for heart within acoustic beam
-    const cx = apexX + rockingShiftX;
-    const cy = apexY + radius * 0.52 + fanningShiftY;
-    const scale = (radius / 550) * Math.max(0.65, foreshortening);
-
-    // Pathology Effect: Swinging Heart in Pericardial Effusion
-    let swingX = 0;
-    let swingY = 0;
-    if (this.activeCase === 'pericardial_effusion') {
-      const swingAngle = (time / this.cycleDuration) * Math.PI * 2;
-      swingX = Math.sin(swingAngle) * 16 * scale;
-      swingY = Math.cos(swingAngle) * 8 * scale;
+  drawBMode(time) {
+    const frame = Math.max(0, Math.floor((time - this.startTime) * 30 / 1000));
+    const { pitch, roll, yaw } = this.currentOrientation;
+    const key = [frame, this.gain, this.activeCase, pitch.toFixed(2), roll.toFixed(2), yaw.toFixed(2)].join(':');
+    if (key === this.lastImageKey) return;
+    this.lastImageKey = key;
+    this.drawEchocardiogram(this.echoCtx, this.startTime + frame * 1000 / 30);
+    const size = this.bModeSize;
+    const source = this.echoCtx.getImageData(0, 0, size, size).data;
+    const output = this.bModeImage.data;
+    const temporal = Math.sin(frame * 0.19) * 0.16;
+    const deviation = Math.hypot(pitch, roll, yaw);
+    const dropout = 1 - Math.min(0.85, Math.max(0, deviation - 14) * 0.045);
+    // Lateral resolution is coarser than axial resolution.
+    for (let y = 0; y < size; y++) {
+      for (let x = 2; x < size - 2; x++) {
+        const i = y * size + x;
+        const p = i * 4;
+        this.spread[i] = source[p] * 0.4 + (source[p - 4] + source[p + 4]) * 0.22
+          + (source[p - 8] + source[p + 8]) * 0.08;
+      }
     }
-
-    ctx.save();
-    ctx.translate(cx + swingX, cy + swingY);
-    ctx.scale(scale, scale);
-
-    // Rotate heart slightly to match standard clinical PLAX orientation (~30 deg)
-    ctx.rotate((32 * Math.PI) / 180);
-
-    // ==========================================
-    // 0. PERICARDIAL EFFUSION (Anechoic Fluid Layer)
-    // ==========================================
-    if (this.activeCase === 'pericardial_effusion') {
-      // Large jet-black fluid space anterior and posterior
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 190, 140, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#000000'; // Pure anechoic black
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#223344'; // Bright hyperechoic fibrous pericardium border
-      ctx.stroke();
-      ctx.restore();
+    for (let y = 1; y < size - 1; y++) {
+      for (let x = 2; x < size - 2; x++) {
+        const i = y * size + x;
+        const p = i * 4;
+        // A short point-spread kernel softens interfaces without CSS filter support.
+        const echo = this.spread[i] * 0.56 + (this.spread[i - size] + this.spread[i + size]) * 0.22;
+        const scatter = Math.max(0.1, this.speckle[i] + this.temporalNoise[i] * temporal);
+        const signal = echo * scatter * this.tissueVariation[i] * this.sensitivity[i] * this.gain * dropout;
+        // Soft compression preserves bright interfaces without clipped white areas.
+        const value = 255 * signal / (signal + 105);
+        output[p] = output[p + 1] = output[p + 2] = value;
+        output[p + 3] = 255;
+      }
     }
-
-    // ==========================================
-    // 1. MYOCARDIUM & WALLS (IVS, LV, Posterior Wall)
-    // ==========================================
-    const contract = cardiac.lvContraction;
-    const ivsThickness = 18 + contract * 6; // Thickens in systole
-    const pwThickness = 16 + contract * 5;
-    const lvCavityWidth = 65 - contract * 22; // LV shrinks in systole (EF ~65%)
-    const lvLength = 130 - contract * 10;
-
-    // Tissue fill gradient (Echogenic speckle gradient)
-    const tissueGrad = ctx.createRadialGradient(0, 0, 20, 0, 0, 160);
-    tissueGrad.addColorStop(0, `rgba(180, 200, 220, ${0.4 * this.gain})`);
-    tissueGrad.addColorStop(0.7, `rgba(140, 160, 190, ${0.7 * this.gain})`);
-    tissueGrad.addColorStop(1, `rgba(200, 225, 255, ${0.9 * this.gain})`);
-
-    // Interventricular Septum (IVS)
-    ctx.beginPath();
-    ctx.moveTo(-lvLength, -ivsThickness / 2);
-    ctx.quadraticCurveTo(-lvLength * 0.4, -ivsThickness - 10, 30, -ivsThickness - 14);
-    ctx.lineTo(30, -14);
-    ctx.quadraticCurveTo(-lvLength * 0.4, -ivsThickness / 2, -lvLength, -ivsThickness / 2);
-    ctx.fillStyle = tissueGrad;
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = `rgba(230, 245, 255, ${0.8 * this.gain})`;
-    ctx.stroke();
-
-    // Posterior Wall (PW)
-    ctx.beginPath();
-    ctx.moveTo(-lvLength, lvCavityWidth);
-    ctx.quadraticCurveTo(-lvLength * 0.4, lvCavityWidth + pwThickness + 5, 20, lvCavityWidth + pwThickness);
-    ctx.lineTo(20, lvCavityWidth);
-    ctx.quadraticCurveTo(-lvLength * 0.4, lvCavityWidth, -lvLength, lvCavityWidth);
-    ctx.fillStyle = tissueGrad;
-    ctx.fill();
-    ctx.stroke();
-
-    // LV Apex (Connecting IVS and PW)
-    ctx.beginPath();
-    ctx.arc(-lvLength, lvCavityWidth / 2, lvCavityWidth / 2 + pwThickness / 2, Math.PI / 2, (3 * Math.PI) / 2);
-    ctx.fillStyle = tissueGrad;
-    ctx.fill();
-    ctx.stroke();
-
-    // LV Cavity (Anechoic Chamber - Black Blood)
-    ctx.beginPath();
-    ctx.moveTo(-lvLength + 5, lvCavityWidth / 2);
-    ctx.quadraticCurveTo(-lvLength * 0.5, -5, 25, -12);
-    ctx.lineTo(20, lvCavityWidth);
-    ctx.quadraticCurveTo(-lvLength * 0.5, lvCavityWidth, -lvLength + 5, lvCavityWidth / 2);
-    ctx.fillStyle = '#000206';
-    ctx.fill();
-
-    // ==========================================
-    // 2. RIGHT VENTRICLE (RV - Anterior Chamber)
-    // ==========================================
-    ctx.beginPath();
-    ctx.moveTo(-lvLength * 0.8, -ivsThickness - 16);
-    ctx.quadraticCurveTo(-lvLength * 0.3, -ivsThickness - 45, 40, -ivsThickness - 30);
-    ctx.lineTo(30, -ivsThickness - 14);
-    ctx.quadraticCurveTo(-lvLength * 0.4, -ivsThickness - 10, -lvLength * 0.8, -ivsThickness - 16);
-    
-    // In Tamponade: RV free wall collapses in diastole!
-    if (this.activeCase === 'pericardial_effusion' && cardiac.lvContraction < 0.3) {
-      ctx.fillStyle = '#000206'; // collapsed cavity
-    } else {
-      ctx.fillStyle = '#000206';
-    }
-    ctx.fill();
-    ctx.strokeStyle = `rgba(180, 205, 230, ${0.7 * this.gain})`;
-    ctx.stroke();
-
-    // ==========================================
-    // 3. AORTIC ROOT & AORTIC VALVE (AV)
-    // ==========================================
-    const aoX = 30;
-    const aoY = -14;
-    const aoWidth = 42;
-    const aoHeight = 36;
-
-    // Aortic Root Tube
-    ctx.beginPath();
-    ctx.moveTo(aoX, aoY);
-    ctx.lineTo(aoX + aoWidth, aoY - 12);
-    ctx.lineTo(aoX + aoWidth, aoY + aoHeight - 12);
-    ctx.lineTo(aoX, aoY + aoHeight);
-    ctx.closePath();
-    ctx.fillStyle = '#000206';
-    ctx.fill();
-    ctx.strokeStyle = `rgba(220, 240, 255, ${0.85 * this.gain})`;
-    ctx.stroke();
-
-    // Aortic Valve Leaflets (Cusps)
-    const avSeparation = cardiac.avOpen * 14;
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = `rgba(255, 255, 255, ${0.95 * this.gain})`;
-
-    // Right Coronary Cusp (RCC)
-    ctx.beginPath();
-    ctx.moveTo(aoX + 2, aoY + 2);
-    ctx.lineTo(aoX + 18, aoY + 8 - avSeparation);
-    ctx.stroke();
-
-    // Non-Coronary Cusp (NCC)
-    ctx.beginPath();
-    ctx.moveTo(aoX + 2, aoY + aoHeight - 2);
-    ctx.lineTo(aoX + 18, aoY + aoHeight - 8 + avSeparation);
-    ctx.stroke();
-
-    // ==========================================
-    // 4. LEFT ATRIUM (LA)
-    // ==========================================
-    ctx.beginPath();
-    ctx.moveTo(aoX, aoY + aoHeight);
-    ctx.quadraticCurveTo(aoX + 50, aoY + aoHeight + 20, aoX + 35, aoY + aoHeight + 65);
-    ctx.quadraticCurveTo(aoX - 20, aoY + aoHeight + 60, 20, lvCavityWidth);
-    ctx.fillStyle = '#000206';
-    ctx.fill();
-    ctx.strokeStyle = `rgba(180, 210, 240, ${0.75 * this.gain})`;
-    ctx.stroke();
-
-    // ==========================================
-    // 5. MITRAL VALVE (MV - AML & PML Leaflets)
-    // ==========================================
-    const mvBaseX = 15;
-    const mvBaseY = 0;
-    const amlLength = 34;
-    const pmlLength = 16;
-    const mvOpening = cardiac.mvOpen; // 0 to 1
-
-    ctx.lineWidth = 2.8;
-    ctx.strokeStyle = `rgba(255, 255, 255, ${0.95 * this.gain})`;
-
-    // Anterior Mitral Leaflet (AML - long, sweeps towards IVS)
-    const amlAngle = -0.2 + mvOpening * 0.85; // Flips open towards IVS (E-point)
-    const amlEndX = mvBaseX - Math.cos(amlAngle) * amlLength;
-    const amlEndY = mvBaseY + Math.sin(amlAngle) * amlLength + mvOpening * 12;
-
-    ctx.beginPath();
-    ctx.moveTo(mvBaseX, mvBaseY);
-    ctx.quadraticCurveTo(mvBaseX - 15, mvBaseY + 5, amlEndX, amlEndY);
-    ctx.stroke();
-
-    // Posterior Mitral Leaflet (PML - short, moves towards posterior wall)
-    const pmlAngle = 0.4 - mvOpening * 0.6;
-    const pmlEndX = mvBaseX - Math.cos(pmlAngle) * pmlLength;
-    const pmlEndY = lvCavityWidth - 5 + Math.sin(pmlAngle) * pmlLength;
-
-    ctx.beginPath();
-    ctx.moveTo(mvBaseX + 5, lvCavityWidth - 2);
-    ctx.quadraticCurveTo(mvBaseX - 5, lvCavityWidth - 10, pmlEndX, pmlEndY);
-    ctx.stroke();
-
-    // Chordae Tendineae & Papillary Muscle
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = `rgba(200, 220, 245, ${0.45 * this.gain})`;
-    ctx.beginPath();
-    ctx.moveTo(amlEndX, amlEndY);
-    ctx.lineTo(-40, lvCavityWidth - 15);
-    ctx.moveTo(pmlEndX, pmlEndY);
-    ctx.lineTo(-40, lvCavityWidth - 15);
-    ctx.stroke();
-
-    ctx.restore();
+    this.bModeCtx.putImageData(this.bModeImage, 0, 0);
   }
 
-  // Draw Speckle Noise, Scanlines & Angular Dropout
-  drawAcousticNoiseAndArtifacts(ctx, apexX, apexY, radius) {
-    // 1. Apply Speckle Texture
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = 0.22 * this.gain;
-    ctx.drawImage(this.speckleCanvas, apexX - radius, apexY, radius * 2, radius);
-    ctx.restore();
-
-    // 2. Scanline Geometry / CRT Ultrasound Sector Lines
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.02)';
-    ctx.lineWidth = 1;
-    const numLines = 64;
-    const startA = Math.PI / 2 - 0.55;
-    const endA = Math.PI / 2 + 0.55;
-    for (let i = 0; i <= numLines; i++) {
-      const a = startA + (i / numLines) * (endA - startA);
+  drawEchocardiogram(ctx, time) {
+    const size = this.bModeSize;
+    const cardiac = this.getCardiacPhase(time);
+    const effusion = this.activeCase === 'pericardial_effusion';
+    const { pitch, roll, yaw } = this.currentOrientation;
+    const background = ctx.createLinearGradient(0, 0, 0, size);
+    background.addColorStop(0, '#484848');
+    background.addColorStop(0.3, '#202020');
+    background.addColorStop(1, '#303030');
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, size, size);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#888888';
+    for (const depth of [35, 49]) {
       ctx.beginPath();
-      ctx.moveTo(apexX, apexY);
-      ctx.lineTo(apexX + Math.cos(a) * radius, apexY + Math.sin(a) * radius);
+      ctx.ellipse(224, 8, depth * 1.25, depth, 0, 0, Math.PI);
       ctx.stroke();
     }
-    ctx.restore();
 
-    // 3. Acoustic Dropout on Extreme Tilt (>18 deg)
-    const deviation = Math.sqrt(
-      this.currentOrientation.pitch ** 2 +
-      this.currentOrientation.roll ** 2 +
-      this.currentOrientation.yaw ** 2
-    );
+    ctx.save();
+    ctx.translate(215 + yaw * 1.4, 214 + pitch * 1.7);
+    ctx.rotate(-0.15);
+    ctx.scale(Math.max(0.65, Math.cos(roll * Math.PI / 180)), 1);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
-    if (deviation > 14) {
-      const shadowAlpha = Math.min(0.85, (deviation - 14) * 0.05);
-      ctx.save();
-      ctx.fillStyle = `rgba(2, 4, 8, ${shadowAlpha})`;
-      ctx.fillRect(0, 0, this.width, this.height);
-      ctx.restore();
+    // The pericardial envelope stays outside the moving heart.
+    ctx.beginPath();
+    ctx.moveTo(-190, 10);
+    ctx.bezierCurveTo(-181, -140, -15, -158, 85, -84);
+    ctx.bezierCurveTo(159, -50, 161, 85, 85, 118);
+    ctx.bezierCurveTo(-15, 134, -176, 100, -190, 10);
+    ctx.closePath();
+    ctx.fillStyle = effusion ? '#030303' : '#282828';
+    ctx.fill();
+    if (effusion) {
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#c6c6c6';
+      ctx.stroke();
     }
+    // Descending aorta is posterior to the pericardium, not inside the fluid layer.
+    ctx.beginPath();
+    ctx.ellipse(96, 136, 14, 10, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#080808';
+    ctx.fill();
+    ctx.strokeStyle = '#999999';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    if (effusion) {
+      ctx.translate(Math.sin(cardiac.phase * Math.PI * 2) * 7, Math.cos(cardiac.phase * Math.PI * 2) * 4);
+    }
+
+    const contraction = cardiac.lvContraction;
+    const top = -27 + contraction * 12;
+    const bottom = 44 - contraction * 14;
+    const tip = -158 + contraction * 10;
+    const middle = (top + bottom) / 2;
+
+    // RV free wall moves inward in early diastole in the effusion scenario.
+    const collapse = effusion ? cardiac.rvCollapse * 36 : 0;
+    ctx.beginPath();
+    ctx.moveTo(-140, -41);
+    ctx.bezierCurveTo(-112, -104 + collapse, -25, -107 + collapse, 38, -53);
+    ctx.quadraticCurveTo(-45, -43, -140, -41);
+    ctx.fillStyle = '#060606';
+    ctx.fill();
+    ctx.strokeStyle = '#858585';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    const muscle = ctx.createLinearGradient(0, -52, 0, 77);
+    muscle.addColorStop(0, '#a8a8a8');
+    muscle.addColorStop(0.5, '#707070');
+    muscle.addColorStop(1, '#bebebe');
+    ctx.beginPath();
+    ctx.moveTo(-178, 11);
+    ctx.bezierCurveTo(-159, -54, -48, -55, 24, -40);
+    ctx.quadraticCurveTo(49, -27, 42, 22);
+    ctx.lineTo(28, 60);
+    ctx.bezierCurveTo(-52, 76, -154, 72, -178, 11);
+    ctx.fillStyle = muscle;
+    ctx.fill();
+
+    // LV and LA communicate through the mitral opening, not a polygon edge.
+    ctx.beginPath();
+    ctx.moveTo(tip, middle);
+    ctx.bezierCurveTo(-140, top - 13, -51, top - 11, 21, top);
+    ctx.lineTo(39, 5);
+    ctx.bezierCurveTo(90, 0, 132, 18, 119, 62);
+    ctx.bezierCurveTo(109, 96, 55, 97, 24, bottom);
+    ctx.bezierCurveTo(-46, bottom + 10, -134, bottom + 16, tip, middle);
+    ctx.fillStyle = '#050505';
+    ctx.fill();
+    ctx.strokeStyle = '#8d8d8d';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // LV outflow tract and open-ended aortic root.
+    ctx.beginPath();
+    ctx.moveTo(14, top);
+    ctx.bezierCurveTo(45, -40, 80, -39, 114, -27);
+    ctx.lineTo(114, 4);
+    ctx.bezierCurveTo(82, -6, 53, -7, 27, 15);
+    ctx.closePath();
+    ctx.fillStyle = '#060606';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(14, top);
+    ctx.bezierCurveTo(45, -40, 80, -39, 114, -27);
+    ctx.moveTo(39, 6);
+    ctx.bezierCurveTo(68, -7, 91, -3, 114, 4);
+    ctx.strokeStyle = '#cfcfcf';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    const separation = cardiac.avOpen * 12;
+    ctx.beginPath();
+    ctx.moveTo(58, -34);
+    ctx.quadraticCurveTo(67, -24, 75, -18 - separation);
+    ctx.moveTo(58, -3);
+    ctx.quadraticCurveTo(67, -13, 75, -18 + separation);
+    ctx.strokeStyle = '#f2f2f2';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    const anteriorX = -5 - 24 * cardiac.mvOpen;
+    const anteriorY = middle - (middle - top - 5) * cardiac.mvOpen;
+    const posteriorX = -5 - 5 * cardiac.mvOpen;
+    const posteriorY = middle + (bottom - middle - 7) * cardiac.mvOpen;
+    ctx.beginPath();
+    ctx.moveTo(21, top);
+    ctx.quadraticCurveTo(3, top + 6, anteriorX, anteriorY);
+    ctx.moveTo(24, bottom);
+    ctx.quadraticCurveTo(7, bottom - 5, posteriorX, posteriorY);
+    ctx.strokeStyle = '#ededed';
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(-64, bottom - 3, 9, 7, -0.35, 0, Math.PI * 2);
+    ctx.fillStyle = '#8d8d8d';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(anteriorX, anteriorY);
+    ctx.lineTo(-61, bottom - 7);
+    ctx.moveTo(posteriorX, posteriorY);
+    ctx.lineTo(-61, bottom - 7);
+    ctx.strokeStyle = '#636363';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-178, 11);
+    ctx.bezierCurveTo(-154, 72, -52, 76, 28, 60);
+    ctx.strokeStyle = '#dcdcdc';
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+    ctx.restore();
   }
 
   // Draw Sector Grid, Depth Ruler and Golden Index Marker
   drawSectorGridAndOverlays(ctx, apexX, apexY, radius, angle) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(0, 229, 255, 0.4)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(180, 180, 180, 0.3)';
+    ctx.lineWidth = 1;
 
     // Sector Arc Borders
     const startA = Math.PI / 2 - angle / 2;
