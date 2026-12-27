@@ -154,6 +154,18 @@ Echokardiografický trenažér je dostupný na `/usg-school/`. Jde o výukovou
 simulaci PLAX, nikoli nástroj pro diagnostiku. Rozložení se přizpůsobuje
 počítači, tabletu i telefonu a na malých displejích lze stránku posouvat.
 
+Obraz B-mode se generuje procedurálně: šedotónové tkáně a tmavé dutiny doplňuje
+prostorově korelovaná zrnitost, měkčí rozhraní a útlum do hloubky. Pohyb stěn
+a chlopní je plynulý; scénář výpotku přidává tmavý lem tekutiny, pohyb srdce
+v perikardiálním vaku a zjednodušené časně diastolické vchlípení stěny pravé
+komory. Jde o názornou syntetickou animaci, nikoli skutečný záznam vyšetření,
+validovaný anatomický model nebo fyzikální simulaci šíření ultrazvuku.
+
+Akustická vrstva používá pevný rastr 448 × 448 pixelů a časování 30 snímků/s,
+nezávisle na rozlišení displeje. Zrnitost se při zmrazení zastaví spolu s obrazem;
+jas lze upravit i ve zmrazeném snímku. Stejný stav znovu používá hotový rastr,
+aby vysoké rozlišení displeje nezvyšovalo náklady na výpočet tkáňové textury.
+
 - **Na tomto zařízení:** táhněte po obrazu myší nebo prstem, případně použijte
   posuvníky náklonu, rotace a vychýlení. Jas obrazu, zmrazení a scénáře
   jsou dostupné přímo na monitoru.
@@ -172,7 +184,8 @@ BroadcastChannel funguje pouze mezi kartami stejného původu v jednom
 prohlížeči, odděleně pro každou místnost. Když se nepodaří načíst QR
 knihovnu, zůstává k dispozici přímý odkaz; simulátor lze používat i bez telefonu.
 
-Testy rozložení a ovládání využívají existující Playwright runner v `drill/`:
+Testy rozložení, ovládání a vlastností obrazu (kontrast, zrnitost, gain,
+zmrazení a návaznost srdečního cyklu) využívají existující Playwright runner v `drill/`:
 
 ```bash
 npm --prefix drill ci

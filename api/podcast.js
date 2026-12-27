@@ -1,8 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const pdfParse = require('pdf-parse');
-const mammoth = require('mammoth');
 const path = require('path');
 const fs = require('fs');
 const { exec } = require('child_process');
@@ -109,12 +107,14 @@ async function extractText(file) {
   const ext = path.extname(file.originalname).toLowerCase();
   
   if (ext === '.pdf') {
+    const pdfParse = require('pdf-parse');
     const data = await pdfParse(file.buffer);
     if (data.numpages > 5) {
       throw new Error("Nahrané PDF má více než 5 stran. Zkraťte prosím dokument.");
     }
     return data.text;
   } else if (ext === '.docx') {
+    const mammoth = require('mammoth');
     const result = await mammoth.extractRawText({ buffer: file.buffer });
     const text = result.value;
     // Word limit for DOCX (approx 2500 words is ~5 pages)
