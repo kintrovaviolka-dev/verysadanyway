@@ -100,9 +100,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const studyEtiology = document.getElementById("study-etiology");
   const studyPathogenesis = document.getElementById("study-pathogenesis");
   const studyMacroscopy = document.getElementById("study-macroscopy");
+  const studyTreatment = document.getElementById("study-treatment");
+  const studyTreatmentCard = document.getElementById("study-treatment-card");
+  const studyMacroTreatmentGrid = document.getElementById("study-macro-treatment-grid");
   const studyMicroscopy = document.getElementById("study-microscopy");
+  const studyMicroscopyDetails = document.getElementById("study-microscopy-details");
   const studyClinical = document.getElementById("study-clinical");
+  const studyClinicalCard = document.getElementById("study-clinical-card");
   const leitnerBtns = document.querySelectorAll(".leitner-btn");
+
+  function formatRichText(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    const withBold = raw.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+    const withBreaks = withBold.replace(/\n/g, "<br>");
+    return DOMPurify.sanitize(withBreaks);
+  }
   
   // Kvízové elementy
   const quizContainer = document.getElementById("quiz-container");
@@ -193,7 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
                             q.section.toLowerCase().includes(activeSearchQuery) || 
                             q.keywords.some(k => k.toLowerCase().includes(activeSearchQuery)) ||
                             q.content.definition.toLowerCase().includes(activeSearchQuery) ||
-                            q.content.clinical.toLowerCase().includes(activeSearchQuery);
+                            q.content.clinical.toLowerCase().includes(activeSearchQuery) ||
+                            (q.content.treatment || "").toLowerCase().includes(activeSearchQuery);
       
       // Filtr podle oboru
       const matchesCategory = activeFilterCategory === "all" || q.category === activeFilterCategory;
@@ -265,12 +278,30 @@ document.addEventListener("DOMContentLoaded", () => {
     dialogTitle.textContent = activeQuestion.title;
     dialogSection.textContent = `${activeQuestion.semester === 1 ? "1. semestr" : "2. semestr · předběžně"} · ${activeQuestion.section}`;
     
-    studyDefinition.innerHTML = DOMPurify.sanitize(activeQuestion.content.definition);
-    studyEtiology.innerHTML = DOMPurify.sanitize(activeQuestion.content.etiology);
-    studyPathogenesis.innerHTML = DOMPurify.sanitize(activeQuestion.content.pathogenesis);
-    studyMacroscopy.innerHTML = DOMPurify.sanitize(activeQuestion.content.macroscopy);
-    studyMicroscopy.innerHTML = DOMPurify.sanitize(activeQuestion.content.microscopy);
-    studyClinical.innerHTML = DOMPurify.sanitize(activeQuestion.content.clinical);
+    studyDefinition.innerHTML = formatRichText(activeQuestion.content.definition);
+    studyEtiology.innerHTML = formatRichText(activeQuestion.content.etiology);
+    studyPathogenesis.innerHTML = formatRichText(activeQuestion.content.pathogenesis);
+    studyMacroscopy.innerHTML = formatRichText(activeQuestion.content.macroscopy);
+
+    const hasTreatment = Boolean(activeQuestion.content.treatment && activeQuestion.content.treatment.trim());
+    if (studyTreatment && studyTreatmentCard && studyMacroTreatmentGrid) {
+      studyTreatment.innerHTML = hasTreatment ? formatRichText(activeQuestion.content.treatment) : "";
+      studyTreatmentCard.style.display = hasTreatment ? "" : "none";
+      studyMacroTreatmentGrid.classList.toggle("single-col", !hasTreatment);
+    }
+
+    const hasClinical = Boolean(activeQuestion.content.clinical && activeQuestion.content.clinical.trim());
+    if (studyClinicalCard) {
+      studyClinicalCard.style.display = hasClinical ? "" : "none";
+    }
+    studyClinical.innerHTML = hasClinical ? formatRichText(activeQuestion.content.clinical) : "";
+
+    const hasMicroscopy = Boolean(activeQuestion.content.microscopy && activeQuestion.content.microscopy.trim());
+    if (studyMicroscopyDetails) {
+      studyMicroscopyDetails.style.display = hasMicroscopy ? "" : "none";
+      studyMicroscopyDetails.open = false;
+    }
+    studyMicroscopy.innerHTML = hasMicroscopy ? formatRichText(activeQuestion.content.microscopy) : "";
 
     // Vykreslení kvízu
     renderQuiz();

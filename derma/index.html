@@ -240,8 +240,8 @@
               </div>
             </div>
 
-            <!-- Nálezy / Obraz -->
-            <div class="study-two-cols">
+            <!-- Nálezy / Obraz a Léčba -->
+            <div class="study-two-cols" id="study-macro-treatment-grid">
               <!-- Makroskopický obraz / Klinika -->
               <div class="study-card highlight-macro">
                 <div class="card-subtitle">
@@ -251,21 +251,31 @@
                 <p id="study-macroscopy"></p>
               </div>
               
-              <!-- Histologický obraz / Mikroskopie -->
-              <div class="study-card highlight-micro">
+              <!-- Léčba a terapie -->
+              <div class="study-card highlight-treatment" id="study-treatment-card">
                 <div class="card-subtitle">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22a10 10 0 0 1 20 0H2z"></path><circle cx="12" cy="8" r="4"></circle></svg>
-                  Histopatologický / Mikroskopický obraz
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><path d="m8.5 8.5 7 7"></path></svg>
+                  Léčba a terapie
                 </div>
-                <p id="study-microscopy"></p>
+                <p id="study-treatment"></p>
               </div>
             </div>
 
             <!-- Klinické souvislosti -->
-            <div class="study-card clinical-significance">
+            <div class="study-card clinical-significance" id="study-clinical-card">
               <h3>Klinické souvislosti a patologie</h3>
               <p id="study-clinical"></p>
             </div>
+
+            <!-- Histologický obraz / Mikroskopie (sbalitelné) -->
+            <details class="study-card highlight-micro micro-details" id="study-microscopy-details">
+              <summary class="card-subtitle micro-summary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22a10 10 0 0 1 20 0H2z"></path><circle cx="12" cy="8" r="4"></circle></svg>
+                <span>Histopatologický / Mikroskopický obraz <small class="micro-hint">(volitelné)</small></span>
+                <svg class="micro-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <p id="study-microscopy" class="micro-body"></p>
+            </details>
             
           </div>
           

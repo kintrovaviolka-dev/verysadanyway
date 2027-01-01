@@ -717,10 +717,19 @@ body.light-theme .moon-icon { display: block; }
   }
 }
 
-/* Specifické karty patologického nálezu */
+/* Specifické karty nálezu a léčby */
+.study-two-cols.single-col {
+  grid-template-columns: 1fr;
+}
+
 .highlight-macro {
   border-left: 4px solid var(--primary);
   background-color: var(--primary-light);
+}
+
+.highlight-treatment {
+  border-left: 4px solid #0ea5e9;
+  background-color: rgba(14, 165, 233, 0.06);
 }
 
 .highlight-micro {
@@ -740,7 +749,43 @@ body.light-theme .moon-icon { display: block; }
 }
 
 .highlight-macro .card-subtitle { color: var(--primary); }
+.highlight-treatment .card-subtitle { color: #0ea5e9; }
 .highlight-micro .card-subtitle { color: #a855f7; }
+
+.micro-details {
+  padding: 0.9rem 1.25rem;
+}
+
+.micro-summary {
+  margin-bottom: 0;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.micro-summary::-webkit-details-marker {
+  display: none;
+}
+
+.micro-hint {
+  font-weight: 500;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+.micro-chevron {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+}
+
+.micro-details[open] .micro-chevron {
+  transform: rotate(180deg);
+}
+
+.micro-details[open] .micro-body {
+  margin-top: 0.75rem;
+}
 
 .clinical-significance {
   border-left: 4px solid #10b981;
