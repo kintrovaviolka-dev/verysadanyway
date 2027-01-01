@@ -4,7 +4,17 @@
   const cards = window.DERMA_MODULE.cards.map(c => ({...c, ...window.DERMA_LESSONS[c.number]}));
   const practice = window.DERMA_PRACTICE;
   const references = {
+    6:[['DermNet · Terminology in dermatology','https://dermnetnz.org/topics/terminology']],
+    8:[['DermNet · Topical formulations','https://dermnetnz.org/topics/topical-formulations']],
+    16:[['DermNet · Scabies','https://dermnetnz.org/topics/scabies']],
     17:[['DermNet · Tinea corporis','https://dermnetnz.org/topics/tinea-corporis']],
+    18:[['DermNet · Cutaneous candidiasis','https://dermnetnz.org/topics/candidiasis-of-the-skin-folds']],
+    21:[['DermNet · Erysipelas','https://dermnetnz.org/topics/erysipelas']],
+    24:[['DermNet · Lyme disease','https://dermnetnz.org/topics/lyme-disease']],
+    25:[['DermNet · Herpes simplex','https://dermnetnz.org/topics/herpes-simplex']],
+    26:[['DermNet · Herpes zoster','https://dermnetnz.org/topics/herpes-zoster']],
+    28:[['DermNet · Urticaria','https://dermnetnz.org/topics/urticaria-an-overview']],
+    29:[['DermNet · Stevens–Johnson syndrome / TEN','https://dermnetnz.org/topics/stevens-johnson-syndrome-toxic-epidermal-necrolysis']],
     30:[['DermNet · Patch tests','https://dermnetnz.org/topics/patch-tests']],
     31:[['DermNet · Patch tests','https://dermnetnz.org/topics/patch-tests']],
     33:[['DermNet · Atopic dermatitis','https://dermnetnz.org/topics/atopic-dermatitis']],
@@ -12,9 +22,15 @@
     40:[['DermNet · Pemphigus vulgaris pathology','https://dermnetnz.org/topics/pemphigus-vulgaris-pathology']],
     41:[['DermNet · Bullous pemphigoid','https://dermnetnz.org/topics/bullous-pemphigoid']],
     42:[['DermNet · Dermatitis herpetiformis','https://dermnetnz.org/topics/dermatitis-herpetiformis']],
+    48:[['DermNet · Acne vulgaris','https://dermnetnz.org/topics/acne-vulgaris']],
+    51:[['DermNet · Venous leg ulcer','https://dermnetnz.org/topics/venous-leg-ulcer']],
+    57:[['DermNet · Basal cell carcinoma','https://dermnetnz.org/topics/basal-cell-carcinoma']],
     58:[['DermNet · Melanoma','https://dermnetnz.org/topics/melanoma']],
     62:[['CDC · Syphilis guidelines','https://www.cdc.gov/std/treatment-guidelines/syphilis.htm']],
     63:[['CDC · Syphilis guidelines','https://www.cdc.gov/std/treatment-guidelines/syphilis.htm']],
+    69:[['CDC · Gonococcal infections','https://www.cdc.gov/std/treatment-guidelines/gonorrhea.htm']],
+    70:[['CDC · Gonococcal infections','https://www.cdc.gov/std/treatment-guidelines/gonorrhea.htm']],
+    71:[['CDC · Chlamydial infections','https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm']],
     74:[['DermNet · Linear IgA disease','https://dermnetnz.org/topics/linear-iga-bullous-disease']],
     83:[['DermNet · Direct immunofluorescence','https://dermnetnz.org/topics/direct-immunofluorescence']]
   };
@@ -22,6 +38,31 @@
   const caseQuestions = c => practice.cases.filter(x=>x.topics.includes(c.number)).map((x,i)=>({id:c.id+'-case'+i,question:x.q,answer:x.a,section:'Klinický případ'}));
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const richInline = s => esc(s).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  function rich(raw){
+    const lines = String(raw ?? '').split('\n');
+    const out = [];
+    let bullets = [];
+    const flushBullets = () => {
+      if(bullets.length){
+        out.push('<ul class="rich-list">' + bullets.map(b => '<li>' + richInline(b) + '</li>').join('') + '</ul>');
+        bullets = [];
+      }
+    };
+    for(const line of lines){
+      const trimmed = line.trim();
+      if(/^[-•]\s+/.test(trimmed)){
+        bullets.push(trimmed.replace(/^[-•]\s+/, ''));
+      } else if(!trimmed){
+        flushBullets();
+      } else {
+        flushBullets();
+        out.push('<p>' + richInline(trimmed) + '</p>');
+      }
+    }
+    flushBullets();
+    return out.join('') || '<p></p>';
+  }
   const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const key = 'derma-study-module-v1';
   let saved = {};
@@ -69,13 +110,14 @@
     return comparisons(c).map(t=>'<section class="section comparison"><h3>'+esc(t.title)+'</h3><div class="table-wrap"><table><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>').join('');
   }
   function theory(c){
-    return Object.entries(c.content).map(([label,value])=>'<section class="section '+(label==='Zkoušková past'?'pitfall':'')+'"><h3>'+esc(label)+'</h3><p>'+esc(value)+'</p></section>').join('')+
+    const sectionClass = label => label==='Zkoušková past'?'pitfall':(label==='Princip léčby a význam'?'treatment':'');
+    return Object.entries(c.content).map(([label,value])=>'<section class="section '+sectionClass(label)+'"><h3>'+esc(label)+'</h3>'+rich(value)+'</section>').join('')+
       comparisonTables(c)+
       (references[c.number]?'<section class="section"><h3>Ověření vybraných údajů</h3>'+references[c.number].map(([label,url])=>'<p><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a></p>').join('')+'</section>':'')+
-      (c.sources.length?'<section class="section"><h3>Snímky z přednášky</h3><p class="muted">Otevři si obrazový materiál. Přiřazení snímků je orientační.</p><div class="source-row">'+c.sources.map(thumb).join('')+'</div></section>':'<p class="muted">Doplňkové téma.</p>');
+      (c.sources.length?'<section class="section"><h3>Snímky z přednášky</h3><p class="muted">Otevři si obrazový materiál. Přiřazení snímků je orientační.</p><div class="source-row">'+c.sources.filter(id=>!photo(id)?.duplicateOf).map(thumb).join('')+'</div></section>':'<p class="muted">Doplňkové téma.</p>');
   }
   function summary(c){
-    return '<p class="muted">Rychlé zopakování hlavních bodů. Podrobnosti najdeš v teorii.</p><ul class="summary-list">'+c.summary.map(x=>'<li><strong>'+esc(x.label)+'</strong><br>'+esc(x.text)+'</li>').join('')+'</ul>'+
+    return '<p class="muted">Rychlé zopakování hlavních bodů. Podrobnosti najdeš v teorii.</p><ul class="summary-list">'+c.summary.map(x=>'<li><strong>'+esc(x.label)+'</strong><br>'+richInline(x.text)+'</li>').join('')+'</ul>'+
       (c.sources.length?'<button class="outline" data-sources="'+c.number+'">Prohlédnout snímky</button>':'');
   }
   function recall(c){
@@ -91,7 +133,7 @@
     return '<div class="question"><div class="kicker">Otázka '+(i+1)+' z '+qs.length+(q.section?' · '+esc(q.section):'')+'</div>'+
       (state.mixed?'<p class="muted">'+esc(cards.find(x=>x.id===q.topic)?.title || '')+'</p>':'')+
       '<h3>'+esc(q.question)+'</h3><p class="muted">Nejprve si odpověď vybav vlastními slovy.</p>'+options+
-      (state.answer?'<div class="answer"><strong>Odpověď</strong><br>'+esc(q.answer)+'</div><p class="muted">Jak dobře sis odpověď vybavil/a?</p><div class="ratings"><button class="outline" data-rate="0">Ještě neumím</button><button class="outline" data-rate="1">Částečně</button><button class="primary" data-rate="2">Umím</button></div>':
+      (state.answer?'<div class="answer"><strong>Odpověď</strong>'+rich(q.answer)+'</div><p class="muted">Jak dobře sis odpověď vybavil/a?</p><div class="ratings"><button class="outline" data-rate="0">Ještě neumím</button><button class="outline" data-rate="1">Částečně</button><button class="primary" data-rate="2">Umím</button></div>':
       (!q.options?.length?'<button class="primary" data-reveal>Odhalit odpověď</button>':'<p class="muted">Vyber možnost pro zobrazení vysvětlení.</p>'))+
       (previous?'<p class="muted">Poslední hodnocení · '+['Ještě neumím','Částečně','Umím'][previous.rating]+'</p>':'')+'</div>'+
       '<div class="nav"><button class="outline" data-prev-q '+(i===0?'disabled':'')+'>← Předchozí</button><button class="outline" data-next-q '+(i===qs.length-1?'disabled':'')+'>Další →</button></div>';
@@ -127,7 +169,8 @@
       '<button class="outline" data-gallery>Galerie</button></div>');
   }
   function gallery(){
-    modal('Galerie přednáškových snímků','<p class="muted">Všechny snímky ze složky prezentace_prednasky.</p><div class="gallery-grid">'+photos.map(p=>'<button class="thumb" data-photo="'+p.id+'"><img loading="lazy" src="'+imagePath(p.id)+'" alt="Snímek '+p.id+'">'+p.id+' · '+esc(displayName(p))+'</button>').join('')+'</div>');
+    const visiblePhotos = photos.filter(p => !p.duplicateOf);
+    modal('Galerie přednáškových snímků','<p class="muted">'+visiblePhotos.length+' unikátních snímků ze složky prezentace_prednasky (duplicity skryty).</p><div class="gallery-grid">'+visiblePhotos.map(p=>'<button class="thumb" data-photo="'+p.id+'"><img loading="lazy" src="'+imagePath(p.id)+'" alt="Snímek '+p.id+'">'+p.id+' · '+esc(displayName(p))+'</button>').join('')+'</div>');
   }
   function resetQuestion(){state.answer=false;state.selected=null;}
   function changeQuestion(delta){
